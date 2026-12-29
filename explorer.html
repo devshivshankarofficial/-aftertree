@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__SCRIPT_HASH__'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Aftertree · Dependency explorer</title>
+    <style>
+      :root {
+        --paper: #f5f6f2;
+        --ink: #132e2d;
+        --muted: #546967;
+        --stroke: #dce4e0;
+        --teal: #006b59;
+        --green: #bbea80;
+        --soft: #e4f4e9;
+        --night: #103c36;
+        --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 0;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: auto;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      .file:focus-within {
+        outline: 3px solid #579fe4;
+        outline-offset: 3px;
+      }
+      button:hover:not(:disabled) {
+        filter: brightness(0.95);
+      }
+      button:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      button.primary,
+      .file {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 15px;
+        border-radius: 8px;
+        background: var(--night);
+        color: white;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .file:hover {
+        background: var(--teal);
+      }
+      .page {
+        max-width: 1232px;
+        padding: 0 32px;
+        margin: auto;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .split {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .mono,
+      code {
+        font-family: var(--mono);
+        overflow-wrap: anywhere;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--stroke);
+      }
+      header .page {
+        height: 70px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 750;
+        font-size: 22px;
+        letter-spacing: -0.9px;
+      }
+      .logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: var(--night);
+        display: grid;
+        place-items: center;
+      }
+      .brand small {
+        border-left: 1px solid var(--stroke);
+        padding-left: 16px;
+        margin-left: 6px;
+        font-size: 13px;
+        letter-spacing: 0;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .local {
+        font-size: 12px;
+        display: flex;
+        gap: 6px;
+        color: #455f5a;
+        align-items: center;
+        margin-right: 9px;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #179571;
+        border-radius: 50%;
+      }
+      .intro {
+        margin: 31px 0 22px;
+        align-items: flex-end;
+      }
+      h1 {
+        font-size: 32px;
+        letter-spacing: -1.3px;
+        line-height: 1.25;
+        margin-bottom: 5px;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.45px;
+      }
+      h3 {
+        font-size: 14px;
+        letter-spacing: -0.2px;
+      }
+      .mode {
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #49645e;
+        padding-bottom: 3px;
+      }
+      .mode select {
+        background: transparent;
+        border: 0;
+        font-weight: 600;
+        padding: 5px 0;
+      }
+      .box {
+        background: white;
+        border: 1px solid var(--stroke);
+        box-shadow: 0 2px 4px #183b2b03;
+        border-radius: 15px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .panel {
+        padding: 21px;
+      }
+      .main {
+        display: grid;
+        grid-template-columns: 325px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .stack {
+        display: grid;
+        gap: 18px;
+        min-width: 0;
+      }
+      .link {
+        color: var(--teal);
+        font-size: 12px;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+      .link:hover {
+        text-decoration: underline;
+      }
+      .counter {
+        color: var(--teal);
+        font-size: 12px;
+        background: var(--soft);
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 6px;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #d6e0da;
+        border-radius: 8px;
+        padding: 8px 11px;
+        color: #617672;
+        background: white;
+      }
+      .search:focus-within {
+        border-color: #007761;
+        box-shadow: 0 0 0 2px #77bfa247;
+      }
+      .search input {
+        border: 0;
+        background: transparent;
+        outline: none;
+        width: 100%;
+        min-width: 0;
+        color: var(--ink);
+        font-size: 13px;
+        padding: 0;
+      }
+      .search svg {
+        width: 16px;
+        flex: none;
+      }
+      .search input::placeholder {
+        color: #657974;
+      }
+      .introtext {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 6px 0 15px;
+      }
+      .heads {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11.5px;
+        color: var(--muted);
+        margin: 15px 0 5px;
+      }
+      .choices {
+        display: grid;
+        gap: 5px;
+        max-height: 324px;
+        overflow: auto;
+        padding: 3px;
+        margin: 0 -3px;
+      }
+      .dep {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 9px;
+        border: 1px solid var(--stroke);
+        border-radius: 9px;
+        cursor: pointer;
+        min-height: 55px;
+      }
+      .dep.on {
+        background: #edf8ef;
+        border-color: #9bcfb3;
+      }
+      .dep:hover {
+        border-color: var(--teal);
+      }
+      .dep input {
+        accent-color: var(--teal);
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        flex: none;
+      }
+      .dep > div {
+        flex: 1;
+        min-width: 0;
+      }
+      .dep strong {
+        display: block;
+        font-family: var(--mono);
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      .dep small {
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+      .solo {
+        font-size: 13px;
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+      .selection {
+        margin-top: 16px;
+      }
+      .secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 13px;
+        gap: 8px;
+        border: 1px solid #cddbd4;
+        border-radius: 8px;
+        background: white;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .wide {
+        width: 100%;
+      }
+      .form {
+        margin-top: 13px;
+        border-radius: 9px;
+        background: var(--soft);
+        padding: 12px;
+        overflow-wrap: anywhere;
+        color: #104e40;
+        font-size: 13px;
+      }
+      .form button {
+        margin-top: 8px;
+        display: block;
+        color: var(--teal);
+        text-align: left;
+      }
+      .recommend {
+        width: 100%;
+        text-align: left;
+        padding: 12px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .recommend + .recommend {
+        border-top: 1px solid var(--stroke);
+        border-radius: 0;
+      }
+      .recommend small {
+        font-weight: 400;
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .recommend:last-child {
+        padding-bottom: 0;
+      }
+      .arrow {
+        width: 8px;
+        height: 8px;
+        border: solid var(--teal);
+        border-width: 1.5px 1.5px 0 0;
+        transform: rotate(45deg);
+        margin-right: 6px;
+        flex: none;
+      }
+      .subtle {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 0 4px;
+      }
+      .impact {
+        border-radius: 16px;
+        color: white;
+        background: var(--night);
+        padding: 25px 26px 0;
+        overflow: hidden;
+      }
+      .score {
+        display: grid;
+        grid-template-columns: minmax(195px, 0.87fr) minmax(0, 1.13fr);
+        gap: 22px;
+        align-items: center;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 650;
+        color: #bed8ce;
+        letter-spacing: 1.35px;
+        text-transform: uppercase;
+      }
+      .value {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 2px 0 3px;
+      }
+      .value strong {
+        font-size: clamp(44px, 5.4vw, 70px);
+        font-weight: 600;
+        color: var(--green);
+        letter-spacing: -3px;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+      .value span {
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .remaining {
+        font-size: 14px;
+        color: #ddede6;
+        letter-spacing: 0.05px;
+      }
+      .risk {
+        color: #d2e8df;
+        font-size: 12px;
+      }
+      .map {
+        display: grid;
+        gap: 3px;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        align-content: center;
+        min-height: 70px;
+      }
+      .map i {
+        display: block;
+        background: #5a827b;
+        aspect-ratio: 1;
+        border-radius: 1.5px;
+        max-height: 12px;
+        width: 100%;
+      }
+      .map .gone,
+      .key.gone {
+        background: var(--green);
+      }
+      .key {
+        width: 9px;
+        height: 9px;
+        background: #5a827b;
+        border-radius: 2px;
+        display: inline-block;
+        margin-right: 5px;
+      }
+      .legend {
+        display: flex;
+        gap: 13px;
+        justify-content: flex-end;
+        font-size: 11.5px;
+        color: #c6dcd5;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .legend b {
+        color: white;
+        font-weight: 600;
+      }
+      .measures {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 17px 0 19px;
+        margin-top: 22px;
+        border-top: 1px solid #3d625b;
+      }
+      .measures div {
+        padding-left: 18px;
+        border-left: 1px solid #3d625b;
+      }
+      .measures div:first-child {
+        padding-left: 0;
+        border: 0;
+      }
+      .measures span {
+        display: block;
+        font-size: 12px;
+        color: #c6dcd5;
+      }
+      .measures b {
+        display: block;
+        font-size: 23px;
+        margin-bottom: 1px;
+        letter-spacing: -0.6px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .tabletop {
+        padding: 19px 21px 15px;
+      }
+      .filters {
+        padding: 0 21px 16px;
+        gap: 10px;
+      }
+      .filters .search {
+        flex: 1;
+        max-width: 290px;
+        min-width: 0;
+      }
+      .tabs {
+        display: flex;
+        gap: 2px;
+        padding: 3px;
+        background: #f1f5f2;
+        border-radius: 8px;
+      }
+      .tabs button {
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 550;
+        color: var(--muted);
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .tabs button[aria-pressed='true'] {
+        background: white;
+        color: var(--ink);
+        box-shadow: 0 1px 3px #12392e25;
+      }
+      .tabs button span {
+        margin-left: 3px;
+        color: var(--teal);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        text-align: left;
+        font-size: 12px;
+      }
+      col.pkg {
+        width: 41%;
+      }
+      col.ver {
+        width: 18%;
+      }
+      col.own {
+        width: 22%;
+      }
+      col.status {
+        width: 19%;
+      }
+      th,
+      td {
+        padding: 12px 10px;
+        border-block: 1px solid #e6ece8;
+        overflow-wrap: anywhere;
+      }
+      td:first-child,
+      th:first-child {
+        padding-left: 21px;
+      }
+      th {
+        background: #f7f9f7;
+        padding-block: 9px;
+        color: #5b6b68;
+        font-size: 11.4px;
+        font-weight: 600;
+      }
+      td button {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 12.5px;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      tbody tr:hover {
+        background: #f6faf7;
+        cursor: pointer;
+      }
+      tbody tr:hover td button {
+        color: var(--teal);
+        text-decoration: underline;
+      }
+      .statuspill {
+        padding: 4px 8px;
+        color: #2e5e64;
+        background: #eaf1f2;
+        border-radius: 6px;
+        white-space: nowrap;
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+      .statuspill.out {
+        background: #e6f5da;
+        color: #386426;
+      }
+      .smallrow {
+        padding: 14px 21px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .empty {
+        color: var(--muted);
+        padding: 20px 4px;
+        font-size: 13px;
+      }
+      .warning {
+        color: #78471b;
+        background: #fff1dc;
+        border: 1px solid #edd2ab;
+        margin: 0 0 17px;
+        padding: 14px 18px;
+        border-radius: 9px;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      .warning p + p {
+        margin-top: 4px;
+      }
+      footer {
+        margin: 24px auto 0;
+        padding: 18px 0 25px;
+        border-top: 1px solid var(--stroke);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      dialog {
+        border: 1px solid var(--stroke);
+        border-radius: 16px;
+        max-width: min(530px, 94vw);
+        width: 100%;
+        color: var(--ink);
+        box-shadow: 0 18px 80px #0c2e283a;
+        padding: 23px;
+        overflow-wrap: anywhere;
+      }
+      dialog::backdrop {
+        background: #16342f64;
+      }
+      .x {
+        font-size: 22px;
+        line-height: 1;
+        padding: 3px 7px;
+      }
+      .path {
+        margin: 13px 0 18px;
+        padding: 11px;
+        background: var(--paper);
+        font-family: var(--mono);
+        font-size: 12px;
+        border-radius: 7px;
+      }
+      .chain {
+        font-family: var(--mono);
+        padding: 11px 0;
+        font-size: 12px;
+        border-bottom: 1px solid var(--stroke);
+        line-height: 1.75;
+      }
+      .chain b {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        margin-right: 8px;
+        display: block;
+        color: var(--teal);
+      }
+      .chain.removed {
+        color: var(--muted);
+      }
+      .actions {
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .copy {
+        margin-top: 10px;
+        border: 1px solid var(--stroke);
+        border-radius: 7px;
+        width: 100%;
+        resize: vertical;
+        font: 12px var(--mono);
+        padding: 8px;
+      }
+      @media (max-width: 1000px) {
+        .page {
+          padding: 0 20px;
+        }
+        .main {
+          grid-template-columns: 275px minmax(0, 1fr);
+          gap: 15px;
+        }
+        .score {
+          gap: 14px;
+          grid-template-columns: 1fr 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .value {
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        .impact {
+          padding: 20px 19px 0;
+        }
+        .filters {
+          flex-wrap: wrap;
+        }
+        .filters .search {
+          max-width: 100%;
+          flex-basis: 180px;
+        }
+        .value span {
+          font-size: 14px;
+        }
+        .map {
+          gap: 2px;
+        }
+        .measures div {
+          padding-left: 10px;
+        }
+        .filters,
+        .tabletop {
+          padding-inline: 15px;
+        }
+      }
+      @media (max-width: 760px) {
+        header .page {
+          height: 60px;
+        }
+        .brand small,
+        .local {
+          display: none;
+        }
+        .intro {
+          display: block;
+          margin: 20px 0 12px;
+        }
+        .intro .mode {
+          padding: 4px 0 0;
+        }
+        .main {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+        }
+        .stack {
+          display: contents;
+        }
+        .main > * {
+          width: 100%;
+        }
+        .stack > * {
+          width: 100%;
+        }
+        .impact {
+          order: 1;
+        }
+        .picker {
+          order: 2;
+        }
+        .results {
+          order: 4;
+        }
+        .presets {
+          order: 3;
+        }
+        .subtle {
+          order: 5;
+        }
+        .page {
+          padding: 0 14px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+        .score {
+          grid-template-columns: 1fr 1fr;
+        }
+        .measures span {
+          font-size: 11px;
+        }
+        .map {
+          min-height: 0;
+        }
+        .legend {
+          gap: 6px;
+          font-size: 10.5px;
+        }
+        .filters .search {
+          flex-basis: 100%;
+          max-width: 100%;
+        }
+        .tabs {
+          width: 100%;
+        }
+        .tabs button {
+          flex: 1;
+        }
+        .choices {
+          max-height: 284px;
+        }
+        #description {
+          overflow-wrap: anywhere;
+        }
+        .remaining {
+          font-size: 12px;
+        }
+        .file {
+          font-size: 12px;
+          padding: 8px 10px;
+        }
+        .tabletop h2 {
+          font-size: 16px;
+        }
+        .results th:nth-child(3),
+        .results td:nth-child(3),
+        col.own {
+          display: none;
+        }
+        col.pkg {
+          width: 52%;
+        }
+        col.ver {
+          width: 23%;
+        }
+        col.status {
+          width: 25%;
+        }
+        td,
+        th {
+          padding: 11px 6px;
+        }
+        td:first-child,
+        th:first-child {
+          padding-left: 14px;
+        }
+        .measures {
+          margin-top: 15px;
+          padding-block: 14px;
+        }
+        .map i {
+          border-radius: 0.6px;
+        }
+        footer.split {
+          display: block;
+        }
+        footer span {
+          display: block;
+          margin-bottom: 5px;
+        }
+        .impact {
+          padding: 17px 15px 0;
+        }
+        .value {
+          display: block;
+        }
+        .value strong {
+          font-size: 40px;
+        }
+        .value span {
+          display: block;
+        }
+        .eyebrow {
+          font-size: 10px;
+        }
+        .legend .density {
+          display: none;
+        }
+        .measures b {
+          font-size: 21px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+      }
+      @media print {
+        .file,
+        .picker,
+        .presets,
+        .local,
+        .tabs,
+        .search,
+        .actions,
+        .smallrow {
+          display: none;
+        }
+        .main,
+        .stack {
+          display: block;
+        }
+        .impact {
+          print-color-adjust: exact;
+          margin: 10px 0;
+        }
+        .results {
+          margin-top: 10px;
+        }
+        .subtle {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="page split">
+        <div class="brand">
+          <span class="logo"
+            ><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path stroke="#c2f696" stroke-width="1.8" d="M12 20V10M12 15L5 9V5M12 12L19 6" />
+              <g fill="#c2f696">
+                <circle cx="5" cy="5" r="2.6" />
+                <circle cx="19" cy="5" r="2.6" />
+                <circle cx="12" cy="19" r="2.6" />
+              </g></svg></span
+          >Aftertree<small>Dependency explorer</small>
+        </div>
+        <div class="row">
+          <div class="local" title="All analysis happens in this browser tab">
+            <span class="dot"></span>Local only
+          </div>
+          <label class="file"
+            ><svg width="17" height="17" fill="none" viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M3 16V5Q3 3 5 3H8L10 5H16Q18 5 18 7V8M3 16H16L19 9H6L3 16Z"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+              /></svg
+            >Open lockfile<input type="file" id="open" class="sr" accept=".json,application/json"
+          /></label>
+        </div>
+      </div>
+    </header>
+    <main class="page">
+      <div class="intro split">
+        <div>
+          <h1>Plan a removal</h1>
+          <p id="description" class="muted"></p>
+        </div>
+        <label class="mode"
+          >Peer resolution
+          <select id="peers">
+            <option value="default">Required peers</option>
+            <option value="legacy">Legacy mode</option>
+          </select></label
+        >
+      </div>
+      <div class="warning" role="alert" id="alert" hidden></div>
+      <div class="main">
+        <aside class="stack">
+          <section class="box panel picker">
+            <div class="split">
+              <h2>Direct dependencies</h2>
+              <button id="reset" class="link">Clear</button>
+            </div>
+            <p class="introtext">Select packages to simulate removing them.</p>
+            <div class="search" id="rootsearch">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.7" />
+                <path d="m13 13 5 5" stroke="currentColor" stroke-width="1.7" /></svg
+              ><input
+                id="rootsFilter"
+                type="search"
+                aria-label="Filter direct dependencies"
+                placeholder="Filter dependencies"
+              />
+            </div>
+            <div class="heads"><span id="selCount"></span><span>Drop alone</span></div>
+            <div id="choices" class="choices"></div>
+            <div class="form" id="hint" hidden></div>
+            <div class="selection">
+              <button id="copy" class="secondary wide">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="6" y="6" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M3 13V4a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.7" /></svg
+                ><span id="copyLabel">Copy CLI command</span></button
+              ><textarea id="command" aria-label="CLI command" class="copy" readonly hidden></textarea>
+            </div>
+          </section>
+          <section class="box panel presets" id="presets">
+            <h2>Review together</h2>
+            <div id="presetList"></div>
+          </section>
+          <p class="subtle">
+            This estimate holds the lockfile graph fixed. A path can be a duplicate or platform-specific copy.
+            Check your code and run tests before removing a dependency.
+          </p>
+        </aside>
+        <div class="stack">
+          <section class="impact" aria-label="Removal estimate">
+            <div class="score">
+              <div aria-live="polite">
+                <div class="eyebrow">Estimated impact</div>
+                <div class="value"><strong id="drop">0</strong> <span id="verb">paths drop</span></div>
+                <p id="left" class="remaining"></p>
+              </div>
+              <div>
+                <div class="map" id="map" aria-hidden="true"></div>
+                <div class="legend">
+                  <span class="density" id="density"></span><span><i class="key gone"></i>Drop</span
+                  ><span><i class="key"></i>Stay</span>
+                </div>
+              </div>
+            </div>
+            <div class="measures">
+              <div><b id="unique"></b><span>Package names gone</span></div>
+              <div><b id="dev"></b><span>Dev-only paths gone</span></div>
+              <div><b id="joint"></b><span>Beyond individual drops</span></div>
+            </div>
+          </section>
+          <section class="box results">
+            <div class="split tabletop">
+              <h2>Package paths</h2>
+              <span class="muted">Select a row to trace it</span>
+            </div>
+            <div class="filters split">
+              <div class="tabs" role="group" aria-label="Path status">
+                <button data-filter="all">All <span id="allN"></span></button
+                ><button data-filter="gone">Drop <span id="goneN"></span></button
+                ><button data-filter="stay">Stay <span id="stayN"></span></button>
+              </div>
+              <div class="search">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.7" />
+                  <path d="m13 13 5 5" stroke="currentColor" stroke-width="1.7" /></svg
+                ><input
+                  id="query"
+                  type="search"
+                  aria-label="Search package paths"
+                  placeholder="Search name, version or path"
+                />
+              </div>
+            </div>
+            <table>
+              <colgroup>
+                <col class="pkg" />
+                <col class="ver" />
+                <col class="own" />
+                <col class="status" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Version</th>
+                  <th>Direct owners</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="paths"></tbody>
+            </table>
+            <div class="smallrow split">
+              <span id="range"></span>
+              <div class="row">
+                <button class="link" id="prev">Previous</button><button class="link" id="next">Next</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer class="split">
+        <span id="version"></span><span>Files stay in this tab. No uploads, installs or project edits.</span>
+      </footer>
+    </main>
+    <dialog id="details" aria-labelledby="detailName">
+      <div class="split">
+        <h2 id="detailName"></h2>
+        <button class="x" id="close" aria-label="Close package details">×</button>
+      </div>
+      <div id="detailBody"></div>
+    </dialog>
+    <noscript>This local planner needs JavaScript. The command line works independently.</noscript>
+    <script type="module">
+      /* CORE */
+      const initial = JSON.parse(/* DATA */);
+      const el = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        el(id).textContent = value;
+      };
+      const create = (tag, text, style) => {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (style) node.className = style;
+        return node;
+      };
+      const arrNames = (indices) => indices.map((i) => view.roots[i].name);
+      const summarize = (names) =>
+        names.slice(0, 3).join(', ') + (names.length > 3 ? ' + ' + (names.length - 3) + ' more' : '');
+      const count = (n) => n.toLocaleString('en-US');
+      const pageSize = 10;
+      let exactName = null,
+        view,
+        loaded,
+        selected,
+        status = 'all',
+        page = 0,
+        dropped,
+        activeDemo,
+        lastIssue = '',
+        fileLabel;
+      function alerts() {
+        const box = el('alert');
+        const warnings = [...(lastIssue ? [lastIssue] : []), ...view.warnings];
+        box.hidden = !warnings.length;
+        box.replaceChildren(...warnings.slice(0, 4).map((w) => create('p', w)));
+        if (warnings.length > 4)
+          box.append(create('p', warnings.length - 4 + ' more warnings. Check the JSON report.'));
+      }
+      function mount(lock, label, legacy, initialNames = [], demo = false) {
+        const result = analyze(lock, { legacyPeerDeps: legacy, explore: true });
+        view = result.explorer;
+        loaded = lock;
+        activeDemo = demo;
+        fileLabel = label;
+        view.nodes.forEach((n, i) => {
+          n.id = i;
+          n.dev = n.owners.every((k) => view.roots[k].dev);
+          n.search = (n.name + '@' + (n.version || '') + ' ' + n.path).toLowerCase();
+        });
+        const wanted = new Set(initialNames);
+        selected = new Set(view.roots.map((r, i) => (wanted.has(r.name) ? i : null)).filter((i) => i !== null));
+        if (lock === initial.data.lock) view.warnings.push(...initial.data.warnings);
+        lastIssue =
+          selected.size < wanted.size
+            ? 'Some selected dependencies are outside this peer mode. The plan now uses the remaining declarations.'
+            : '';
+        el('peers').value = legacy ? 'legacy' : 'default';
+        put(
+          'description',
+          label +
+            '  ·  npm lock v' +
+            view.version +
+            '  ·  ' +
+            count(view.nodes.length) +
+            ' reachable paths  ·  ' +
+            count(view.roots.length) +
+            ' direct dependencies'
+        );
+        el('rootsearch').hidden = view.roots.length < 7;
+        el('query').value = el('rootsFilter').value = '';
+        status = 'all';
+        exactName = null;
+        page = 0;
+        alerts();
+        drawRoots();
+        presets();
+        update();
+      }
+      function drawRoots() {
+        const term = el('rootsFilter').value.trim().toLowerCase(),
+          box = el('choices');
+        box.replaceChildren();
+        const list = document.createDocumentFragment();
+        view.roots.forEach((r, i) => {
+          if (!r.name.toLowerCase().includes(term)) return;
+          const row = create('label', undefined, 'dep');
+          const input = create('input');
+          input.type = 'checkbox';
+          input.value = i;
+          input.setAttribute('aria-label', 'Remove ' + r.name);
+          input.addEventListener('change', () => {
+            if (input.checked) selected.add(i);
+            else selected.delete(i);
+            update();
+          });
+          const text = create('div'),
+            version = view.nodes[r.node].version;
+          text.append(
+            create('strong', r.name),
+            create('small', (version ? version + '  ·  ' : '') + (r.dev ? 'Development' : 'Direct'))
+          );
+          row.append(input, text, create('span', count(r.solo), 'solo'));
+          list.append(row);
+        });
+        box.append(list);
+        if (!box.childElementCount)
+          box.append(
+            create('p', term ? 'No matching dependencies.' : 'No resolved direct dependencies.', 'empty')
+          );
+        syncRoots();
+      }
+      function syncRoots() {
+        for (const input of el('choices').querySelectorAll('input')) {
+          input.checked = selected.has(Number(input.value));
+          input.parentElement.classList.toggle('on', input.checked);
+        }
+        put('selCount', selected.size + ' selected');
+        el('reset').disabled = !selected.size;
+      }
+      function presets() {
+        const box = el('presetList');
+        box.replaceChildren();
+        el('presets').hidden = !view.suggested.length;
+        for (const item of view.suggested
+          .filter((g) => g.names.length === 2 || g.onlyTogether >= view.suggested[0].onlyTogether)
+          .slice(0, 3)) {
+          const btn = create('button', undefined, 'recommend'),
+            text = create('span', item.names.join(' + '));
+          text.append(
+            create('small', count(item.together) + ' drop  ·  ' + count(item.onlyTogether) + ' only together')
+          );
+          btn.append(text, create('span', '', 'arrow'));
+          btn.addEventListener('click', () => {
+            selected = new Set(item.names.map((n) => view.roots.findIndex((r) => r.name === n)));
+            el('rootsFilter').value = '';
+            drawRoots();
+            update();
+          });
+          box.append(btn);
+        }
+      }
+      function update() {
+        const stayNames = new Set(),
+          lostNames = new Set(),
+          blockers = new Set();
+        dropped = new Set();
+        let dev = 0,
+          joint = 0;
+        for (const node of view.nodes) {
+          if (node.owners.every((n) => selected.has(n))) {
+            dropped.add(node.id);
+            lostNames.add(node.name);
+            if (node.dev) dev++;
+            if (node.owners.length > 1) joint++;
+          } else stayNames.add(node.name);
+        }
+        for (const id of selected)
+          for (const n of view.nodes[view.roots[id].node].owners) if (!selected.has(n)) blockers.add(n);
+        for (const name of stayNames) lostNames.delete(name);
+        const total = view.nodes.length,
+          gone = dropped.size;
+        put('drop', count(gone));
+        put('verb', gone === 1 ? 'path drops' : 'paths drop');
+        put('left', count(total - gone) + ' of ' + count(total) + ' remain');
+        put('unique', count(lostNames.size));
+        put('dev', count(dev));
+        put('joint', count(joint));
+        put('allN', count(total));
+        put('goneN', count(gone));
+        put('stayN', count(total - gone));
+        syncRoots();
+        const notice = el('hint');
+        notice.hidden = !blockers.size;
+        notice.replaceChildren();
+        if (blockers.size) {
+          const label =
+            selected.size === 1
+              ? view.roots[[...selected][0]].name + ' stays. '
+              : 'Some selected packages stay. ';
+          notice.append(
+            create('b', label),
+            document.createTextNode('Also reached from ' + summarize(arrNames([...blockers])) + '.')
+          );
+          const add = create('button', 'Add ' + blockers.size + ' to the plan →');
+          add.addEventListener('click', () => {
+            for (const i of blockers) selected.add(i);
+            update();
+          });
+          notice.append(add);
+        }
+        // A bounded diagram keeps the report responsive even for large lockfiles.
+        const grid = el('map'),
+          cells = Math.min(total, 420),
+          exact = cells === total;
+        const highlighted = exact ? gone : Math.round((cells * gone) / total);
+        grid.style.setProperty('--cols', Math.max(10, Math.ceil(Math.sqrt(cells * 3.65))));
+        const dots = document.createDocumentFragment();
+        for (let i = 0; i < cells; i++) dots.append(create('i', undefined, i < highlighted ? 'gone' : ''));
+        grid.replaceChildren(dots);
+        put('density', exact ? '1 square per path' : 'Approximate share');
+        el('command').hidden = true;
+        put('copyLabel', 'Copy CLI command');
+        el('copy').disabled = arrNames([...selected]).some(
+          (n) => !/^(@[a-z0-9_.-]+\/)?[a-z0-9_][a-z0-9_.-]*$/i.test(n)
+        );
+        el('copy').title = el('copy').disabled
+          ? 'Use the CLI manually for unusual package names.'
+          : 'Run from the project folder with Aftertree installed.';
+        page = 0;
+        renderTable();
+      }
+      function renderTable() {
+        const term = el('query').value.trim().toLowerCase();
+        const items = view.nodes.filter(
+          (n) =>
+            (status === 'all' || dropped.has(n.id) === (status === 'gone')) &&
+            (exactName ? n.name === exactName : n.search.includes(term))
+        );
+        document
+          .querySelectorAll('[data-filter]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === status)));
+        const start = page * pageSize,
+          pathTable = el('paths');
+        pathTable.replaceChildren();
+        for (const node of items.slice(start, start + pageSize)) {
+          const row = create('tr'),
+            first = create('td'),
+            btn = create('button', node.name);
+          btn.title = node.path;
+          first.append(btn);
+          const local = nameOf(node.path);
+          if (local !== node.name) first.append(create('div', 'as ' + local, 'muted'));
+          else if (node.path.includes('/node_modules/'))
+            first.append(create('div', 'under ' + nameOf(parent(node.path)), 'muted'));
+          const result = create('td'),
+            gone = dropped.has(node.id);
+          result.append(create('span', gone ? 'Drops' : 'Stays', 'statuspill' + (gone ? ' out' : '')));
+          const owners = create(
+            'td',
+            node.owners.length === 1 ? view.roots[node.owners[0]].name : node.owners.length + ' direct'
+          );
+          owners.title = arrNames(node.owners).join(', ');
+          row.append(first, create('td', node.version || '—', 'mono'), owners, result);
+          row.addEventListener('click', () => show(node));
+          pathTable.append(row);
+        }
+        put(
+          'range',
+          items.length
+            ? count(start + 1) +
+                '–' +
+                count(Math.min(start + pageSize, items.length)) +
+                ' of ' +
+                count(items.length)
+            : 'No matching paths'
+        );
+        el('next').disabled = start + pageSize >= items.length;
+        el('prev').disabled = !page;
+      }
+      function routeTo(owner, id) {
+        const start = view.roots[owner].node,
+          seen = new Map([[start, null]]);
+        for (const here of seen.keys()) {
+          if (here === id) break;
+          for (const [next, peer] of view.nodes[here].children)
+            if (!seen.has(next)) seen.set(next, { here, peer });
+        }
+        const line = [];
+        for (let i = id; i !== undefined; i = seen.get(i)?.here) {
+          line.push(nameOf(view.nodes[i].path) + (seen.get(i)?.peer ? ' (peer)' : ''));
+        }
+        return line.reverse().join(' → ');
+      }
+      function show(node) {
+        const dialog = el('details'),
+          body = el('detailBody');
+        put('detailName', node.name + (node.version ? '@' + node.version : ''));
+        const keep = node.owners.filter((n) => !selected.has(n));
+        const copyCount = view.nodes.filter((n) => n.name === node.name && !dropped.has(n.id)).length;
+        body.replaceChildren(
+          create('p', node.path, 'path'),
+          create('h3', keep.length ? 'This path stays' : 'This path drops'),
+          create(
+            'p',
+            copyCount +
+              (copyCount === 1 ? ' remaining path' : ' remaining paths') +
+              ' with the same package name.',
+            'introtext'
+          )
+        );
+        const sorted = [...keep, ...node.owners.filter((n) => selected.has(n))];
+        const routes = create('div'),
+          more = create('button', 'Show more routes', 'link');
+        let shown = 0;
+        function reveal() {
+          for (const i of sorted.slice(shown, shown + 8)) {
+            const cut = selected.has(i),
+              path = create('div', undefined, 'chain' + (cut ? ' removed' : ''));
+            path.append(
+              create('b', cut ? 'Selected for removal' : 'Still reaches this copy'),
+              document.createTextNode(routeTo(i, node.id))
+            );
+            routes.append(path);
+          }
+          shown += 8;
+          more.hidden = shown >= sorted.length;
+        }
+        reveal();
+        more.onclick = reveal;
+        body.append(routes, more);
+        const buttons = create('div', undefined, 'actions row');
+        if (keep.length) {
+          const add = create('button', 'Add ' + keep.length + ' to the plan', 'primary');
+          add.onclick = () => {
+            keep.forEach((i) => selected.add(i));
+            dialog.close();
+            update();
+          };
+          buttons.append(add);
+        }
+        const all = create('button', 'Find other copies', 'secondary');
+        all.onclick = () => {
+          el('query').value = node.name;
+          exactName = node.name;
+          status = 'all';
+          page = 0;
+          dialog.close();
+          renderTable();
+        };
+        buttons.append(all);
+        body.append(buttons);
+        dialog.showModal();
+      }
+      el('close').onclick = () => el('details').close();
+      el('rootsFilter').oninput = drawRoots;
+      el('reset').onclick = () => {
+        selected.clear();
+        update();
+      };
+      el('next').onclick = () => {
+        page++;
+        renderTable();
+      };
+      el('prev').onclick = () => {
+        page--;
+        renderTable();
+      };
+      el('query').oninput = () => {
+        exactName = null;
+        page = 0;
+        renderTable();
+      };
+      document.querySelectorAll('[data-filter]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            status = b.dataset.filter;
+            page = 0;
+            renderTable();
+          })
+      );
+      el('copy').onclick = async () => {
+        const command = [
+          'aftertree',
+          activeDemo ? '--demo' : '',
+          view.legacy ? '--legacy-peer-deps' : '',
+          ...arrNames([...selected]).sort()
+        ]
+          .filter(Boolean)
+          .join(' ');
+        el('command').value = command;
+        el('command').hidden = false;
+        try {
+          await navigator.clipboard.writeText(command);
+          put('copyLabel', 'Copied');
+        } catch {
+          el('command').select();
+          put('copyLabel', 'Select and copy');
+        }
+      };
+      el('peers').onchange = () => {
+        try {
+          mount(loaded, fileLabel, el('peers').value === 'legacy', arrNames([...selected]), activeDemo);
+        } catch (e) {
+          el('peers').value = view.legacy ? 'legacy' : 'default';
+          lastIssue = e.message;
+          alerts();
+        }
+      };
+      el('open').onchange = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size > 32 * 1024 * 1024) throw new Error('Choose a lockfile of at most 32 MiB.');
+          const parsed = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
+          mount(parsed, file.name, el('peers').value === 'legacy');
+        } catch (e) {
+          lastIssue =
+            (e instanceof SyntaxError ? 'Could not parse this JSON file.' : e.message) +
+            ' The previous graph is still displayed.';
+          alerts();
+        } finally {
+          event.target.value = '';
+        }
+      };
+      put('version', 'Aftertree ' + initial.meta.version + '  /  Offline planner');
+      mount(
+        initial.data.lock,
+        initial.meta.demo ? 'Jest demo' : 'Embedded lockfile',
+        initial.data.legacy,
+        initial.data.drop,
+        initial.meta.demo
+      );
+    </script>
+  </body>
+</html>

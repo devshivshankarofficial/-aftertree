@@ -1,0 +1,38 @@
+project,path,recordedName,version,roots
+hakimel/reveal.js/5.2.1,node_modules/string-width-cjs,string-width,4.2.3,glob
+hakimel/reveal.js/5.2.1,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,glob
+hakimel/reveal.js/5.2.1,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,glob
+highlightjs/highlight.js/11.11.1,node_modules/string-width-cjs,string-width,4.2.3,mocha
+highlightjs/highlight.js/11.11.1,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,mocha
+highlightjs/highlight.js/11.11.1,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,mocha
+isaacs/node-glob/v10.4.5,node_modules/string-width-cjs,string-width,4.2.3,jackspeak + rimraf + sync-content + tap + tshy
+isaacs/node-glob/v10.4.5,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,jackspeak + rimraf + sync-content + tap + tshy
+isaacs/node-glob/v10.4.5,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,jackspeak + rimraf + sync-content + tap + tshy
+jquery/jquery/4.0.0,node_modules/string-width-cjs,string-width,4.2.3,archiver + rimraf
+jquery/jquery/4.0.0,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,archiver + rimraf
+jquery/jquery/4.0.0,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,archiver + rimraf
+jquery/jquery/4.0.0,node_modules/promises-aplus-tests,@mgol/promises-aplus-tests,2.1.2-mgol.1,promises-aplus-tests
+markedjs/marked/v15.0.7,node_modules/marked-repo,marked,14.1.1,@markedjs/testutils
+markedjs/marked/v15.0.7,node_modules/npm/node_modules/string-width-cjs,string-width,4.2.3,@semantic-release/commit-analyzer + @semantic-release/git + @semantic-release/github + @semantic-release/npm + @semantic-release/release-notes-generator + semantic-release
+markedjs/marked/v15.0.7,node_modules/npm/node_modules/strip-ansi-cjs,strip-ansi,6.0.1,@semantic-release/commit-analyzer + @semantic-release/git + @semantic-release/github + @semantic-release/npm + @semantic-release/release-notes-generator + semantic-release
+markedjs/marked/v15.0.7,node_modules/npm/node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,@semantic-release/commit-analyzer + @semantic-release/git + @semantic-release/github + @semantic-release/npm + @semantic-release/release-notes-generator + semantic-release
+microsoft/TypeScript/v5.8.3,node_modules/string-width-cjs,string-width,4.2.3,c8 + glob
+microsoft/TypeScript/v5.8.3,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,c8 + glob
+microsoft/TypeScript/v5.8.3,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,c8 + glob
+microsoft/vscode/1.99.0,node_modules/string-width-cjs,string-width,4.2.3,@vscode/l10n-dev + @vscode/test-cli + @vscode/test-web
+microsoft/vscode/1.99.0,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,@vscode/l10n-dev + @vscode/test-cli + @vscode/test-web
+microsoft/vscode/1.99.0,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,@vscode/l10n-dev + @vscode/test-cli + @vscode/test-web
+moment/moment/2.30.1,node_modules/typescript3,typescript,3.9.10,typescript3
+mrdoob/three.js/r174,node_modules/string-width-cjs,string-width,4.2.3,dpdm + rollup-plugin-filesize
+mrdoob/three.js/r174,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,dpdm + rollup-plugin-filesize
+mrdoob/three.js/r174,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,dpdm + rollup-plugin-filesize
+sinonjs/sinon/v19.0.2,node_modules/string-width-cjs,string-width,4.2.3,@mochify/cli + @mochify/driver-puppeteer + @mochify/driver-webdriver + rimraf
+sinonjs/sinon/v19.0.2,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,@mochify/cli + @mochify/driver-puppeteer + @mochify/driver-webdriver + rimraf
+sinonjs/sinon/v19.0.2,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,@mochify/cli + @mochify/driver-puppeteer + @mochify/driver-webdriver + rimraf
+socketio/socket.io/4.7.5,node_modules/socket.io-client-v2,socket.io-client,2.5.0,socket.io-client-v2
+twbs/bootstrap/v5.3.3,node_modules/string-width-cjs,string-width,4.2.3,jasmine + stylelint + stylelint-config-twbs-bootstrap
+twbs/bootstrap/v5.3.3,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,jasmine + stylelint + stylelint-config-twbs-bootstrap
+twbs/bootstrap/v5.3.3,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,jasmine + stylelint + stylelint-config-twbs-bootstrap
+typeorm/typeorm/0.3.22,node_modules/string-width-cjs,string-width,4.2.3,glob + rimraf
+typeorm/typeorm/0.3.22,node_modules/strip-ansi-cjs,strip-ansi,6.0.1,glob + rimraf
+typeorm/typeorm/0.3.22,node_modules/wrap-ansi-cjs,wrap-ansi,7.0.0,glob + rimraf

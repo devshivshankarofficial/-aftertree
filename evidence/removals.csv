@@ -1,0 +1,111 @@
+case,project,lockfileVersion,legacyPeerDeps,reachable,directDependencies,drop,attributed,priorUnreachable,projectedTotal,npmRemoved,exactRemovedPathSet,npmAdded,npmChangedVersion,estimatedNamesGone,estimatedNamesWithOtherCopies,directRetained,removedPathsSHA256
+original selection,axios/axios/v1.7.9,2,False,2113,60,@release-it/conventional-changelog,57,2,59,59,True,0,0,25,27,,12a92999cbf66f207790a5706d68628c3073316e144efde5ed8ed92811c85a29
+original selection,axios/axios/v1.7.9,2,False,2113,60,release-it,0,2,2,2,True,0,0,0,0,release-it,1a402e278285913adb9cdba579bf18d5d394b7495834f76bac0e19206adf0602
+original selection,axios/axios/v1.7.9,2,False,2113,60,@release-it/conventional-changelog + release-it,343,2,345,345,True,0,0,178,92,,b985b38f378f0c0c64602f721ed602312403ba4b7120c67239a3d9b728bba15d
+original selection,bigskysoftware/htmx/v2.0.4,3,False,407,15,eslint-config-standard,13,0,13,13,True,0,0,10,1,,fd59573e2d4dee3704437d3ee9f7d36678d27de619047e09046025de5e609301
+original selection,bigskysoftware/htmx/v2.0.4,3,False,407,15,eslint-plugin-import,0,0,0,0,True,0,0,0,0,eslint-plugin-import,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+original selection,bigskysoftware/htmx/v2.0.4,3,False,407,15,eslint-config-standard + eslint-plugin-import,100,0,100,100,True,0,0,91,4,,5688c0b3aff7d531929817c686c70f4e940cf371ba9d483b7960cb1b8047113a
+original selection,hakimel/reveal.js/5.2.1,3,False,762,27,@babel/eslint-parser,55,0,55,55,True,0,0,27,24,,482c80871cb12efb82903f34b5b006910810ca2d4b04946c0200bd2c3502d1a7
+original selection,hakimel/reveal.js/5.2.1,3,False,762,27,gulp-eslint,80,0,80,80,True,0,0,28,41,,0350b188597459d9813d9a85bc8984ca1edeab93b334132cff8e01d3b7d706ce
+original selection,hakimel/reveal.js/5.2.1,3,False,762,27,@babel/eslint-parser + gulp-eslint,160,0,160,160,True,0,0,88,31,,838d971c8c27f7a9d84bfc758b5169f801976061f47ddeb5389dcf4ebf710505
+original selection,Handlebars-lang/handlebars.js/v4.7.8,2,False,1382,48,babel-loader,2,0,2,2,True,0,0,1,1,,355bba283df3f7bcca79604e5af401a5d5d0a5a951d265fd20fce022915eccbf
+original selection,Handlebars-lang/handlebars.js/v4.7.8,2,False,1382,48,grunt-babel,1,0,1,1,True,0,0,1,0,,f454b3770bd7fe45dcfdec538af0651ddb16b1c38641099fbe49f8612aa08702
+original selection,Handlebars-lang/handlebars.js/v4.7.8,2,False,1382,48,babel-loader + grunt-babel,91,0,91,91,True,0,0,52,31,,8201fc3989ff83c40fb3b0375d5b54723f1c66570bc842deadea9911afa292ee
+original selection,helmetjs/helmet/v8.0.0,2,False,541,20,jest,0,1,1,1,True,0,0,0,0,jest,43938b84ec8136600bfa9d85f5305ca4cd865329d04367cb28a11f4e1f8f3fc4
+original selection,helmetjs/helmet/v8.0.0,2,False,541,20,ts-jest,10,1,11,11,True,0,0,8,2,,c05b1d245d2f87ac1c39e37a224ff0d8bfbf531c98bec3f85b43d387b8bef7b1
+original selection,helmetjs/helmet/v8.0.0,2,False,541,20,jest + ts-jest,205,1,206,206,True,0,0,184,12,,06704e8dca572a84d1dc4a248372744f061c21b864743fa1146460dc204ba08c
+original selection,highlightjs/highlight.js/11.11.1,2,False,438,34,eslint-config-standard,7,0,7,7,True,0,0,3,3,,4865ad9ca09243069622a21116ec379f8ec65098213bc34284541680621b199d
+original selection,highlightjs/highlight.js/11.11.1,2,False,438,34,eslint-plugin-import,0,0,0,0,True,0,0,0,0,eslint-plugin-import,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+original selection,highlightjs/highlight.js/11.11.1,2,False,438,34,eslint-config-standard + eslint-plugin-import,79,0,79,79,True,0,0,70,6,,d16deead92dd72dadaf3f4fe13d74f5632201e9448580576f7bc58efdd0fdc95
+original selection,isaacs/node-glob/v10.4.5,3,False,340,15,tap,262,0,262,262,True,0,0,218,16,,ec283180409efa9b55d626802506445df1e984bbc9f3685c644dace0280aa2f1
+original selection,isaacs/node-glob/v10.4.5,3,False,340,15,tshy,0,0,0,0,True,0,0,0,0,tshy,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+original selection,isaacs/node-glob/v10.4.5,3,False,340,15,tap + tshy,282,0,282,282,True,0,0,238,15,,3033351289979dce75573f86294ffbaccb5ab8d280252810660ad104deca4848
+original selection,jquery/jquery/4.0.0,3,False,832,33,eslint,0,0,0,0,True,0,0,0,0,eslint,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+original selection,jquery/jquery/4.0.0,3,False,832,33,eslint-plugin-import,108,0,108,108,True,0,0,102,4,,3163715c796335e595215f41b8ce05dec036025f3b224b205023373a76ec500c
+original selection,jquery/jquery/4.0.0,3,False,832,33,eslint + eslint-plugin-import,160,0,160,160,True,0,0,137,16,,2ed680e8c9dc0d71aad8454616e73cd64bb5d6de0aa18ea0f85464451b4e6c5e
+original selection,Leaflet/Leaflet/v1.9.4,2,False,420,27,karma-sinon,1,0,1,1,True,0,0,1,0,,49cc6791bde3ce24b26623eae6fa13d89c1b1de57af7dad159793af97b07721c
+original selection,Leaflet/Leaflet/v1.9.4,2,False,420,27,sinon,0,0,0,0,True,0,0,0,0,sinon,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+original selection,Leaflet/Leaflet/v1.9.4,2,False,420,27,karma-sinon + sinon,17,0,17,17,True,0,0,13,3,,0aba3d821cba7f0a08f45938e9c7c3a277f86ca01512d58a7de59ae5f5b9b779
+original selection,markedjs/marked/v15.0.7,3,False,738,25,@markedjs/eslint-config,28,0,28,28,True,0,0,20,5,,8b182ed57ebdf77c82b4ed06f3d809bdeb7fe247e2bbd12db6d331bcfd4774be
+original selection,markedjs/marked/v15.0.7,3,False,738,25,eslint,0,0,0,0,True,0,0,0,0,eslint,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+original selection,markedjs/marked/v15.0.7,3,False,738,25,@markedjs/eslint-config + eslint,89,0,89,89,True,0,0,66,13,,ccfdbdad70e14bb8e684c899e64c61b96eac2001996d32fc5d053cc6c182c252
+original selection,microsoft/monaco-editor/v0.52.2,2,False,574,36,http-server,24,12,36,36,True,0,0,22,2,,39513e56e17259a833d3a3b8eb9fab03c90cd387a3c60e04c151d362a38f75db
+original selection,microsoft/monaco-editor/v0.52.2,2,False,574,36,jsdom,49,12,61,61,True,0,0,43,5,,f28eaf6077c9d5d0c2661e1ea57157b60a5b082a32f49d971aa055c20b9624dc
+original selection,microsoft/monaco-editor/v0.52.2,2,False,574,36,http-server + jsdom,78,12,90,90,True,0,0,70,7,,e103249fd9ee1df1a73f8418d6e7a0ad9d90f198eeac6022cce9a29d4e95c59d
+original selection,microsoft/TypeScript/v5.8.3,2,False,386,44,c8,20,0,20,20,True,0,0,10,7,,0b63b46554fa72cc10dd1a6eeebf2e25328548fee709a7201b909ff45a5f91ee
+original selection,microsoft/TypeScript/v5.8.3,2,False,386,44,glob,0,0,0,0,True,0,0,0,0,glob,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+original selection,microsoft/TypeScript/v5.8.3,2,False,386,44,c8 + glob,43,0,43,43,True,0,0,18,10,,f0c3fd66f1d92a38e5a565a6ddcfaa88078c1df11eaa4c1b608f1e9937778c3d
+original selection,microsoft/vscode/1.99.0,3,True,1595,151,@vscode/gulp-electron,35,0,35,35,True,0,0,21,11,,c9e52d0c877d9f4b5c52da79247334580ce3d56359814468a2bc76fca7d23d65
+original selection,microsoft/vscode/1.99.0,3,True,1595,151,electron,3,0,3,3,True,0,0,2,1,,22bac06dddecf1db808d6f282ff0ad2b127e84d6d9ba5ae684dfc17f0718c61c
+original selection,microsoft/vscode/1.99.0,3,True,1595,151,@vscode/gulp-electron + electron,79,0,79,79,True,0,0,57,17,,7db6214315cd2641d139c1536775a9a88f9f06e60a7551ecf6156a58b41b00b7
+original selection,mochajs/mocha/v10.8.2,2,False,1339,74,karma,0,5,5,5,True,0,0,0,0,karma,5677a888e52ca14a8458af8222d774978b28a753d83974fd81c5008f7940fa9f
+original selection,mochajs/mocha/v10.8.2,2,False,1339,74,karma-mocha-reporter,11,5,16,16,True,0,0,1,10,,e317e0d352d736c25cf149d3ef9d004ecad7fffd908f380f46d2ed717bbe61a2
+original selection,mochajs/mocha/v10.8.2,2,False,1339,74,karma + karma-mocha-reporter,47,5,52,52,True,0,0,18,27,,df57661b178edf0a5ca2098b5cb289985eb352c5d45df2c6ba5e058a376237a6
+original selection,moment/moment/2.30.1,2,False,601,34,coveralls,38,0,38,38,True,0,0,35,3,,aff2060aa5312201db628adde00f77b479039269cbd05785da8c9d8f47966ce9
+original selection,moment/moment/2.30.1,2,False,601,34,eslint,59,0,59,59,True,0,0,41,16,,2cf9ed1a158564ff20dab5639583a5dcc79f20f2c17fb7a072e201ff5af6a7ec
+original selection,moment/moment/2.30.1,2,False,601,34,coveralls + eslint,103,0,103,103,True,0,0,82,19,,a074fd3d0412195017f68fc63a63840bbc0de5374607f65874e0aea56e1996eb
+original selection,mongodb/node-mongodb-native/v6.15.0,3,False,708,53,@istanbuljs/nyc-config-typescript,1,1,2,2,True,0,0,1,0,,c9bd9558b2e4044aeb704db0a2e6bbac2ffb3ce273a6f635876dd5d450d9f82a
+original selection,mongodb/node-mongodb-native/v6.15.0,3,False,708,53,nyc,0,1,1,1,True,0,0,0,0,nyc,f0fc83741e9fd9d5accce51405e153560951f1ceb2e4b9ad3128512c3a160051
+original selection,mongodb/node-mongodb-native/v6.15.0,3,False,708,53,@istanbuljs/nyc-config-typescript + nyc,110,1,111,111,True,0,0,72,20,,086aaa82ebe21a9a02c7999e184df7d556d99c643b83061091bf5bd6a58a0bf8
+original selection,mrdoob/three.js/r174,3,False,808,21,dpdm,28,0,28,28,True,0,0,18,4,,8b29cd62ef877b0dc02a83e92ec2176a0d0f78e2a32790701fc2b1487535a8aa
+original selection,mrdoob/three.js/r174,3,False,808,21,rollup-plugin-filesize,187,0,187,187,True,0,0,94,20,,76303de8726a55ad993359b4ce9f03de5703c5de3df638ecad5e573705e5064f
+original selection,mrdoob/three.js/r174,3,False,808,21,dpdm + rollup-plugin-filesize,247,0,247,247,True,0,0,122,21,,915e6f1c5308988eaa59073cc93a777bd981e98d78a42e815da2b49a34cdf2ed
+original selection,nodejs/node/main/tools/doc,3,False,317,3,@doc-kit/generator-react,136,0,136,136,True,0,0,134,0,,5e761457f3e83c6e9632387c7ba0c161d5f5baf184773a70e7a686861233f06c
+original selection,nodejs/node/main/tools/doc,3,False,317,3,@doc-kit/cli,2,0,2,2,True,0,0,2,0,,f665e4553f6afc875ee51b5de11e3202cf0a32a69fe043b7be1615affe363f26
+original selection,nodejs/node/main/tools/doc,3,False,317,3,@doc-kit/generator-react + @doc-kit/cli,138,0,138,138,True,0,0,136,0,,9055c63cb34b8b110bd0bfe4119ce35a5ec67d82ca05c1bfba6f620681b77310
+original selection,PrismJS/prism/v1.29.0,2,False,1011,33,gulp,144,0,144,144,True,0,0,104,34,,b9e0ea4215250fbf5c823d94eb57852c17eec4da6c2b0f5a8799e89fc1a17984
+original selection,PrismJS/prism/v1.29.0,2,False,1011,33,webfont,96,0,96,96,True,0,0,53,36,,edbef169e7f3f291ffe8456dca3214975010d202f1b411d34e78b4c416e16b69
+original selection,PrismJS/prism/v1.29.0,2,False,1011,33,gulp + webfont,339,0,339,339,True,0,0,211,55,,9aaca1dbca8e0dc6073f4b3357fffcefef133ff923aaca4cf5ab2f3d4e7287b0
+original selection,sinonjs/sinon/v19.0.2,3,False,927,31,@sinonjs/eslint-config,30,0,30,30,True,0,0,17,12,,b05d93fd87c0832d75226533a5552c85d0a70ea446576d9c6f7146aa34d9d3dd
+original selection,sinonjs/sinon/v19.0.2,3,False,927,31,unimported,47,0,47,47,True,0,0,27,16,,0be4c07d5d09afcf63b174d67a57469f78a556975e5774313ea7346b51c21dc9
+original selection,sinonjs/sinon/v19.0.2,3,False,927,31,@sinonjs/eslint-config + unimported,136,0,136,136,True,0,0,81,28,,422c85ee9c222cd52043ef0e92abd9a9798ead7deda154e30bb29b68b2ac9802
+original selection,socketio/socket.io/4.7.5,2,False,383,21,superagent,2,0,2,2,True,0,0,0,2,,84eb474d7507ee3f8837460a88e1cdc59faa5718b12195e1ec306d1aaf5a911c
+original selection,socketio/socket.io/4.7.5,2,False,383,21,supertest,3,0,3,3,True,0,0,1,2,,3b8e72d0725fb3b852d7294b132ff158f273e4fe9676ca8791e377fc371d6253
+original selection,socketio/socket.io/4.7.5,2,False,383,21,superagent + supertest,27,0,27,27,True,0,0,23,2,,049ba8e45869fafa87a30347a3caf11127b2a427e338fc305d057ec37b6658ca
+original selection,tj/commander.js/v13.1.0,3,False,425,13,jest,0,0,0,0,True,0,0,0,0,jest,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+original selection,tj/commander.js/v13.1.0,3,False,425,13,ts-jest,10,0,10,10,True,0,0,8,2,,9a2bcb5bd7e42a8975d5c10240389696efd43f11fe41b1f61a6bafa815b9daaa
+original selection,tj/commander.js/v13.1.0,3,False,425,13,jest + ts-jest,198,0,198,198,True,0,0,174,16,,1f0a3180d12b64154ae6decf7ae16126ee82c93d62e8312b373c55daf6c812bd
+original selection,twbs/bootstrap/v5.3.3,2,False,933,49,stylelint,0,0,0,0,True,0,0,0,0,stylelint,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+original selection,twbs/bootstrap/v5.3.3,2,False,933,49,stylelint-config-twbs-bootstrap,13,0,13,13,True,0,0,13,0,,b308090dc7738b73aa2f4a43303c46719b22357598137ccfdeaea93b894bce6a
+original selection,twbs/bootstrap/v5.3.3,2,False,933,49,stylelint + stylelint-config-twbs-bootstrap,66,0,66,66,True,0,0,45,20,,19bd809852198d86e0b93f68be5680770514daf594166db88e619e7d8e761fa3
+original selection,typeorm/typeorm/0.3.22,3,False,1126,66,gulp,0,77,77,77,True,3,0,0,0,gulp,537e313a950b8afa91f5091bb362383c9788dd95f16bd89cbcecce9b46ac3445
+original selection,typeorm/typeorm/0.3.22,3,False,1126,66,gulpclass,19,77,96,96,True,2,0,9,10,,4a17157d71b811d9ceb01a893b2198a29e18c5fc80684ca5a773845a8e31cb4a
+original selection,typeorm/typeorm/0.3.22,3,False,1126,66,gulp + gulpclass,265,77,342,342,True,1,0,132,47,,f75fd5e81ba3c56422d3cc73166a9cda62809da53dacf402902972d5af8a78fa
+original selection,uuidjs/uuid/v11.1.0,2,False,1034,22,neostandard,68,0,68,68,True,0,0,48,13,,e93a970aba749bad7719d49b35358087cbb550f066204b3eb4ad3a81ae649bce
+original selection,uuidjs/uuid/v11.1.0,2,False,1034,22,npm-run-all,16,0,16,16,True,0,0,5,11,,1b760b82493c7c441c7dbf4f179ccecbcfe12cd5cf47ac6dddbd150efc43aae3
+original selection,uuidjs/uuid/v11.1.0,2,False,1034,22,neostandard + npm-run-all,147,0,147,147,True,0,0,115,24,,c855db6c0d743771508191f8fc198a730f8378edc1f30616e81852c2543c466f
+three direct dependencies,axios/axios/v1.7.9,2,False,2113,60,gulp + istanbul-instrumenter-loader + terser-webpack-plugin,570,2,572,572,True,0,0,298,81,,3ccdc84c216ab455fa02a3771c95f034d7519078afc61595b0fc65b3edae9f33
+three direct dependencies,bigskysoftware/htmx/v2.0.4,3,False,407,15,eslint + eslint-config-standard + eslint-plugin-import,167,0,167,167,True,0,0,153,8,,d94268d4d34722b4ed18a37f41921f4a55a8f7ef752542b9b6ff4ca7c8b48c65
+three direct dependencies,hakimel/reveal.js/5.2.1,3,False,762,27,@babel/eslint-parser + gulp-eslint + node-qunit-puppeteer,230,0,230,230,True,0,0,155,28,,f4b5abd84318c1e9643a045cff77baa34aaa5c02ecf5555320f46341fa3cc34d
+three direct dependencies,Handlebars-lang/handlebars.js/v4.7.8,2,False,1382,48,grunt-contrib-connect + grunt-webpack + webpack-dev-server,113,0,113,113,True,0,0,67,20,,d5ea39a2c5f7ddd6b4c7e91b13c0e7e60ceaa66c14a1d327183e1912f6414c97
+three direct dependencies,helmetjs/helmet/v8.0.0,2,False,541,20,@types/jest + jest + ts-jest,231,1,232,232,True,0,0,208,14,,370ee4d47d988084313874dd05e59b6283558bb1d1d47e524564dca8628b9535
+three direct dependencies,highlightjs/highlight.js/11.11.1,2,False,438,34,eslint-config-standard + eslint-plugin-import + http-server,111,0,111,111,True,0,0,98,9,,01f82856c3526f55d88484d2869cdcfa5a092f224a562fc2dbba7b956d86cc01
+three direct dependencies,isaacs/node-glob/v10.4.5,3,False,340,15,sync-content + tap + tshy,283,0,283,283,True,0,0,239,15,,3ce0919b1b3a92b2abb8c9a7715bd1f0cf54e8695145ccae6324555e8a705be8
+three direct dependencies,jquery/jquery/4.0.0,3,False,832,33,@babel/cli + @babel/core + @babel/plugin-transform-for-of,32,0,32,32,True,0,0,28,4,,e60f02c6fc186ef9858fc6e24d0f9dd6894d13132212b4e16dfe2a7268944199
+three direct dependencies,Leaflet/Leaflet/v1.9.4,2,False,420,27,bundlemon + eslint + mocha,137,0,137,137,True,0,0,111,16,,31b7bf52964588234823cc56e2c8ef33268fe804eca6793943fedc7cafece801
+three direct dependencies,markedjs/marked/v15.0.7,3,False,738,25,@markedjs/eslint-config + @rollup/plugin-terser + eslint,104,0,104,104,True,0,0,80,14,,80033dd07d5e54ac38d472cadd19c5a413067e3d044f0c10edb2b03f3ad16d13
+three direct dependencies,microsoft/monaco-editor/v0.52.2,2,False,574,36,glob + mocha + shelljs,59,12,71,71,True,0,0,49,9,,1de5797b1de1ee306997179314e802bb6b2383e8940228eacbd9b6cb2133c32f
+three direct dependencies,microsoft/TypeScript/v5.8.3,2,False,386,44,c8 + glob + monocart-coverage-reports,58,0,58,58,True,0,0,32,11,,bf126a97f2ae465d743fb47856b3ee7d7dca9cc341eb0092f1be781a48f102cb
+three direct dependencies,microsoft/vscode/1.99.0,3,True,1595,151,@vscode/gulp-electron + gulp + gulp-azure-storage,391,0,391,391,True,0,0,186,71,,c63ef6b4c3e6bb4c39f2f82cb433c312cd1dd933843eda86138b82487748107a
+three direct dependencies,mochajs/mocha/v10.8.2,2,False,1339,74,fail-on-errors-webpack-plugin + webpack + webpack-cli,67,5,72,72,True,0,0,55,12,,bc14e99fff35a620afc5074bb14b3e19a943741f56560e5adf28e706bb4eb0a9
+three direct dependencies,moment/moment/2.30.1,2,False,601,34,grunt-karma + karma + karma-qunit,86,0,86,86,True,0,0,64,14,,e7656bfa92715a9ebb92c9771e400178e4cb397eacb7b78c902a0f5a8767827f
+Moment subset,moment/moment/2.30.1,2,False,601,34,grunt-karma,1,0,1,1,True,0,0,1,0,,e3a5976183459cbe74f545c5aabd6e78b09dcb6879ae95be2bf2e3889c986541
+Moment subset,moment/moment/2.30.1,2,False,601,34,karma,0,0,0,0,True,0,0,0,0,karma,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+Moment subset,moment/moment/2.30.1,2,False,601,34,karma-qunit,1,0,1,1,True,0,0,1,0,,a7e12fbbc2c86318e1797f01c87f963bb80b85bc0cd501b03ea0d6207d05b3b4
+Moment subset,moment/moment/2.30.1,2,False,601,34,grunt-karma + karma,1,0,1,1,True,0,0,1,0,karma,e3a5976183459cbe74f545c5aabd6e78b09dcb6879ae95be2bf2e3889c986541
+Moment subset,moment/moment/2.30.1,2,False,601,34,grunt-karma + karma-qunit,2,0,2,2,True,0,0,2,0,,ea4afde6a40ae6a7472f950b4717be5f9ecdcc3c4efb1cb632a0c938a8487aff
+Moment subset,moment/moment/2.30.1,2,False,601,34,karma + karma-qunit,1,0,1,1,True,0,0,1,0,karma,a7e12fbbc2c86318e1797f01c87f963bb80b85bc0cd501b03ea0d6207d05b3b4
+three direct dependencies,mongodb/node-mongodb-native/v6.15.0,3,False,708,53,mocha-sinon + sinon + sinon-chai,14,1,15,15,True,0,0,10,3,,498703cb7474f7660ae0ae681903738afde782baac6b11b5952aa3514f086517
+three direct dependencies,mrdoob/three.js/r174,3,False,808,21,eslint + eslint-plugin-compat + eslint-plugin-import,162,0,162,162,True,0,0,152,6,,0b25488f940ad93692829c701e729b0af548ddff3b5135a0f1cb065df8e5e2f3
+three direct dependencies,nodejs/node/main/tools/doc,3,False,317,3,@doc-kit/cli + @doc-kit/generator-react + @node-core/doc-kit,317,0,317,317,True,0,0,306,0,,ab86b8c36b5462461e0aa0ce692b1e54093e074b2a615f204b675a903c03c17e
+three direct dependencies,PrismJS/prism/v1.29.0,2,False,1011,33,eslint + eslint-plugin-jsdoc + eslint-plugin-regexp,99,0,99,99,True,0,0,43,33,,506315c20d0470c982a469b339afb3a6b39812fac1dba7324c5b2f1cd9f102c0
+three direct dependencies,sinonjs/sinon/v19.0.2,3,False,927,31,@mochify/driver-puppeteer + @mochify/driver-webdriver + puppeteer,164,0,164,164,True,0,0,108,27,,a45adb54647c11d4748362ecfae64b71a3c290aa7c45afe1c1c8122307ee1ef1
+three direct dependencies,socketio/socket.io/4.7.5,2,False,383,21,mocha + nyc + tsd,271,0,271,271,True,0,0,216,7,,232190ee23b99c9e6044b1df6fffcf53a654d1c3362a03ed07f6540866c28098
+three direct dependencies,tj/commander.js/v13.1.0,3,False,425,13,jest + ts-jest + tsd,273,0,273,273,True,0,0,238,12,,ea82cf4b64e66941d8cb853bbaeb76a0ae5a711b68030758a448e7e1626202b8
+three direct dependencies,twbs/bootstrap/v5.3.3,2,False,933,49,jasmine + stylelint + stylelint-config-twbs-bootstrap,91,0,91,91,True,0,0,53,24,,782c6c10fd1a732cfbf5ddc49de999eefca64aff07b2e8b9d5fc2ab673067eed
+three direct dependencies,typeorm/typeorm/0.3.22,3,False,1126,66,gulp + gulp-typescript + gulpclass,337,77,414,414,True,1,0,184,52,,9ed9855735a5c85bc5ab78c2be0a8a2f0395f1a2d928f1e6e259e2cb2bc433dd
+three direct dependencies,uuidjs/uuid/v11.1.0,2,False,1034,22,@commitlint/cli + jest + release-please,402,0,402,402,True,0,0,220,58,,0da1962dee3e99c421c1967415ef1e9d6bb89712a4e60da7006df0cc996abd8b
+two-dependency trial,Two-package trial,3,False,322,2,jest,0,0,0,0,True,0,0,0,0,jest,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+two-dependency trial,Two-package trial,3,False,322,2,ts-jest,13,0,13,13,True,0,0,11,2,,3e28ee6ab99402133929c5c6d5358bb644866af61ccbd272fc82043673389e62
+two-dependency trial,Two-package trial,3,False,322,2,jest + ts-jest,322,0,322,322,True,0,0,293,0,,a23332f520f0b8aa443b20349761eb7845f3a41085af68d72ea2f7f5d0e28542
+Jest removal before replacement,Supplied Jest lock,3,False,343,4,jest + ts-jest,271,0,271,271,True,0,0,260,0,,60980fb8d8a543e66febee7120a72c9db621447df1b07386e2a6b3c8fc2904b0

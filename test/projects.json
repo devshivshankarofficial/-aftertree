@@ -1,0 +1,878 @@
+[
+  {
+    "source": "axios/axios/v1.7.9",
+    "version": 2,
+    "entries": 2113,
+    "unreachable": 2,
+    "warnings": 1,
+    "pair": [
+      "@release-it/conventional-changelog",
+      "release-it"
+    ],
+    "results": [
+      {
+        "predicted": 59,
+        "actual": 59,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 2,
+        "actual": 2,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 345,
+        "actual": 345,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "493c945800b2987a1d37f4e064bf1373d29795a74bf4c7a2de2112d59ff44b42",
+      "package-lock.json": "2ca32f8fb3effdc646f20cb64f7613e989ca1f02e63f0277fc2960c9a697c410"
+    }
+  },
+  {
+    "source": "bigskysoftware/htmx/v2.0.4",
+    "version": 3,
+    "entries": 407,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "eslint-config-standard",
+      "eslint-plugin-import"
+    ],
+    "results": [
+      {
+        "predicted": 13,
+        "actual": 13,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 0,
+        "actual": 0,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 100,
+        "actual": 100,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "b008808cf8989d79f008932c72527fef0970cc20e774d14420dc32bbe8366a95",
+      "package-lock.json": "0f024dcbedd2833622855820f451e6520bfa859b942c978386d446c4941c6ee2"
+    }
+  },
+  {
+    "source": "hakimel/reveal.js/5.2.1",
+    "version": 3,
+    "entries": 762,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "@babel/eslint-parser",
+      "gulp-eslint"
+    ],
+    "results": [
+      {
+        "predicted": 55,
+        "actual": 55,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 80,
+        "actual": 80,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 160,
+        "actual": 160,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "19d54c5753285914b6620957b0a0dcc9a94194ae3a2630f124ebd33e011931d4",
+      "package-lock.json": "8035e9df6984f29e8c3963aa3f42ac40703a8268677f1c85641f8d87c6b0c63d"
+    }
+  },
+  {
+    "source": "Handlebars-lang/handlebars.js/v4.7.8",
+    "version": 2,
+    "entries": 1382,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "babel-loader",
+      "grunt-babel"
+    ],
+    "results": [
+      {
+        "predicted": 2,
+        "actual": 2,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 1,
+        "actual": 1,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 91,
+        "actual": 91,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "97cd900e37d0282a37bfeccc7885bbe349fb86b908fa144856181ea6555c5a51",
+      "package-lock.json": "12b3b86c9dfb30b52585487098edeb09b34d6268c1f85390237ad2c4edd4ac89"
+    }
+  },
+  {
+    "source": "helmetjs/helmet/v8.0.0",
+    "version": 2,
+    "entries": 541,
+    "unreachable": 1,
+    "warnings": 1,
+    "pair": [
+      "jest",
+      "ts-jest"
+    ],
+    "results": [
+      {
+        "predicted": 1,
+        "actual": 1,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 11,
+        "actual": 11,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 206,
+        "actual": 206,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "af178c7a2ed28dab7bcb899db542ae2613cba606f6be4cb774df8f828b2ab673",
+      "package-lock.json": "04eec079007bda4de99663d78cd660d3bbab97da909d4645718940887128210e"
+    }
+  },
+  {
+    "source": "highlightjs/highlight.js/11.11.1",
+    "version": 2,
+    "entries": 438,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "eslint-config-standard",
+      "eslint-plugin-import"
+    ],
+    "results": [
+      {
+        "predicted": 7,
+        "actual": 7,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 0,
+        "actual": 0,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 79,
+        "actual": 79,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "fc7f6909a80a069b406f43c8cdf8cafeb03954b554dff8f4026454848e46daaa",
+      "package-lock.json": "b08121f083c76cfe96380e77b2b68516fd5b7874ef67767a268eeae9844b7d2b"
+    }
+  },
+  {
+    "source": "isaacs/node-glob/v10.4.5",
+    "version": 3,
+    "entries": 340,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "tap",
+      "tshy"
+    ],
+    "results": [
+      {
+        "predicted": 262,
+        "actual": 262,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 0,
+        "actual": 0,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 282,
+        "actual": 282,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "88a7268a0f3e9f8420de783e915bfe67ec491b7c52e0637f453146cba5eea974",
+      "package-lock.json": "fea25b99a56f6949a2cfa8cd6f562d14e0b4f7dac39bb8799ed50d42f4ed239b"
+    }
+  },
+  {
+    "source": "jquery/jquery/4.0.0",
+    "version": 3,
+    "entries": 832,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "eslint",
+      "eslint-plugin-import"
+    ],
+    "results": [
+      {
+        "predicted": 0,
+        "actual": 0,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 108,
+        "actual": 108,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 160,
+        "actual": 160,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "650f388a063cb3a4f1f8cd7e6e6dc89e168ef9270b505b0aebaf73be32eadd41",
+      "package-lock.json": "b0b0be0c8e8c4ba6a3a23c4ac7a1178a0dd7fb7fa14f22ed66404df5e52a991b"
+    }
+  },
+  {
+    "source": "Leaflet/Leaflet/v1.9.4",
+    "version": 2,
+    "entries": 420,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "karma-sinon",
+      "sinon"
+    ],
+    "results": [
+      {
+        "predicted": 1,
+        "actual": 1,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 0,
+        "actual": 0,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 17,
+        "actual": 17,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "f070235e01c500ce19a3c687112f8d401e12abda49acd9f98a553c6f217368fa",
+      "package-lock.json": "be475a59dcc8ad09eb3897f37f04dc40cc4fa9dd4d324e1c911c5b6dfbbb1dd9"
+    }
+  },
+  {
+    "source": "markedjs/marked/v15.0.7",
+    "version": 3,
+    "entries": 738,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "@markedjs/eslint-config",
+      "eslint"
+    ],
+    "results": [
+      {
+        "predicted": 28,
+        "actual": 28,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 0,
+        "actual": 0,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 89,
+        "actual": 89,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "17908d609c9907765dd159c8d1d7d0fae44fa607ae6e3da9b41cc742a849377c",
+      "package-lock.json": "406165fbd4694d2efce12ead183ffd31efb2b7b0f7e813627673916171747b3a"
+    }
+  },
+  {
+    "source": "microsoft/monaco-editor/v0.52.2",
+    "version": 2,
+    "entries": 574,
+    "unreachable": 12,
+    "warnings": 1,
+    "pair": [
+      "http-server",
+      "jsdom"
+    ],
+    "results": [
+      {
+        "predicted": 36,
+        "actual": 36,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 61,
+        "actual": 61,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 90,
+        "actual": 90,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "1da615297cf104bee5dcdcb0505eb30d350b29992fe618e2f9429570ffd447ab",
+      "package-lock.json": "193f46b7acc9833bf391f5750233e411c14395acf7738f02354277b7e0e457af"
+    }
+  },
+  {
+    "source": "microsoft/TypeScript/v5.8.3",
+    "version": 2,
+    "entries": 386,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "c8",
+      "glob"
+    ],
+    "results": [
+      {
+        "predicted": 20,
+        "actual": 20,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 0,
+        "actual": 0,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 43,
+        "actual": 43,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "15c5d1e5fdc345b6fda6ed8596a8c19ede5c079d203a571ad01106e38d0434aa",
+      "package-lock.json": "6f7431f93254e847aae45fad885c48025917a7b0f6b8ccd17c4c28036aa4ee37"
+    }
+  },
+  {
+    "source": "microsoft/vscode/1.99.0",
+    "legacyPeerDeps": true,
+    "version": 3,
+    "entries": 1595,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "@vscode/gulp-electron",
+      "electron"
+    ],
+    "results": [
+      {
+        "predicted": 35,
+        "actual": 35,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 3,
+        "actual": 3,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 79,
+        "actual": 79,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "e4b7c226976eccbf2b59c55002924ce9a71ddb6aa9193b6df789f97f5f59b007",
+      "package-lock.json": "17e7caedaf54d8bbae998aa042c27c731bd7d9e34281f8c7d42ee6fe2e8f29ce"
+    }
+  },
+  {
+    "source": "mochajs/mocha/v10.8.2",
+    "version": 2,
+    "entries": 1339,
+    "unreachable": 5,
+    "warnings": 1,
+    "pair": [
+      "karma",
+      "karma-mocha-reporter"
+    ],
+    "results": [
+      {
+        "predicted": 5,
+        "actual": 5,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 16,
+        "actual": 16,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 52,
+        "actual": 52,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "0f83c1966f7d5f6eef35540eec88877c2f8468e969254586466ab694cbacfd95",
+      "package-lock.json": "036108e3b11a31d9d8b24e9b13d99f1bea263eca8d4f2ee224b62839e1ca2748"
+    }
+  },
+  {
+    "source": "moment/moment/2.30.1",
+    "version": 2,
+    "entries": 601,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "coveralls",
+      "eslint"
+    ],
+    "results": [
+      {
+        "predicted": 38,
+        "actual": 38,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 59,
+        "actual": 59,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 103,
+        "actual": 103,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "5e2f0870f4d1bbef11e8bf90babd72a4399b86b19da81de796a58457a37b8e13",
+      "package-lock.json": "f7974b72c838604144e883d91986af97e21406b5b260d5cf4ece965f878ae9f4"
+    }
+  },
+  {
+    "source": "mongodb/node-mongodb-native/v6.15.0",
+    "version": 3,
+    "entries": 708,
+    "unreachable": 1,
+    "warnings": 1,
+    "pair": [
+      "@istanbuljs/nyc-config-typescript",
+      "nyc"
+    ],
+    "results": [
+      {
+        "predicted": 2,
+        "actual": 2,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 1,
+        "actual": 1,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 111,
+        "actual": 111,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "74f28f774327b949e7a228dc2379f085cdf45d7990960a314db39dbbdd1fe1e8",
+      "package-lock.json": "a9ae9aa22fc519ab37aceb17d17254d150e703fc679b9b3428e4297d37d11db2"
+    }
+  },
+  {
+    "source": "mrdoob/three.js/r174",
+    "version": 3,
+    "entries": 808,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "dpdm",
+      "rollup-plugin-filesize"
+    ],
+    "results": [
+      {
+        "predicted": 28,
+        "actual": 28,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 187,
+        "actual": 187,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 247,
+        "actual": 247,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "f4571c3eebda572a6aa76d54364a1e9c5b6baa105080b4f8b43b0f73d994111e",
+      "package-lock.json": "322c55c65a8ffeac46ea52068585edb072aeec0e6c817dd63fc75a7a8e65b3c1"
+    }
+  },
+  {
+    "source": "nodejs/node/main/tools/doc",
+    "version": 3,
+    "entries": 317,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "@doc-kit/generator-react",
+      "@doc-kit/cli"
+    ],
+    "results": [
+      {
+        "predicted": 136,
+        "actual": 136,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 2,
+        "actual": 2,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 138,
+        "actual": 138,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "55fb55d1551be0bf8544d8bd656e95dd5a37619b099388affd06d154d6bc6169",
+      "package-lock.json": "3455677932b995884d9206e02066dbd0024fdee3dcc71db8b3452ac28519cb5e"
+    }
+  },
+  {
+    "source": "PrismJS/prism/v1.29.0",
+    "version": 2,
+    "entries": 1011,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "gulp",
+      "webfont"
+    ],
+    "results": [
+      {
+        "predicted": 144,
+        "actual": 144,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 96,
+        "actual": 96,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 339,
+        "actual": 339,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "461c386a600eb61bafeb3ac48de943f026255dbf6376caa83357beb85960e186",
+      "package-lock.json": "7b617e706312015006641193ea3f5129703d8ab95567dce6fdace961acb314a4"
+    }
+  },
+  {
+    "source": "sinonjs/sinon/v19.0.2",
+    "version": 3,
+    "entries": 927,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "@sinonjs/eslint-config",
+      "unimported"
+    ],
+    "results": [
+      {
+        "predicted": 30,
+        "actual": 30,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 47,
+        "actual": 47,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 136,
+        "actual": 136,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "5a85f14a4ca8d4ecf398717c1628b64d70e18ec425b7f1388de5183deeeb6a99",
+      "package-lock.json": "f86ff62983b5d8b07527341b5712c35a1d0e85a5e429dcf603481804f6c17998"
+    }
+  },
+  {
+    "source": "socketio/socket.io/4.7.5",
+    "version": 2,
+    "entries": 383,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "superagent",
+      "supertest"
+    ],
+    "results": [
+      {
+        "predicted": 2,
+        "actual": 2,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 3,
+        "actual": 3,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 27,
+        "actual": 27,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "d51b01f17edb10885b62eb7bb35e98393390fd658a08bad93baf332d5f77ad9f",
+      "package-lock.json": "848e517a30898ea38301f3b445436f3f93b396c5ff5237169cbe5ebeb9a9c59b"
+    }
+  },
+  {
+    "source": "tj/commander.js/v13.1.0",
+    "version": 3,
+    "entries": 425,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "jest",
+      "ts-jest"
+    ],
+    "results": [
+      {
+        "predicted": 0,
+        "actual": 0,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 10,
+        "actual": 10,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 198,
+        "actual": 198,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "7c956844374e86a9686f2c6445e868a22f21c0c5cc836c6b5060bcc77a976c9d",
+      "package-lock.json": "aa6f6ec42ef38d4d533e442274e3ae3f53f7c3e65e660050c4fc3d06f2b77331"
+    }
+  },
+  {
+    "source": "twbs/bootstrap/v5.3.3",
+    "version": 2,
+    "entries": 933,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "stylelint",
+      "stylelint-config-twbs-bootstrap"
+    ],
+    "results": [
+      {
+        "predicted": 0,
+        "actual": 0,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 13,
+        "actual": 13,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 66,
+        "actual": 66,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "5c2543abdba77f0cf4c6df47d9c5ca5889a3b0e3fb6ef6050bfdaec81502a737",
+      "package-lock.json": "f3d7d0e230be072db8d8e9bf12061540ce59ebe4121256b12e974c4788209d99"
+    }
+  },
+  {
+    "source": "typeorm/typeorm/0.3.22",
+    "version": 3,
+    "entries": 1126,
+    "unreachable": 77,
+    "warnings": 1,
+    "pair": [
+      "gulp",
+      "gulpclass"
+    ],
+    "results": [
+      {
+        "predicted": 77,
+        "actual": 77,
+        "match": true,
+        "changed": 3
+      },
+      {
+        "predicted": 96,
+        "actual": 96,
+        "match": true,
+        "changed": 2
+      },
+      {
+        "predicted": 342,
+        "actual": 342,
+        "match": true,
+        "changed": 1
+      }
+    ],
+    "sha256": {
+      "package.json": "65bfd35eb7624e6a5ed2b6f39941625e21cbeb9228427d55616189ab7c31e649",
+      "package-lock.json": "c0f5f46cbda18227a09000cad4b4c24d433877b21ee1a892ca9f3cf2776a02bb"
+    }
+  },
+  {
+    "source": "uuidjs/uuid/v11.1.0",
+    "version": 2,
+    "entries": 1034,
+    "unreachable": 0,
+    "warnings": 0,
+    "pair": [
+      "neostandard",
+      "npm-run-all"
+    ],
+    "results": [
+      {
+        "predicted": 68,
+        "actual": 68,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 16,
+        "actual": 16,
+        "match": true,
+        "changed": 0
+      },
+      {
+        "predicted": 147,
+        "actual": 147,
+        "match": true,
+        "changed": 0
+      }
+    ],
+    "sha256": {
+      "package.json": "de14f7be721c673bd318656b3ff7cabfe79065c362e633976953c40665682dea",
+      "package-lock.json": "b72cfe7227ae4d70e7fd4936b752c7931341914d34b2b42909ba78ddd8fc90e9"
+    }
+  }
+]

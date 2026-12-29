@@ -1,0 +1,7 @@
+node_modules/
+*.tgz
+.check-*/
+dist/
+.npmrc
+.env*
+aftertree.html

@@ -1,0 +1,238 @@
+project,declaredName,otherRoots,allOtherRoots,originalRoute,shortestRoute,shorter
+axios/axios/v1.7.9,@babel/core,2,@babel/preset-env + @rollup/plugin-babel,@babel/preset-env -> @babel/core*,@babel/preset-env -> @babel/core*,False
+axios/axios/v1.7.9,body-parser,6,express + karma + karma-jasmine + karma-jasmine-ajax + karma-safari-launcher + karma-sinon,express -> body-parser,express -> body-parser,False
+axios/axios/v1.7.9,chalk,2,@release-it/conventional-changelog + release-it,@release-it/conventional-changelog -> release-it* -> inquirer -> chalk,release-it -> inquirer -> chalk,True
+axios/axios/v1.7.9,follow-redirects,5,karma + karma-jasmine + karma-jasmine-ajax + karma-safari-launcher + karma-sinon,karma -> http-proxy -> follow-redirects,karma -> http-proxy -> follow-redirects,False
+axios/axios/v1.7.9,fs-extra,5,karma + karma-jasmine + karma-jasmine-ajax + karma-safari-launcher + karma-sinon,karma -> log4js -> streamroller -> fs-extra,karma -> log4js -> streamroller -> fs-extra,False
+axios/axios/v1.7.9,get-stream,1,karma-sauce-launcher,karma-sauce-launcher -> saucelabs -> bin-wrapper -> download -> get-stream,karma-sauce-launcher -> saucelabs -> bin-wrapper -> download -> get-stream,False
+axios/axios/v1.7.9,handlebars,2,@release-it/conventional-changelog + auto-changelog,@release-it/conventional-changelog -> conventional-changelog -> conventional-changelog-core -> conventional-changelog-writer -> handlebars,auto-changelog -> handlebars,True
+axios/axios/v1.7.9,jasmine-core,1,karma-jasmine,karma-jasmine -> jasmine-core*,karma-jasmine -> jasmine-core*,False
+axios/axios/v1.7.9,karma,4,karma-jasmine + karma-jasmine-ajax + karma-safari-launcher + karma-sinon,karma-jasmine -> karma*,karma-jasmine -> karma*,False
+axios/axios/v1.7.9,minimist,16,@commitlint/cli + @release-it/conventional-changelog + auto-changelog + coveralls + dtslint + handlebars + istanbul-instrumenter-loader + karma + karma-jasmine + karma-jasmine-ajax + karma-safari-launcher + karma-sauce-launcher + karma-sinon + multer + release-it + terser-webpack-plugin,@commitlint/cli -> @commitlint/read -> minimist,coveralls -> minimist,True
+axios/axios/v1.7.9,proxy-from-env,3,@release-it/conventional-changelog + karma-sauce-launcher + release-it,@release-it/conventional-changelog -> release-it* -> proxy-agent -> proxy-from-env,release-it -> proxy-agent -> proxy-from-env,True
+axios/axios/v1.7.9,release-it,1,@release-it/conventional-changelog,@release-it/conventional-changelog -> release-it*,@release-it/conventional-changelog -> release-it*,False
+axios/axios/v1.7.9,rollup,8,@rollup/plugin-babel + @rollup/plugin-commonjs + @rollup/plugin-json + @rollup/plugin-multi-entry + @rollup/plugin-node-resolve + karma-rollup-preprocessor + rollup-plugin-auto-external + rollup-plugin-terser,@rollup/plugin-babel -> rollup*,@rollup/plugin-babel -> rollup*,False
+axios/axios/v1.7.9,sinon,1,karma-sinon,karma-sinon -> sinon*,karma-sinon -> sinon*,False
+axios/axios/v1.7.9,typescript,2,@commitlint/cli + dtslint,@commitlint/cli -> @commitlint/load -> typescript,dtslint -> typescript*,True
+bigskysoftware/htmx/v2.0.4,@types/node,1,mocha-chrome,mocha-chrome -> chrome-launcher -> @types/node,mocha-chrome -> chrome-launcher -> @types/node,False
+bigskysoftware/htmx/v2.0.4,chai,2,chai-dom + mocha-webdriver,chai-dom -> chai*,chai-dom -> chai*,False
+bigskysoftware/htmx/v2.0.4,eslint,2,eslint-config-standard + eslint-plugin-import,eslint-config-standard -> eslint*,eslint-config-standard -> eslint*,False
+bigskysoftware/htmx/v2.0.4,eslint-plugin-import,1,eslint-config-standard,eslint-config-standard -> eslint-plugin-import*,eslint-config-standard -> eslint-plugin-import*,False
+bigskysoftware/htmx/v2.0.4,mocha,1,mocha-chrome,mocha-chrome -> mocha*,mocha-chrome -> mocha*,False
+bigskysoftware/htmx/v2.0.4,ws,1,mocha-webdriver,mocha-webdriver -> selenium-webdriver -> ws,mocha-webdriver -> selenium-webdriver -> ws,False
+hakimel/reveal.js/5.2.1,@babel/core,3,@babel/eslint-parser + @babel/preset-env + @rollup/plugin-babel,@babel/eslint-parser -> @babel/core*,@babel/eslint-parser -> @babel/core*,False
+hakimel/reveal.js/5.2.1,colors,1,node-qunit-puppeteer,node-qunit-puppeteer -> colors,node-qunit-puppeteer -> colors,False
+hakimel/reveal.js/5.2.1,through2,2,gulp-autoprefixer + gulp-header-comment,gulp-autoprefixer -> through2,gulp-autoprefixer -> through2,False
+hakimel/reveal.js/5.2.1,yargs,1,node-qunit-puppeteer,node-qunit-puppeteer -> puppeteer -> @puppeteer/browsers -> yargs,node-qunit-puppeteer -> puppeteer -> @puppeteer/browsers -> yargs,False
+Handlebars-lang/handlebars.js/v4.7.8,chai,2,chai-diff + dirty-chai,chai-diff -> chai*,chai-diff -> chai*,False
+Handlebars-lang/handlebars.js/v4.7.8,eslint,3,eslint-config-prettier + eslint-plugin-compat + eslint-plugin-es5,eslint-config-prettier -> eslint*,eslint-config-prettier -> eslint*,False
+Handlebars-lang/handlebars.js/v4.7.8,grunt,4,grunt-contrib-clean + grunt-contrib-concat + grunt-contrib-connect + grunt-shell,grunt-contrib-clean -> grunt*,grunt-contrib-clean -> grunt*,False
+Handlebars-lang/handlebars.js/v4.7.8,minimist,18,@playwright/test + babel-loader + dtslint + eslint + eslint-config-prettier + eslint-plugin-compat + eslint-plugin-es5 + grunt + grunt-babel + grunt-contrib-clean + grunt-contrib-concat + grunt-contrib-connect + grunt-contrib-uglify + grunt-shell + grunt-webpack + nyc + webpack + webpack-dev-server,@playwright/test -> @babel/core -> json5 -> minimist,eslint -> mkdirp -> minimist,True
+Handlebars-lang/handlebars.js/v4.7.8,semver,14,concurrently + dtslint + eslint + eslint-config-prettier + eslint-plugin-compat + eslint-plugin-es5 + grunt + grunt-contrib-clean + grunt-contrib-concat + grunt-contrib-connect + grunt-contrib-uglify + grunt-shell + husky + nyc,concurrently -> read-pkg -> normalize-package-data -> semver,dtslint -> tslint -> semver,True
+Handlebars-lang/handlebars.js/v4.7.8,source-map,2,nyc + uglify-js,nyc -> istanbul-lib-source-maps -> source-map,uglify-js -> source-map,True
+Handlebars-lang/handlebars.js/v4.7.8,typescript,1,dtslint,dtslint -> tslint -> typescript*,dtslint -> tslint -> typescript*,False
+Handlebars-lang/handlebars.js/v4.7.8,underscore,1,jison,jison -> nomnom -> underscore,jison -> nomnom -> underscore,False
+Handlebars-lang/handlebars.js/v4.7.8,webpack,3,babel-loader + grunt-webpack + webpack-dev-server,babel-loader -> webpack*,babel-loader -> webpack*,False
+Handlebars-lang/handlebars.js/v4.7.8,webpack-dev-server,1,grunt-webpack,grunt-webpack -> webpack-dev-server*,grunt-webpack -> webpack-dev-server*,False
+helmetjs/helmet/v8.0.0,@eslint/js,2,eslint + typescript-eslint,eslint -> @eslint/js,eslint -> @eslint/js,False
+helmetjs/helmet/v8.0.0,@types/node,6,@types/connect + @types/jest + @types/node-zopfli + @types/supertest + jest + ts-jest,@types/connect -> @types/node,@types/connect -> @types/node,False
+helmetjs/helmet/v8.0.0,eslint,1,typescript-eslint,typescript-eslint -> @typescript-eslint/eslint-plugin -> eslint*,typescript-eslint -> @typescript-eslint/eslint-plugin -> eslint*,False
+helmetjs/helmet/v8.0.0,jest,1,ts-jest,ts-jest -> jest*,ts-jest -> jest*,False
+helmetjs/helmet/v8.0.0,rollup,1,rollup-plugin-dts,rollup-plugin-dts -> rollup*,rollup-plugin-dts -> rollup*,False
+helmetjs/helmet/v8.0.0,typescript,4,@rollup/plugin-typescript + rollup-plugin-dts + ts-jest + typescript-eslint,@rollup/plugin-typescript -> typescript*,@rollup/plugin-typescript -> typescript*,False
+highlightjs/highlight.js/11.11.1,@typescript-eslint/parser,1,@typescript-eslint/eslint-plugin,@typescript-eslint/eslint-plugin -> @typescript-eslint/parser*,@typescript-eslint/eslint-plugin -> @typescript-eslint/parser*,False
+highlightjs/highlight.js/11.11.1,eslint,6,@typescript-eslint/eslint-plugin + @typescript-eslint/parser + eslint-config-standard + eslint-plugin-import + eslint-plugin-node + eslint-plugin-promise,@typescript-eslint/eslint-plugin -> eslint*,@typescript-eslint/eslint-plugin -> eslint*,False
+highlightjs/highlight.js/11.11.1,eslint-plugin-import,1,eslint-config-standard,eslint-config-standard -> eslint-plugin-import*,eslint-config-standard -> eslint-plugin-import*,False
+highlightjs/highlight.js/11.11.1,eslint-plugin-promise,1,eslint-config-standard,eslint-config-standard -> eslint-plugin-promise*,eslint-config-standard -> eslint-plugin-promise*,False
+highlightjs/highlight.js/11.11.1,glob,1,glob-promise,glob-promise -> glob*,glob-promise -> glob*,False
+highlightjs/highlight.js/11.11.1,lodash,1,http-server,http-server -> portfinder -> async -> lodash,http-server -> portfinder -> async -> lodash,False
+highlightjs/highlight.js/11.11.1,typescript,2,@typescript-eslint/eslint-plugin + @typescript-eslint/parser,@typescript-eslint/eslint-plugin -> ts-api-utils -> typescript*,@typescript-eslint/eslint-plugin -> ts-api-utils -> typescript*,False
+isaacs/node-glob/v10.4.5,@types/node,1,tap,tap -> @tapjs/test -> @isaacs/ts-node-temp-fork-for-pr-2009 -> @types/node*,tap -> @tapjs/test -> @isaacs/ts-node-temp-fork-for-pr-2009 -> @types/node*,False
+isaacs/node-glob/v10.4.5,foreground-child,4,rimraf + sync-content + tap + tshy,rimraf -> glob -> foreground-child,tshy -> foreground-child,True
+isaacs/node-glob/v10.4.5,jackspeak,4,rimraf + sync-content + tap + tshy,rimraf -> glob -> jackspeak,rimraf -> glob -> jackspeak,False
+isaacs/node-glob/v10.4.5,minimatch,5,rimraf + sync-content + tap + tshy + typedoc,rimraf -> glob -> minimatch,tshy -> minimatch,True
+isaacs/node-glob/v10.4.5,minipass,5,path-scurry + rimraf + sync-content + tap + tshy,path-scurry -> minipass,path-scurry -> minipass,False
+isaacs/node-glob/v10.4.5,mkdirp,3,sync-content + tap + tshy,sync-content -> mkdirp,sync-content -> mkdirp,False
+isaacs/node-glob/v10.4.5,package-json-from-dist,4,rimraf + sync-content + tap + tshy,rimraf -> glob -> package-json-from-dist,rimraf -> glob -> package-json-from-dist,False
+isaacs/node-glob/v10.4.5,path-scurry,4,rimraf + sync-content + tap + tshy,rimraf -> glob -> path-scurry,sync-content -> path-scurry,True
+isaacs/node-glob/v10.4.5,rimraf,3,sync-content + tap + tshy,sync-content -> rimraf,sync-content -> rimraf,False
+isaacs/node-glob/v10.4.5,sync-content,2,tap + tshy,tap -> @tapjs/test -> sync-content,tshy -> sync-content,True
+isaacs/node-glob/v10.4.5,tshy,1,tap,tap -> @tapjs/test -> tshy,tap -> @tapjs/test -> tshy,False
+jquery/jquery/4.0.0,@babel/core,2,@babel/cli + @babel/plugin-transform-for-of,@babel/cli -> @babel/core*,@babel/cli -> @babel/core*,False
+jquery/jquery/4.0.0,eslint,1,eslint-plugin-import,eslint-plugin-import -> eslint*,eslint-plugin-import -> eslint*,False
+jquery/jquery/4.0.0,jsdom,1,jquery-test-runner,jquery-test-runner -> jsdom,jquery-test-runner -> jsdom,False
+jquery/jquery/4.0.0,raw-body,1,jquery-test-runner,jquery-test-runner -> raw-body,jquery-test-runner -> raw-body,False
+Leaflet/Leaflet/v1.9.4,@rollup/plugin-json,1,rollup-plugin-git-version,rollup-plugin-git-version -> @rollup/plugin-json,rollup-plugin-git-version -> @rollup/plugin-json,False
+Leaflet/Leaflet/v1.9.4,karma,4,karma-edge-launcher + karma-ie-launcher + karma-safari-launcher + karma-sinon,karma-edge-launcher -> karma*,karma-edge-launcher -> karma*,False
+Leaflet/Leaflet/v1.9.4,rollup,3,@rollup/plugin-json + karma-rollup-preprocessor + rollup-plugin-git-version,@rollup/plugin-json -> rollup*,@rollup/plugin-json -> rollup*,False
+Leaflet/Leaflet/v1.9.4,sinon,1,karma-sinon,karma-sinon -> sinon*,karma-sinon -> sinon*,False
+Leaflet/Leaflet/v1.9.4,uglify-js,1,leafdoc,leafdoc -> handlebars -> uglify-js,leafdoc -> handlebars -> uglify-js,False
+markedjs/marked/v15.0.7,@semantic-release/commit-analyzer,5,@semantic-release/git + @semantic-release/github + @semantic-release/npm + @semantic-release/release-notes-generator + semantic-release,@semantic-release/git -> semantic-release* -> @semantic-release/commit-analyzer,semantic-release -> @semantic-release/commit-analyzer,True
+markedjs/marked/v15.0.7,@semantic-release/github,5,@semantic-release/commit-analyzer + @semantic-release/git + @semantic-release/npm + @semantic-release/release-notes-generator + semantic-release,@semantic-release/commit-analyzer -> semantic-release* -> @semantic-release/github,semantic-release -> @semantic-release/github,True
+markedjs/marked/v15.0.7,@semantic-release/npm,5,@semantic-release/commit-analyzer + @semantic-release/git + @semantic-release/github + @semantic-release/release-notes-generator + semantic-release,@semantic-release/commit-analyzer -> semantic-release* -> @semantic-release/npm,semantic-release -> @semantic-release/npm,True
+markedjs/marked/v15.0.7,@semantic-release/release-notes-generator,5,@semantic-release/commit-analyzer + @semantic-release/git + @semantic-release/github + @semantic-release/npm + semantic-release,@semantic-release/commit-analyzer -> semantic-release* -> @semantic-release/release-notes-generator,semantic-release -> @semantic-release/release-notes-generator,True
+markedjs/marked/v15.0.7,eslint,1,@markedjs/eslint-config,@markedjs/eslint-config -> eslint*,@markedjs/eslint-config -> eslint*,False
+markedjs/marked/v15.0.7,semantic-release,5,@semantic-release/commit-analyzer + @semantic-release/git + @semantic-release/github + @semantic-release/npm + @semantic-release/release-notes-generator,@semantic-release/commit-analyzer -> semantic-release*,@semantic-release/commit-analyzer -> semantic-release*,False
+markedjs/marked/v15.0.7,typescript,3,@markedjs/eslint-config + @rollup/plugin-typescript + dts-bundle-generator,@markedjs/eslint-config -> typescript-eslint -> typescript*,@rollup/plugin-typescript -> typescript*,True
+microsoft/monaco-editor/v0.52.2,glob,2,mocha + shelljs,mocha -> glob,mocha -> glob,False
+microsoft/monaco-editor/v0.52.2,jsonc-parser,1,vscode-json-languageservice,vscode-json-languageservice -> jsonc-parser,vscode-json-languageservice -> jsonc-parser,False
+microsoft/monaco-editor/v0.52.2,prettier,1,pretty-quick,pretty-quick -> prettier*,pretty-quick -> prettier*,False
+microsoft/monaco-editor/v0.52.2,terser,5,css-loader + file-loader + parcel + style-loader + webpack,css-loader -> webpack* -> terser-webpack-plugin -> terser,webpack -> terser-webpack-plugin -> terser,True
+microsoft/monaco-editor/v0.52.2,typescript,1,ts-node,ts-node -> typescript*,ts-node -> typescript*,False
+microsoft/monaco-editor/v0.52.2,vscode-languageserver-textdocument,3,vscode-css-languageservice + vscode-html-languageservice + vscode-json-languageservice,vscode-css-languageservice -> vscode-languageserver-textdocument,vscode-css-languageservice -> vscode-languageserver-textdocument,False
+microsoft/monaco-editor/v0.52.2,vscode-languageserver-types,3,vscode-css-languageservice + vscode-html-languageservice + vscode-json-languageservice,vscode-css-languageservice -> vscode-languageserver-types,vscode-css-languageservice -> vscode-languageserver-types,False
+microsoft/monaco-editor/v0.52.2,vscode-uri,3,vscode-css-languageservice + vscode-html-languageservice + vscode-json-languageservice,vscode-css-languageservice -> vscode-uri,vscode-css-languageservice -> vscode-uri,False
+microsoft/monaco-editor/v0.52.2,webpack,3,css-loader + file-loader + style-loader,css-loader -> webpack*,css-loader -> webpack*,False
+microsoft/TypeScript/v5.8.3,@eslint/js,7,@typescript-eslint/rule-tester + @typescript-eslint/type-utils + @typescript-eslint/utils + eslint + eslint-formatter-autolinkable-stylish + eslint-plugin-regexp + typescript-eslint,@typescript-eslint/rule-tester -> eslint* -> @eslint/js,eslint -> @eslint/js,True
+microsoft/TypeScript/v5.8.3,@types/node,1,knip,knip -> @types/node*,knip -> @types/node*,False
+microsoft/TypeScript/v5.8.3,@typescript-eslint/type-utils,1,typescript-eslint,typescript-eslint -> @typescript-eslint/eslint-plugin -> @typescript-eslint/type-utils,typescript-eslint -> @typescript-eslint/eslint-plugin -> @typescript-eslint/type-utils,False
+microsoft/TypeScript/v5.8.3,@typescript-eslint/utils,3,@typescript-eslint/rule-tester + @typescript-eslint/type-utils + typescript-eslint,@typescript-eslint/rule-tester -> @typescript-eslint/utils,@typescript-eslint/rule-tester -> @typescript-eslint/utils,False
+microsoft/TypeScript/v5.8.3,chalk,8,@typescript-eslint/rule-tester + @typescript-eslint/type-utils + @typescript-eslint/utils + eslint + eslint-formatter-autolinkable-stylish + eslint-plugin-regexp + mocha + typescript-eslint,@typescript-eslint/rule-tester -> eslint* -> chalk,eslint -> chalk,True
+microsoft/TypeScript/v5.8.3,chokidar,1,mocha,mocha -> chokidar,mocha -> chokidar,False
+microsoft/TypeScript/v5.8.3,diff,1,mocha,mocha -> diff,mocha -> diff,False
+microsoft/TypeScript/v5.8.3,eslint,6,@typescript-eslint/rule-tester + @typescript-eslint/type-utils + @typescript-eslint/utils + eslint-formatter-autolinkable-stylish + eslint-plugin-regexp + typescript-eslint,@typescript-eslint/rule-tester -> eslint*,@typescript-eslint/rule-tester -> eslint*,False
+microsoft/TypeScript/v5.8.3,glob,1,c8,c8 -> test-exclude -> glob,c8 -> test-exclude -> glob,False
+microsoft/TypeScript/v5.8.3,minimist,2,hereby + knip,hereby -> minimist,hereby -> minimist,False
+microsoft/TypeScript/v5.8.3,ms,8,@typescript-eslint/rule-tester + @typescript-eslint/type-utils + @typescript-eslint/utils + eslint + eslint-formatter-autolinkable-stylish + eslint-plugin-regexp + mocha + typescript-eslint,@typescript-eslint/rule-tester -> @typescript-eslint/typescript-estree -> debug -> ms,mocha -> ms,True
+microsoft/TypeScript/v5.8.3,tslib,1,@esfx/canceltoken,@esfx/canceltoken -> tslib,@esfx/canceltoken -> tslib,False
+microsoft/TypeScript/v5.8.3,typescript,5,@typescript-eslint/rule-tester + @typescript-eslint/type-utils + @typescript-eslint/utils + knip + typescript-eslint,@typescript-eslint/rule-tester -> @typescript-eslint/typescript-estree -> typescript*,@typescript-eslint/type-utils -> typescript*,True
+microsoft/vscode/1.99.0,@microsoft/1ds-core-js,1,@microsoft/1ds-post-js,@microsoft/1ds-post-js -> @microsoft/1ds-core-js,@microsoft/1ds-post-js -> @microsoft/1ds-core-js,False
+microsoft/vscode/1.99.0,@types/node,10,@types/gulp-svgmin + @types/http-proxy-agent + @types/webpack + @types/yauzl + @types/yazl + @vscode/gulp-electron + asar + electron + gulp-azure-storage + webpack,@types/gulp-svgmin -> @types/node,@types/gulp-svgmin -> @types/node,False
+microsoft/vscode/1.99.0,@types/sinon,1,@types/sinon-test,@types/sinon-test -> @types/sinon,@types/sinon-test -> @types/sinon,False
+microsoft/vscode/1.99.0,@types/yauzl,1,electron,electron -> extract-zip -> @types/yauzl,electron -> extract-zip -> @types/yauzl,False
+microsoft/vscode/1.99.0,@typescript-eslint/utils,2,@stylistic/eslint-plugin-ts + typescript-eslint,@stylistic/eslint-plugin-ts -> @typescript-eslint/utils,@stylistic/eslint-plugin-ts -> @typescript-eslint/utils,False
+microsoft/vscode/1.99.0,@vscode/ripgrep,1,@vscode/telemetry-extractor,@vscode/telemetry-extractor -> @vscode/ripgrep,@vscode/telemetry-extractor -> @vscode/ripgrep,False
+microsoft/vscode/1.99.0,chromium-pickle-js,1,asar,asar -> chromium-pickle-js,asar -> chromium-pickle-js,False
+microsoft/vscode/1.99.0,cookie,1,@vscode/vscode-perf,@vscode/vscode-perf -> cookie,@vscode/vscode-perf -> cookie,False
+microsoft/vscode/1.99.0,event-stream,3,@vscode/gulp-electron + gulp-azure-storage + gulp-untar,@vscode/gulp-electron -> event-stream,@vscode/gulp-electron -> event-stream,False
+microsoft/vscode/1.99.0,fancy-log,4,gulp + gulp-gzip + gulp-plumber + webpack-stream,gulp -> gulp-cli -> fancy-log,gulp-gzip -> fancy-log,True
+microsoft/vscode/1.99.0,gulp-filter,1,@vscode/gulp-electron,@vscode/gulp-electron -> gulp-filter,@vscode/gulp-electron -> gulp-filter,False
+microsoft/vscode/1.99.0,gulp-rename,1,@vscode/gulp-electron,@vscode/gulp-electron -> gulp-rename,@vscode/gulp-electron -> gulp-rename,False
+microsoft/vscode/1.99.0,http-proxy-agent,4,@vscode/l10n-dev + @vscode/proxy-agent + @vscode/test-electron + @vscode/test-web,@vscode/l10n-dev -> @azure-rest/ai-translation-text -> @azure/core-rest-pipeline -> http-proxy-agent,@vscode/proxy-agent -> http-proxy-agent,True
+microsoft/vscode/1.99.0,https-proxy-agent,6,@vscode/l10n-dev + @vscode/proxy-agent + @vscode/ripgrep + @vscode/telemetry-extractor + @vscode/test-electron + @vscode/test-web,@vscode/l10n-dev -> @azure-rest/ai-translation-text -> @azure/core-rest-pipeline -> https-proxy-agent,@vscode/proxy-agent -> https-proxy-agent,True
+microsoft/vscode/1.99.0,istanbul-lib-coverage,5,@vscode/test-cli + istanbul-lib-instrument + istanbul-lib-report + istanbul-lib-source-maps + istanbul-reports,@vscode/test-cli -> c8 -> istanbul-lib-coverage,istanbul-lib-instrument -> istanbul-lib-coverage,True
+microsoft/vscode/1.99.0,istanbul-lib-report,2,@vscode/test-cli + istanbul-reports,@vscode/test-cli -> c8 -> istanbul-lib-report,istanbul-reports -> istanbul-lib-report,True
+microsoft/vscode/1.99.0,istanbul-reports,1,@vscode/test-cli,@vscode/test-cli -> c8 -> istanbul-reports,@vscode/test-cli -> c8 -> istanbul-reports,False
+microsoft/vscode/1.99.0,mime,1,gulp-azure-storage,gulp-azure-storage -> mime,gulp-azure-storage -> mime,False
+microsoft/vscode/1.99.0,minimatch,13,@vscode/gulp-electron + @vscode/test-cli + asar + eslint + glob + gulp + gulp-azure-storage + gulp-filter + gulp-json-editor + gulp-untar + npm-run-all + rimraf + tsec,@vscode/gulp-electron -> gulp-filter -> multimatch -> minimatch,asar -> minimatch,True
+microsoft/vscode/1.99.0,minimist,5,@vscode/gulp-electron + @vscode/test-web + gulp-json-editor + gulp-untar + kerberos,@vscode/gulp-electron -> mkdirp -> minimist,@vscode/test-web -> minimist,True
+microsoft/vscode/1.99.0,mocha,1,@vscode/test-cli,@vscode/test-cli -> mocha,@vscode/test-cli -> mocha,False
+microsoft/vscode/1.99.0,path-browserify,1,@vscode/telemetry-extractor,@vscode/telemetry-extractor -> ts-morph -> @ts-morph/common -> path-browserify,@vscode/telemetry-extractor -> ts-morph -> @ts-morph/common -> path-browserify,False
+microsoft/vscode/1.99.0,postcss,1,css-loader,css-loader -> postcss,css-loader -> postcss,False
+microsoft/vscode/1.99.0,rimraf,2,@vscode/gulp-electron + gulp-untar,@vscode/gulp-electron -> rimraf,@vscode/gulp-electron -> rimraf,False
+microsoft/vscode/1.99.0,source-map,5,@types/webpack + gulp-sourcemaps + gulp-svgmin + istanbul-lib-source-maps + webpack,@types/webpack -> webpack -> terser-webpack-plugin -> terser -> source-map-support -> source-map,gulp-sourcemaps -> source-map,True
+microsoft/vscode/1.99.0,tslib,3,@vscode/l10n-dev + eslint-plugin-jsdoc + gulp-azure-storage,@vscode/l10n-dev -> @azure-rest/ai-translation-text -> tslib,@vscode/l10n-dev -> @azure-rest/ai-translation-text -> tslib,False
+microsoft/vscode/1.99.0,webpack,1,@types/webpack,@types/webpack -> webpack,@types/webpack -> webpack,False
+microsoft/vscode/1.99.0,xml2js,1,@vscode/l10n-dev,@vscode/l10n-dev -> xml2js,@vscode/l10n-dev -> xml2js,False
+microsoft/vscode/1.99.0,yazl,1,@vscode/gulp-electron,@vscode/gulp-electron -> gulp-vinyl-zip -> yazl,@vscode/gulp-electron -> gulp-vinyl-zip -> yazl,False
+mochajs/mocha/v10.8.2,@eslint/js,1,eslint,eslint -> @eslint/js,eslint -> @eslint/js,False
+mochajs/mocha/v10.8.2,chokidar,3,@11ty/eleventy + karma + karma-mocha-reporter,@11ty/eleventy -> chokidar,@11ty/eleventy -> chokidar,False
+mochajs/mocha/v10.8.2,debug,7,@11ty/eleventy + eslint + karma + karma-mocha-reporter + karma-sauce-launcher + nyc + remark,@11ty/eleventy -> debug,@11ty/eleventy -> debug,False
+mochajs/mocha/v10.8.2,diff,1,remark,remark -> remark-parse -> mdast-util-from-markdown -> uvu -> diff,remark -> remark-parse -> mdast-util-from-markdown -> uvu -> diff,False
+mochajs/mocha/v10.8.2,escape-string-regexp,3,@11ty/eleventy + eslint + karma-sauce-launcher,@11ty/eleventy -> @sindresorhus/slugify -> escape-string-regexp,eslint -> escape-string-regexp,True
+mochajs/mocha/v10.8.2,find-up,1,eslint,eslint -> find-up,eslint -> find-up,False
+mochajs/mocha/v10.8.2,glob,2,@11ty/eleventy + karma-sauce-launcher,@11ty/eleventy -> pretty -> js-beautify -> glob,@11ty/eleventy -> pretty -> js-beautify -> glob,False
+mochajs/mocha/v10.8.2,globals,1,eslint,eslint -> globals,eslint -> globals,False
+mochajs/mocha/v10.8.2,js-yaml,3,eslint + knip + markdownlint-cli,eslint -> js-yaml,eslint -> js-yaml,False
+mochajs/mocha/v10.8.2,jsdoc,2,@mocha/docdash + jsdoc-ts-utils,@mocha/docdash -> jsdoc*,@mocha/docdash -> jsdoc*,False
+mochajs/mocha/v10.8.2,karma,1,karma-mocha-reporter,karma-mocha-reporter -> karma*,karma-mocha-reporter -> karma*,False
+mochajs/mocha/v10.8.2,markdown-it,6,@11ty/eleventy + @mocha/docdash + jsdoc + jsdoc-ts-utils + markdown-it-anchor + markdown-it-attrs,@11ty/eleventy -> markdown-it,@11ty/eleventy -> markdown-it,False
+mochajs/mocha/v10.8.2,markdown-it-anchor,3,@mocha/docdash + jsdoc + jsdoc-ts-utils,@mocha/docdash -> jsdoc* -> markdown-it-anchor,jsdoc -> markdown-it-anchor,True
+mochajs/mocha/v10.8.2,minimatch,3,@11ty/eleventy + glob + karma-sauce-launcher,@11ty/eleventy -> ejs -> jake -> filelist -> minimatch,glob -> minimatch,True
+mochajs/mocha/v10.8.2,ms,1,needle,needle -> debug -> ms,needle -> debug -> ms,False
+mochajs/mocha/v10.8.2,rimraf,5,eslint + karma + karma-mocha-reporter + karma-sauce-launcher + nyc,eslint -> file-entry-cache -> flat-cache -> rimraf,karma -> rimraf,True
+mochajs/mocha/v10.8.2,rollup,5,@rollup/plugin-commonjs + @rollup/plugin-json + @rollup/plugin-multi-entry + @rollup/plugin-node-resolve + rollup-plugin-polyfill-node,@rollup/plugin-commonjs -> rollup*,@rollup/plugin-commonjs -> rollup*,False
+mochajs/mocha/v10.8.2,serialize-javascript,3,fail-on-errors-webpack-plugin + webpack + webpack-cli,fail-on-errors-webpack-plugin -> webpack* -> terser-webpack-plugin -> serialize-javascript,webpack -> terser-webpack-plugin -> serialize-javascript,True
+mochajs/mocha/v10.8.2,sinon,1,unexpected-sinon,unexpected-sinon -> sinon*,unexpected-sinon -> sinon*,False
+mochajs/mocha/v10.8.2,strip-ansi,8,@11ty/eleventy + eslint + karma + karma-mocha-reporter + karma-sauce-launcher + nyc + rollup-plugin-visualizer + yargs,@11ty/eleventy -> browser-sync -> yargs -> cliui -> strip-ansi,eslint -> strip-ansi,True
+mochajs/mocha/v10.8.2,strip-json-comments,5,@mocha/docdash + eslint + jsdoc + jsdoc-ts-utils + markdownlint-cli,@mocha/docdash -> jsdoc* -> strip-json-comments,jsdoc -> strip-json-comments,True
+mochajs/mocha/v10.8.2,supports-color,3,fail-on-errors-webpack-plugin + webpack + webpack-cli,fail-on-errors-webpack-plugin -> webpack* -> terser-webpack-plugin -> jest-worker -> supports-color,webpack -> terser-webpack-plugin -> jest-worker -> supports-color,True
+mochajs/mocha/v10.8.2,unexpected,4,unexpected-eventemitter + unexpected-map + unexpected-set + unexpected-sinon,unexpected-eventemitter -> unexpected*,unexpected-eventemitter -> unexpected*,False
+mochajs/mocha/v10.8.2,webpack,2,fail-on-errors-webpack-plugin + webpack-cli,fail-on-errors-webpack-plugin -> webpack*,fail-on-errors-webpack-plugin -> webpack*,False
+mochajs/mocha/v10.8.2,yargs,3,karma + karma-mocha-reporter + karma-sauce-launcher,karma -> yargs,karma -> yargs,False
+mochajs/mocha/v10.8.2,yargs-parser,5,@11ty/eleventy + karma + karma-mocha-reporter + karma-sauce-launcher + yargs,@11ty/eleventy -> browser-sync -> localtunnel -> yargs -> yargs-parser,yargs -> yargs-parser,True
+moment/moment/2.30.1,@types/node,3,grunt-karma + karma + karma-qunit,grunt-karma -> karma* -> socket.io -> engine.io -> @types/node,karma -> socket.io -> engine.io -> @types/node,True
+moment/moment/2.30.1,es6-promise,1,karma-sauce-launcher,karma-sauce-launcher -> saucelabs -> https-proxy-agent -> agent-base -> es6-promisify -> es6-promise,karma-sauce-launcher -> saucelabs -> https-proxy-agent -> agent-base -> es6-promisify -> es6-promise,False
+moment/moment/2.30.1,grunt,5,grunt-contrib-clean + grunt-contrib-concat + grunt-exec + grunt-karma + load-grunt-tasks,grunt-contrib-clean -> grunt*,grunt-contrib-clean -> grunt*,False
+moment/moment/2.30.1,grunt-cli,6,grunt + grunt-contrib-clean + grunt-contrib-concat + grunt-exec + grunt-karma + load-grunt-tasks,grunt -> grunt-cli,grunt -> grunt-cli,False
+moment/moment/2.30.1,karma,2,grunt-karma + karma-qunit,grunt-karma -> karma*,grunt-karma -> karma*,False
+moment/moment/2.30.1,lodash,12,benchmark + grunt + grunt-contrib-clean + grunt-contrib-concat + grunt-contrib-watch + grunt-env + grunt-exec + grunt-karma + karma + karma-qunit + karma-sauce-launcher + load-grunt-tasks,benchmark -> lodash,benchmark -> lodash,False
+moment/moment/2.30.1,qunit,2,karma-qunit + node-qunit,karma-qunit -> qunit*,karma-qunit -> qunit*,False
+moment/moment/2.30.1,uglify-js,2,grunt-contrib-uglify + node-qunit,grunt-contrib-uglify -> uglify-js,grunt-contrib-uglify -> uglify-js,False
+mongodb/node-mongodb-native/v6.15.0,@microsoft/tsdoc-config,2,@microsoft/api-extractor + eslint-plugin-tsdoc,@microsoft/api-extractor -> @microsoft/tsdoc-config,@microsoft/api-extractor -> @microsoft/tsdoc-config,False
+mongodb/node-mongodb-native/v6.15.0,@mongodb-js/saslprep,1,mongodb-legacy,mongodb-legacy -> mongodb -> @mongodb-js/saslprep,mongodb-legacy -> mongodb -> @mongodb-js/saslprep,False
+mongodb/node-mongodb-native/v6.15.0,@types/chai,2,@types/chai-subset + @types/sinon-chai,@types/chai-subset -> @types/chai,@types/chai-subset -> @types/chai,False
+mongodb/node-mongodb-native/v6.15.0,@types/node,3,@types/express + ts-node + v8-heapsnapshot,@types/express -> @types/body-parser -> @types/node,ts-node -> @types/node*,True
+mongodb/node-mongodb-native/v6.15.0,@types/sinon,1,@types/sinon-chai,@types/sinon-chai -> @types/sinon,@types/sinon-chai -> @types/sinon,False
+mongodb/node-mongodb-native/v6.15.0,@types/whatwg-url,2,mongodb-connection-string-url + mongodb-legacy,mongodb-connection-string-url -> @types/whatwg-url,mongodb-connection-string-url -> @types/whatwg-url,False
+mongodb/node-mongodb-native/v6.15.0,@typescript-eslint/parser,1,@typescript-eslint/eslint-plugin,@typescript-eslint/eslint-plugin -> @typescript-eslint/parser*,@typescript-eslint/eslint-plugin -> @typescript-eslint/parser*,False
+mongodb/node-mongodb-native/v6.15.0,bson,1,mongodb-legacy,mongodb-legacy -> mongodb -> bson,mongodb-legacy -> mongodb -> bson,False
+mongodb/node-mongodb-native/v6.15.0,chai,1,sinon-chai,sinon-chai -> chai*,sinon-chai -> chai*,False
+mongodb/node-mongodb-native/v6.15.0,chalk,11,@typescript-eslint/eslint-plugin + @typescript-eslint/parser + eslint + eslint-config-prettier + eslint-plugin-mocha + eslint-plugin-prettier + eslint-plugin-simple-import-sort + eslint-plugin-unused-imports + mocha + mocha-sinon + tsd,@typescript-eslint/eslint-plugin -> eslint* -> chalk,eslint -> chalk,True
+mongodb/node-mongodb-native/v6.15.0,eslint,7,@typescript-eslint/eslint-plugin + @typescript-eslint/parser + eslint-config-prettier + eslint-plugin-mocha + eslint-plugin-prettier + eslint-plugin-simple-import-sort + eslint-plugin-unused-imports,@typescript-eslint/eslint-plugin -> eslint*,@typescript-eslint/eslint-plugin -> eslint*,False
+mongodb/node-mongodb-native/v6.15.0,js-yaml,10,@typescript-eslint/eslint-plugin + @typescript-eslint/parser + eslint + eslint-config-prettier + eslint-plugin-mocha + eslint-plugin-prettier + eslint-plugin-simple-import-sort + eslint-plugin-unused-imports + mocha + mocha-sinon,@typescript-eslint/eslint-plugin -> eslint* -> @eslint/eslintrc -> js-yaml,mocha -> js-yaml,True
+mongodb/node-mongodb-native/v6.15.0,mocha,1,mocha-sinon,mocha-sinon -> mocha*,mocha-sinon -> mocha*,False
+mongodb/node-mongodb-native/v6.15.0,mongodb-connection-string-url,1,mongodb-legacy,mongodb-legacy -> mongodb -> mongodb-connection-string-url,mongodb-legacy -> mongodb -> mongodb-connection-string-url,False
+mongodb/node-mongodb-native/v6.15.0,nyc,1,@istanbuljs/nyc-config-typescript,@istanbuljs/nyc-config-typescript -> nyc*,@istanbuljs/nyc-config-typescript -> nyc*,False
+mongodb/node-mongodb-native/v6.15.0,prettier,1,eslint-plugin-prettier,eslint-plugin-prettier -> prettier*,eslint-plugin-prettier -> prettier*,False
+mongodb/node-mongodb-native/v6.15.0,semver,7,@istanbuljs/nyc-config-typescript + @mongodb-js/zstd + @typescript-eslint/eslint-plugin + @typescript-eslint/parser + mongodb-client-encryption + nyc + tsd,@istanbuljs/nyc-config-typescript -> nyc* -> istanbul-lib-report -> make-dir -> semver,@typescript-eslint/parser -> @typescript-eslint/typescript-estree -> semver,True
+mongodb/node-mongodb-native/v6.15.0,sinon,2,mocha-sinon + sinon-chai,mocha-sinon -> sinon*,mocha-sinon -> sinon*,False
+mongodb/node-mongodb-native/v6.15.0,typescript,4,@typescript-eslint/eslint-plugin + @typescript-eslint/parser + ts-node + typescript-cached-transpile,@typescript-eslint/eslint-plugin -> ts-api-utils -> typescript*,ts-node -> typescript*,True
+mrdoob/three.js/r174,eslint,2,eslint-plugin-compat + eslint-plugin-import,eslint-plugin-compat -> eslint*,eslint-plugin-compat -> eslint*,False
+PrismJS/prism/v1.29.0,eslint,2,eslint-plugin-jsdoc + eslint-plugin-regexp,eslint-plugin-jsdoc -> eslint*,eslint-plugin-jsdoc -> eslint*,False
+PrismJS/prism/v1.29.0,pump,1,danger,danger -> @octokit/rest -> universal-user-agent -> os-name -> windows-release -> execa -> get-stream -> pump,danger -> @octokit/rest -> universal-user-agent -> os-name -> windows-release -> execa -> get-stream -> pump,False
+PrismJS/prism/v1.29.0,refa,3,eslint-plugin-regexp + regexp-ast-analysis + scslre,eslint-plugin-regexp -> refa,eslint-plugin-regexp -> refa,False
+PrismJS/prism/v1.29.0,regexp-ast-analysis,2,eslint-plugin-regexp + scslre,eslint-plugin-regexp -> scslre -> regexp-ast-analysis,scslre -> regexp-ast-analysis,True
+PrismJS/prism/v1.29.0,regexpp,6,eslint + eslint-plugin-jsdoc + eslint-plugin-regexp + refa + regexp-ast-analysis + scslre,eslint -> regexpp,eslint -> regexpp,False
+PrismJS/prism/v1.29.0,scslre,1,eslint-plugin-regexp,eslint-plugin-regexp -> scslre,eslint-plugin-regexp -> scslre,False
+sinonjs/sinon/v19.0.2,@babel/core,4,babel-plugin-istanbul + babelify + esbuild-plugin-istanbul + nyc,babel-plugin-istanbul -> istanbul-lib-instrument -> @babel/core,babelify -> @babel/core*,True
+sinonjs/sinon/v19.0.2,@sinonjs/commons,4,@sinonjs/fake-timers + @sinonjs/referee + @sinonjs/samsam + nise,@sinonjs/fake-timers -> @sinonjs/commons,@sinonjs/fake-timers -> @sinonjs/commons,False
+sinonjs/sinon/v19.0.2,@sinonjs/fake-timers,1,nise,nise -> @sinonjs/fake-timers,nise -> @sinonjs/fake-timers,False
+sinonjs/sinon/v19.0.2,@sinonjs/samsam,1,@sinonjs/referee,@sinonjs/referee -> @sinonjs/samsam,@sinonjs/referee -> @sinonjs/samsam,False
+sinonjs/sinon/v19.0.2,debug,14,@babel/core + @mochify/cli + @mochify/driver-puppeteer + @mochify/driver-webdriver + @sinonjs/eslint-config + babel-plugin-istanbul + babelify + dependency-check + esbuild-plugin-istanbul + lint-staged + mocha + nyc + puppeteer + unimported,@babel/core -> debug,@babel/core -> debug,False
+sinonjs/sinon/v19.0.2,mocha,3,@mochify/cli + @mochify/driver-puppeteer + @mochify/driver-webdriver,@mochify/cli -> @mochify/mochify -> mocha,@mochify/cli -> @mochify/mochify -> mocha,False
+sinonjs/sinon/v19.0.2,puppeteer,1,@mochify/driver-puppeteer,@mochify/driver-puppeteer -> puppeteer,@mochify/driver-puppeteer -> puppeteer,False
+sinonjs/sinon/v19.0.2,semver,7,@mochify/driver-puppeteer + @sinonjs/eslint-config + babel-plugin-istanbul + esbuild-plugin-istanbul + nyc + puppeteer + unimported,@mochify/driver-puppeteer -> puppeteer -> @puppeteer/browsers -> semver,@sinonjs/eslint-config -> eslint-plugin-compat -> semver,True
+sinonjs/sinon/v19.0.2,supports-color,8,@mochify/cli + @mochify/driver-puppeteer + @mochify/driver-webdriver + @sinonjs/eslint-config + esbuild-plugin-istanbul + mocha + nyc + unimported,@mochify/cli -> @mochify/mochify -> mocha -> log-symbols -> chalk -> supports-color,nyc -> istanbul-lib-report -> supports-color,True
+socketio/socket.io/4.7.5,accepts,1,engine.io,engine.io -> accepts,engine.io -> accepts,False
+socketio/socket.io/4.7.5,base64id,1,engine.io,engine.io -> base64id,engine.io -> base64id,False
+socketio/socket.io/4.7.5,cors,1,engine.io,engine.io -> cors,engine.io -> cors,False
+socketio/socket.io/4.7.5,debug,7,engine.io + mocha + nyc + socket.io-client + socket.io-parser + superagent + supertest,engine.io -> debug,engine.io -> debug,False
+socketio/socket.io/4.7.5,rimraf,1,nyc,nyc -> rimraf,nyc -> rimraf,False
+socketio/socket.io/4.7.5,socket.io-parser,1,socket.io-client,socket.io-client -> socket.io-parser,socket.io-client -> socket.io-parser,False
+socketio/socket.io/4.7.5,typescript,1,ts-node,ts-node -> typescript*,ts-node -> typescript*,False
+tj/commander.js/v13.1.0,@eslint/js,4,eslint + eslint-config-prettier + eslint-plugin-jest + typescript-eslint,eslint -> @eslint/js,eslint -> @eslint/js,False
+tj/commander.js/v13.1.0,@types/node,3,@types/jest + jest + ts-jest,@types/jest -> expect -> jest-util -> @types/node,jest -> @jest/core -> @types/node,True
+tj/commander.js/v13.1.0,eslint,3,eslint-config-prettier + eslint-plugin-jest + typescript-eslint,eslint-config-prettier -> eslint*,eslint-config-prettier -> eslint*,False
+tj/commander.js/v13.1.0,jest,1,ts-jest,ts-jest -> jest*,ts-jest -> jest*,False
+tj/commander.js/v13.1.0,typescript,3,eslint-plugin-jest + ts-jest + typescript-eslint,eslint-plugin-jest -> @typescript-eslint/utils -> typescript*,ts-jest -> typescript*,True
+twbs/bootstrap/v5.3.3,@babel/core,4,@babel/cli + @babel/preset-env + @rollup/plugin-babel + rollup-plugin-istanbul,@babel/cli -> @babel/core*,@babel/cli -> @babel/core*,False
+twbs/bootstrap/v5.3.3,eslint,4,eslint-config-xo + eslint-plugin-import + eslint-plugin-markdown + eslint-plugin-unicorn,eslint-config-xo -> eslint*,eslint-config-xo -> eslint*,False
+twbs/bootstrap/v5.3.3,globby,2,stylelint + stylelint-config-twbs-bootstrap,stylelint -> globby,stylelint -> globby,False
+twbs/bootstrap/v5.3.3,karma,3,karma-browserstack-launcher + karma-jasmine + karma-jasmine-html-reporter,karma-browserstack-launcher -> karma*,karma-browserstack-launcher -> karma*,False
+twbs/bootstrap/v5.3.3,karma-jasmine,1,karma-jasmine-html-reporter,karma-jasmine-html-reporter -> karma-jasmine*,karma-jasmine-html-reporter -> karma-jasmine*,False
+twbs/bootstrap/v5.3.3,postcss,6,autoprefixer + find-unused-sass-variables + postcss-cli + rtlcss + stylelint + stylelint-config-twbs-bootstrap,autoprefixer -> postcss*,autoprefixer -> postcss*,False
+twbs/bootstrap/v5.3.3,rollup,1,karma-rollup-preprocessor,karma-rollup-preprocessor -> rollup*,karma-rollup-preprocessor -> rollup*,False
+twbs/bootstrap/v5.3.3,sass,1,sass-true,sass-true -> sass*,sass-true -> sass*,False
+twbs/bootstrap/v5.3.3,stylelint,1,stylelint-config-twbs-bootstrap,stylelint-config-twbs-bootstrap -> stylelint*,stylelint-config-twbs-bootstrap -> stylelint*,False
+typeorm/typeorm/0.3.22,@eslint/js,2,eslint + typescript-eslint,eslint -> @eslint/js,eslint -> @eslint/js,False
+typeorm/typeorm/0.3.22,@types/chai,2,@types/chai-as-promised + @types/sinon-chai,@types/chai-as-promised -> @types/chai,@types/chai-as-promised -> @types/chai,False
+typeorm/typeorm/0.3.22,@types/node,7,@types/gulp-rename + @types/gulp-sourcemaps + @types/sha.js + gulp-replace + gulpclass + mssql + ts-node,@types/gulp-rename -> @types/node,@types/gulp-rename -> @types/node,False
+typeorm/typeorm/0.3.22,@types/sinon,1,@types/sinon-chai,@types/sinon-chai -> @types/sinon,@types/sinon-chai -> @types/sinon,False
+typeorm/typeorm/0.3.22,buffer,1,mssql,mssql -> tedious -> bl -> buffer,mssql -> tedious -> bl -> buffer,False
+typeorm/typeorm/0.3.22,chai,2,chai-as-promised + sinon-chai,chai-as-promised -> chai*,chai-as-promised -> chai*,False
+typeorm/typeorm/0.3.22,debug,6,eslint + mocha + mssql + nyc + sqlite3 + typescript-eslint,eslint -> debug,eslint -> debug,False
+typeorm/typeorm/0.3.22,eslint,1,typescript-eslint,typescript-eslint -> eslint*,typescript-eslint -> eslint*,False
+typeorm/typeorm/0.3.22,glob,1,rimraf,rimraf -> glob,rimraf -> glob,False
+typeorm/typeorm/0.3.22,gulp,1,gulpclass,gulpclass -> gulp,gulpclass -> gulp,False
+typeorm/typeorm/0.3.22,pg,1,pg-query-stream,pg-query-stream -> pg*,pg-query-stream -> pg*,False
+typeorm/typeorm/0.3.22,sinon,1,sinon-chai,sinon-chai -> sinon*,sinon-chai -> sinon*,False
+typeorm/typeorm/0.3.22,tslib,1,mssql,mssql -> tedious -> @azure/core-auth -> tslib,mssql -> tedious -> @azure/core-auth -> tslib,False
+typeorm/typeorm/0.3.22,typescript,3,gulp-typescript + ts-node + typescript-eslint,gulp-typescript -> typescript*,gulp-typescript -> typescript*,False
+uuidjs/uuid/v11.1.0,@eslint/js,6,@babel/eslint-parser + eslint + eslint-config-prettier + eslint-plugin-prettier + neostandard + typescript-eslint,@babel/eslint-parser -> eslint* -> @eslint/js,eslint -> @eslint/js,True
+uuidjs/uuid/v11.1.0,commander,1,lint-staged,lint-staged -> commander,lint-staged -> commander,False
+uuidjs/uuid/v11.1.0,eslint,5,@babel/eslint-parser + eslint-config-prettier + eslint-plugin-prettier + neostandard + typescript-eslint,@babel/eslint-parser -> eslint*,@babel/eslint-parser -> eslint*,False
+uuidjs/uuid/v11.1.0,globals,1,neostandard,neostandard -> globals,neostandard -> globals,False
+uuidjs/uuid/v11.1.0,prettier,2,eslint-plugin-prettier + runmd,eslint-plugin-prettier -> prettier*,eslint-plugin-prettier -> prettier*,False
+uuidjs/uuid/v11.1.0,typescript,3,@commitlint/cli + neostandard + typescript-eslint,@commitlint/cli -> @commitlint/load -> cosmiconfig-typescript-loader -> typescript*,typescript-eslint -> typescript*,True
+uuidjs/uuid/v11.1.0,typescript-eslint,1,neostandard,neostandard -> typescript-eslint,neostandard -> typescript-eslint,False

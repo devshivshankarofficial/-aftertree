@@ -1,0 +1,26 @@
+{
+  "name": "aftertree",
+  "version": "1.2.0-rc.1",
+  "description": "Preview npm dependency removals, trace the roots keeping a specific version, and verify a migration against two lockfiles. Offline CLI and JavaScript API.",
+  "repository": {"type":"git","url":"git+https://github.com/devshivshankarofficial/aftertree.git"},
+  "bugs": {"url":"https://github.com/devshivshankarofficial/aftertree/issues"},
+  "homepage": "https://github.com/devshivshankarofficial/aftertree#readme",
+  "license": "MIT",
+  "keywords": ["npm", "cli", "package-lock", "dependency-graph", "migration", "dependencies", "uninstall", "lockfile", "diff"],
+  "bin": { "aftertree": "cli.js" },
+  "type": "module",
+  "exports": { ".": { "types": "./index.d.ts", "import": "./analyze.js" } },
+  "types": "./index.d.ts",
+  "files": ["cli.js", "analyze.js", "report.js", "explorer.html", "index.d.ts", "demo.json"],
+  "engines": { "node": ">=20" },
+  "publishConfig": { "registry": "https://registry.npmjs.org/", "access": "public", "tag": "next" },
+  "scripts": {
+    "test": "node --test test/analyze.test.js test/cli.test.js test/preview.test.js test/release.test.js",
+    "verify": "node test/compare-npm.js",
+    "real": "node test/real.js",
+    "targets": "node test/targets.js",
+    "smoke": "node test/registry.js",
+    "check": "npm test && npm run verify && npm run smoke",
+    "prepublishOnly": "npm run check"
+  }
+}
