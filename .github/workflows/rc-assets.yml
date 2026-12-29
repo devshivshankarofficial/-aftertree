@@ -1,0 +1,33 @@
+name: Verify and attach 1.2.0-rc.1 assets
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  attach:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 498eabcfa0eb1010e9f7d068ebf4a46c12bede22
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Rebuild and compare both files with the reviewed checksums
+        run: |
+          node cli.js --demo --html jest ts-jest > Aftertree.html
+          npm pack --ignore-scripts
+          cat > SHA256SUMS.txt <<'SUMS'
+          a05d4fa459bafa52ad26b516715e1303898c826b0e54863eb22f6ebc6ce3c3db  Aftertree.html
+          aed6ff58b14ebc0f39b948e312fabf1fcbf97edac16174b3dc85216c46150a71  aftertree-1.2.0-rc.1.tgz
+          SUMS
+          sha256sum -c SHA256SUMS.txt
+      - name: Attach verified files without overwriting existing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v1.2.0-rc.1 Aftertree.html aftertree-1.2.0-rc.1.tgz SHA256SUMS.txt
