@@ -1,0 +1,2012 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-0zdAdIwgO21mousLPB9cY7N6cofKmbQ7IjYtvzAtLuY='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Aftertree · Dependency explorer</title>
+    <style>
+      :root {
+        --paper: #f5f6f2;
+        --ink: #132e2d;
+        --muted: #546967;
+        --stroke: #dce4e0;
+        --teal: #006b59;
+        --green: #bbea80;
+        --soft: #e4f4e9;
+        --night: #103c36;
+        --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 0;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: auto;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      .file:focus-within {
+        outline: 3px solid #579fe4;
+        outline-offset: 3px;
+      }
+      button:hover:not(:disabled) {
+        filter: brightness(0.95);
+      }
+      button:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      button.primary,
+      .file {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 15px;
+        border-radius: 8px;
+        background: var(--night);
+        color: white;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .file:hover {
+        background: var(--teal);
+      }
+      .page {
+        max-width: 1232px;
+        padding: 0 32px;
+        margin: auto;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .split {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .mono,
+      code {
+        font-family: var(--mono);
+        overflow-wrap: anywhere;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--stroke);
+      }
+      header .page {
+        height: 70px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 750;
+        font-size: 22px;
+        letter-spacing: -0.9px;
+      }
+      .logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: var(--night);
+        display: grid;
+        place-items: center;
+      }
+      .brand small {
+        border-left: 1px solid var(--stroke);
+        padding-left: 16px;
+        margin-left: 6px;
+        font-size: 13px;
+        letter-spacing: 0;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .local {
+        font-size: 12px;
+        display: flex;
+        gap: 6px;
+        color: #455f5a;
+        align-items: center;
+        margin-right: 9px;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #179571;
+        border-radius: 50%;
+      }
+      .intro {
+        margin: 31px 0 22px;
+        align-items: flex-end;
+      }
+      h1 {
+        font-size: 32px;
+        letter-spacing: -1.3px;
+        line-height: 1.25;
+        margin-bottom: 5px;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.45px;
+      }
+      h3 {
+        font-size: 14px;
+        letter-spacing: -0.2px;
+      }
+      .mode {
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #49645e;
+        padding-bottom: 3px;
+      }
+      .mode select {
+        background: transparent;
+        border: 0;
+        font-weight: 600;
+        padding: 5px 0;
+      }
+      .box {
+        background: white;
+        border: 1px solid var(--stroke);
+        box-shadow: 0 2px 4px #183b2b03;
+        border-radius: 15px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .panel {
+        padding: 21px;
+      }
+      .main {
+        display: grid;
+        grid-template-columns: 325px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .stack {
+        display: grid;
+        gap: 18px;
+        min-width: 0;
+      }
+      .link {
+        color: var(--teal);
+        font-size: 12px;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+      .link:hover {
+        text-decoration: underline;
+      }
+      .counter {
+        color: var(--teal);
+        font-size: 12px;
+        background: var(--soft);
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 6px;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #d6e0da;
+        border-radius: 8px;
+        padding: 8px 11px;
+        color: #617672;
+        background: white;
+      }
+      .search:focus-within {
+        border-color: #007761;
+        box-shadow: 0 0 0 2px #77bfa247;
+      }
+      .search input {
+        border: 0;
+        background: transparent;
+        outline: none;
+        width: 100%;
+        min-width: 0;
+        color: var(--ink);
+        font-size: 13px;
+        padding: 0;
+      }
+      .search svg {
+        width: 16px;
+        flex: none;
+      }
+      .search input::placeholder {
+        color: #657974;
+      }
+      .introtext {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 6px 0 15px;
+      }
+      .heads {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11.5px;
+        color: var(--muted);
+        margin: 15px 0 5px;
+      }
+      .choices {
+        display: grid;
+        gap: 5px;
+        max-height: 324px;
+        overflow: auto;
+        padding: 3px;
+        margin: 0 -3px;
+      }
+      .dep {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 9px;
+        border: 1px solid var(--stroke);
+        border-radius: 9px;
+        cursor: pointer;
+        min-height: 55px;
+      }
+      .dep.on {
+        background: #edf8ef;
+        border-color: #9bcfb3;
+      }
+      .dep:hover {
+        border-color: var(--teal);
+      }
+      .dep input {
+        accent-color: var(--teal);
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        flex: none;
+      }
+      .dep > div {
+        flex: 1;
+        min-width: 0;
+      }
+      .dep strong {
+        display: block;
+        font-family: var(--mono);
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      .dep small {
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+      .solo {
+        font-size: 13px;
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+      .selection {
+        margin-top: 16px;
+      }
+      .secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 13px;
+        gap: 8px;
+        border: 1px solid #cddbd4;
+        border-radius: 8px;
+        background: white;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .wide {
+        width: 100%;
+      }
+      .form {
+        margin-top: 13px;
+        border-radius: 9px;
+        background: var(--soft);
+        padding: 12px;
+        overflow-wrap: anywhere;
+        color: #104e40;
+        font-size: 13px;
+      }
+      .form button {
+        margin-top: 8px;
+        display: block;
+        color: var(--teal);
+        text-align: left;
+      }
+      .recommend {
+        width: 100%;
+        text-align: left;
+        padding: 12px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .recommend + .recommend {
+        border-top: 1px solid var(--stroke);
+        border-radius: 0;
+      }
+      .recommend small {
+        font-weight: 400;
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .recommend:last-child {
+        padding-bottom: 0;
+      }
+      .arrow {
+        width: 8px;
+        height: 8px;
+        border: solid var(--teal);
+        border-width: 1.5px 1.5px 0 0;
+        transform: rotate(45deg);
+        margin-right: 6px;
+        flex: none;
+      }
+      .subtle {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 0 4px;
+      }
+      .impact {
+        border-radius: 16px;
+        color: white;
+        background: var(--night);
+        padding: 25px 26px 0;
+        overflow: hidden;
+      }
+      .score {
+        display: grid;
+        grid-template-columns: minmax(195px, 0.87fr) minmax(0, 1.13fr);
+        gap: 22px;
+        align-items: center;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 650;
+        color: #bed8ce;
+        letter-spacing: 1.35px;
+        text-transform: uppercase;
+      }
+      .value {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 2px 0 3px;
+      }
+      .value strong {
+        font-size: clamp(44px, 5.4vw, 70px);
+        font-weight: 600;
+        color: var(--green);
+        letter-spacing: -3px;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+      .value span {
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .remaining {
+        font-size: 14px;
+        color: #ddede6;
+        letter-spacing: 0.05px;
+      }
+      .risk {
+        color: #d2e8df;
+        font-size: 12px;
+      }
+      .map {
+        display: grid;
+        gap: 3px;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        align-content: center;
+        min-height: 70px;
+      }
+      .map i {
+        display: block;
+        background: #5a827b;
+        aspect-ratio: 1;
+        border-radius: 1.5px;
+        max-height: 12px;
+        width: 100%;
+      }
+      .map .gone,
+      .key.gone {
+        background: var(--green);
+      }
+      .key {
+        width: 9px;
+        height: 9px;
+        background: #5a827b;
+        border-radius: 2px;
+        display: inline-block;
+        margin-right: 5px;
+      }
+      .legend {
+        display: flex;
+        gap: 13px;
+        justify-content: flex-end;
+        font-size: 11.5px;
+        color: #c6dcd5;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .legend b {
+        color: white;
+        font-weight: 600;
+      }
+      .measures {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 17px 0 19px;
+        margin-top: 22px;
+        border-top: 1px solid #3d625b;
+      }
+      .measures div {
+        padding-left: 18px;
+        border-left: 1px solid #3d625b;
+      }
+      .measures div:first-child {
+        padding-left: 0;
+        border: 0;
+      }
+      .measures span {
+        display: block;
+        font-size: 12px;
+        color: #c6dcd5;
+      }
+      .measures b {
+        display: block;
+        font-size: 23px;
+        margin-bottom: 1px;
+        letter-spacing: -0.6px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .tabletop {
+        padding: 19px 21px 15px;
+      }
+      .filters {
+        padding: 0 21px 16px;
+        gap: 10px;
+      }
+      .filters .search {
+        flex: 1;
+        max-width: 290px;
+        min-width: 0;
+      }
+      .tabs {
+        display: flex;
+        gap: 2px;
+        padding: 3px;
+        background: #f1f5f2;
+        border-radius: 8px;
+      }
+      .tabs button {
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 550;
+        color: var(--muted);
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .tabs button[aria-pressed='true'] {
+        background: white;
+        color: var(--ink);
+        box-shadow: 0 1px 3px #12392e25;
+      }
+      .tabs button span {
+        margin-left: 3px;
+        color: var(--teal);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        text-align: left;
+        font-size: 12px;
+      }
+      col.pkg {
+        width: 41%;
+      }
+      col.ver {
+        width: 18%;
+      }
+      col.own {
+        width: 22%;
+      }
+      col.status {
+        width: 19%;
+      }
+      th,
+      td {
+        padding: 12px 10px;
+        border-block: 1px solid #e6ece8;
+        overflow-wrap: anywhere;
+      }
+      td:first-child,
+      th:first-child {
+        padding-left: 21px;
+      }
+      th {
+        background: #f7f9f7;
+        padding-block: 9px;
+        color: #5b6b68;
+        font-size: 11.4px;
+        font-weight: 600;
+      }
+      td button {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 12.5px;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      tbody tr:hover {
+        background: #f6faf7;
+        cursor: pointer;
+      }
+      tbody tr:hover td button {
+        color: var(--teal);
+        text-decoration: underline;
+      }
+      .statuspill {
+        padding: 4px 8px;
+        color: #2e5e64;
+        background: #eaf1f2;
+        border-radius: 6px;
+        white-space: nowrap;
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+      .statuspill.out {
+        background: #e6f5da;
+        color: #386426;
+      }
+      .smallrow {
+        padding: 14px 21px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .empty {
+        color: var(--muted);
+        padding: 20px 4px;
+        font-size: 13px;
+      }
+      .warning {
+        color: #78471b;
+        background: #fff1dc;
+        border: 1px solid #edd2ab;
+        margin: 0 0 17px;
+        padding: 14px 18px;
+        border-radius: 9px;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      .warning p + p {
+        margin-top: 4px;
+      }
+      footer {
+        margin: 24px auto 0;
+        padding: 18px 0 25px;
+        border-top: 1px solid var(--stroke);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      dialog {
+        border: 1px solid var(--stroke);
+        border-radius: 16px;
+        max-width: min(530px, 94vw);
+        width: 100%;
+        color: var(--ink);
+        box-shadow: 0 18px 80px #0c2e283a;
+        padding: 23px;
+        overflow-wrap: anywhere;
+      }
+      dialog::backdrop {
+        background: #16342f64;
+      }
+      .x {
+        font-size: 22px;
+        line-height: 1;
+        padding: 3px 7px;
+      }
+      .path {
+        margin: 13px 0 18px;
+        padding: 11px;
+        background: var(--paper);
+        font-family: var(--mono);
+        font-size: 12px;
+        border-radius: 7px;
+      }
+      .chain {
+        font-family: var(--mono);
+        padding: 11px 0;
+        font-size: 12px;
+        border-bottom: 1px solid var(--stroke);
+        line-height: 1.75;
+      }
+      .chain b {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        margin-right: 8px;
+        display: block;
+        color: var(--teal);
+      }
+      .chain.removed {
+        color: var(--muted);
+      }
+      .actions {
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .copy {
+        margin-top: 10px;
+        border: 1px solid var(--stroke);
+        border-radius: 7px;
+        width: 100%;
+        resize: vertical;
+        font: 12px var(--mono);
+        padding: 8px;
+      }
+      @media (max-width: 1000px) {
+        .page {
+          padding: 0 20px;
+        }
+        .main {
+          grid-template-columns: 275px minmax(0, 1fr);
+          gap: 15px;
+        }
+        .score {
+          gap: 14px;
+          grid-template-columns: 1fr 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .value {
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        .impact {
+          padding: 20px 19px 0;
+        }
+        .filters {
+          flex-wrap: wrap;
+        }
+        .filters .search {
+          max-width: 100%;
+          flex-basis: 180px;
+        }
+        .value span {
+          font-size: 14px;
+        }
+        .map {
+          gap: 2px;
+        }
+        .measures div {
+          padding-left: 10px;
+        }
+        .filters,
+        .tabletop {
+          padding-inline: 15px;
+        }
+      }
+      @media (max-width: 760px) {
+        header .page {
+          height: 60px;
+        }
+        .brand small,
+        .local {
+          display: none;
+        }
+        .intro {
+          display: block;
+          margin: 20px 0 12px;
+        }
+        .intro .mode {
+          padding: 4px 0 0;
+        }
+        .main {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+        }
+        .stack {
+          display: contents;
+        }
+        .main > * {
+          width: 100%;
+        }
+        .stack > * {
+          width: 100%;
+        }
+        .impact {
+          order: 1;
+        }
+        .picker {
+          order: 2;
+        }
+        .results {
+          order: 4;
+        }
+        .presets {
+          order: 3;
+        }
+        .subtle {
+          order: 5;
+        }
+        .page {
+          padding: 0 14px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+        .score {
+          grid-template-columns: 1fr 1fr;
+        }
+        .measures span {
+          font-size: 11px;
+        }
+        .map {
+          min-height: 0;
+        }
+        .legend {
+          gap: 6px;
+          font-size: 10.5px;
+        }
+        .filters .search {
+          flex-basis: 100%;
+          max-width: 100%;
+        }
+        .tabs {
+          width: 100%;
+        }
+        .tabs button {
+          flex: 1;
+        }
+        .choices {
+          max-height: 284px;
+        }
+        #description {
+          overflow-wrap: anywhere;
+        }
+        .remaining {
+          font-size: 12px;
+        }
+        .file {
+          font-size: 12px;
+          padding: 8px 10px;
+        }
+        .tabletop h2 {
+          font-size: 16px;
+        }
+        .results th:nth-child(3),
+        .results td:nth-child(3),
+        col.own {
+          display: none;
+        }
+        col.pkg {
+          width: 52%;
+        }
+        col.ver {
+          width: 23%;
+        }
+        col.status {
+          width: 25%;
+        }
+        td,
+        th {
+          padding: 11px 6px;
+        }
+        td:first-child,
+        th:first-child {
+          padding-left: 14px;
+        }
+        .measures {
+          margin-top: 15px;
+          padding-block: 14px;
+        }
+        .map i {
+          border-radius: 0.6px;
+        }
+        footer.split {
+          display: block;
+        }
+        footer span {
+          display: block;
+          margin-bottom: 5px;
+        }
+        .impact {
+          padding: 17px 15px 0;
+        }
+        .value {
+          display: block;
+        }
+        .value strong {
+          font-size: 40px;
+        }
+        .value span {
+          display: block;
+        }
+        .eyebrow {
+          font-size: 10px;
+        }
+        .legend .density {
+          display: none;
+        }
+        .measures b {
+          font-size: 21px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+      }
+      @media print {
+        .file,
+        .picker,
+        .presets,
+        .local,
+        .tabs,
+        .search,
+        .actions,
+        .smallrow {
+          display: none;
+        }
+        .main,
+        .stack {
+          display: block;
+        }
+        .impact {
+          print-color-adjust: exact;
+          margin: 10px 0;
+        }
+        .results {
+          margin-top: 10px;
+        }
+        .subtle {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="page split">
+        <div class="brand">
+          <span class="logo"
+            ><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path stroke="#c2f696" stroke-width="1.8" d="M12 20V10M12 15L5 9V5M12 12L19 6" />
+              <g fill="#c2f696">
+                <circle cx="5" cy="5" r="2.6" />
+                <circle cx="19" cy="5" r="2.6" />
+                <circle cx="12" cy="19" r="2.6" />
+              </g></svg></span
+          >Aftertree<small>Dependency explorer</small>
+        </div>
+        <div class="row">
+          <div class="local" title="All analysis happens in this browser tab">
+            <span class="dot"></span>Local only
+          </div>
+          <label class="file"
+            ><svg width="17" height="17" fill="none" viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M3 16V5Q3 3 5 3H8L10 5H16Q18 5 18 7V8M3 16H16L19 9H6L3 16Z"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+              /></svg
+            >Open lockfile<input type="file" id="open" class="sr" accept=".json,application/json"
+          /></label>
+        </div>
+      </div>
+    </header>
+    <main class="page">
+      <div class="intro split">
+        <div>
+          <h1>Plan a removal</h1>
+          <p id="description" class="muted"></p>
+        </div>
+        <label class="mode"
+          >Peer resolution
+          <select id="peers">
+            <option value="default">Required peers</option>
+            <option value="legacy">Legacy mode</option>
+          </select></label
+        >
+      </div>
+      <div class="warning" role="alert" id="alert" hidden></div>
+      <div class="main">
+        <aside class="stack">
+          <section class="box panel picker">
+            <div class="split">
+              <h2>Direct dependencies</h2>
+              <button id="reset" class="link">Clear</button>
+            </div>
+            <p class="introtext">Select packages to simulate removing them.</p>
+            <div class="search" id="rootsearch">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.7" />
+                <path d="m13 13 5 5" stroke="currentColor" stroke-width="1.7" /></svg
+              ><input
+                id="rootsFilter"
+                type="search"
+                aria-label="Filter direct dependencies"
+                placeholder="Filter dependencies"
+              />
+            </div>
+            <div class="heads"><span id="selCount"></span><span>Drop alone</span></div>
+            <div id="choices" class="choices"></div>
+            <div class="form" id="hint" hidden></div>
+            <div class="selection">
+              <button id="copy" class="secondary wide">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="6" y="6" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M3 13V4a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.7" /></svg
+                ><span id="copyLabel">Copy CLI command</span></button
+              ><textarea id="command" aria-label="CLI command" class="copy" readonly hidden></textarea>
+            </div>
+          </section>
+          <section class="box panel presets" id="presets">
+            <h2>Review together</h2>
+            <div id="presetList"></div>
+          </section>
+          <p class="subtle">
+            This estimate holds the lockfile graph fixed. A path can be a duplicate or platform-specific copy.
+            Check your code and run tests before removing a dependency.
+          </p>
+        </aside>
+        <div class="stack">
+          <section class="impact" aria-label="Removal estimate">
+            <div class="score">
+              <div aria-live="polite">
+                <div class="eyebrow">Estimated impact</div>
+                <div class="value"><strong id="drop">0</strong> <span id="verb">paths drop</span></div>
+                <p id="left" class="remaining"></p>
+              </div>
+              <div>
+                <div class="map" id="map" aria-hidden="true"></div>
+                <div class="legend">
+                  <span class="density" id="density"></span><span><i class="key gone"></i>Drop</span
+                  ><span><i class="key"></i>Stay</span>
+                </div>
+              </div>
+            </div>
+            <div class="measures">
+              <div><b id="unique"></b><span>Package names gone</span></div>
+              <div><b id="dev"></b><span>Dev-only paths gone</span></div>
+              <div><b id="joint"></b><span>Beyond individual drops</span></div>
+            </div>
+          </section>
+          <section class="box results">
+            <div class="split tabletop">
+              <h2>Package paths</h2>
+              <span class="muted">Select a row to trace it</span>
+            </div>
+            <div class="filters split">
+              <div class="tabs" role="group" aria-label="Path status">
+                <button data-filter="all">All <span id="allN"></span></button
+                ><button data-filter="gone">Drop <span id="goneN"></span></button
+                ><button data-filter="stay">Stay <span id="stayN"></span></button>
+              </div>
+              <div class="search">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.7" />
+                  <path d="m13 13 5 5" stroke="currentColor" stroke-width="1.7" /></svg
+                ><input
+                  id="query"
+                  type="search"
+                  aria-label="Search package paths"
+                  placeholder="Search name, version or path"
+                />
+              </div>
+            </div>
+            <table>
+              <colgroup>
+                <col class="pkg" />
+                <col class="ver" />
+                <col class="own" />
+                <col class="status" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Version</th>
+                  <th>Direct owners</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="paths"></tbody>
+            </table>
+            <div class="smallrow split">
+              <span id="range"></span>
+              <div class="row">
+                <button class="link" id="prev">Previous</button><button class="link" id="next">Next</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer class="split">
+        <span id="version"></span><span>Files stay in this tab. No uploads, installs or project edits.</span>
+      </footer>
+    </main>
+    <dialog id="details" aria-labelledby="detailName">
+      <div class="split">
+        <h2 id="detailName"></h2>
+        <button class="x" id="close" aria-label="Close package details">×</button>
+      </div>
+      <div id="detailBody"></div>
+    </dialog>
+    <noscript>This local planner needs JavaScript. The command line works independently.</noscript>
+    <script type="module">
+      // Each lockfile path is a separate entry, even when two versions have the same name.
+const prefix = 'node_modules/';
+const parent = (path) => path.slice(0, path.lastIndexOf(prefix)).replace(/\/$/, '');
+const nameOf = (path) => path.slice(path.lastIndexOf(prefix) + prefix.length);
+const fields = ['dependencies', 'optionalDependencies', 'peerDependencies'];
+const byName = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+function resolve(packages, path, name) {
+  for (;;) {
+    const key = (path ? path + '/' : '') + prefix + name;
+    if (Object.hasOwn(packages, key)) return key;
+    if (!path) return;
+    path = parent(path);
+  }
+}
+
+const record = (value) => !!value && typeof value === 'object' && !Array.isArray(value);
+const validName = (name) =>
+  /^(?:@[^/@\s\\]+\/)?[^/@\s\\]+$/u.test(name) &&
+  !/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(name) &&
+  !name.split('/').some((part) => part === '.' || part === '..');
+
+// npm can install the same package under a different name (an npm: alias).
+const packageName = (pkg, path) =>
+  typeof pkg.name === 'string' && validName(pkg.name) ? pkg.name : nameOf(path);
+
+function buildGraph(lock, legacyPeerDeps) {
+  const packages = lock?.packages;
+  if (![2, 3].includes(lock?.lockfileVersion) || !record(packages) || !record(packages[''])) {
+    throw new Error('Expected an npm package-lock.json with lockfileVersion 2 or 3 and a root entry.');
+  }
+  if (
+    packages[''].workspaces ||
+    Object.entries(packages).some(([p, v]) => v?.link || (p && !p.startsWith(prefix)))
+  ) {
+    throw new Error('This version supports a single npm project without workspaces or links.');
+  }
+
+  const edges = new Map();
+  const warnings = [];
+  for (const [path, pkg] of Object.entries(packages)) {
+    if (!record(pkg)) throw new Error('Invalid package entry at ' + path);
+    if (path) {
+      if (pkg.version !== undefined && (typeof pkg.version !== 'string' || /[\r\n]/.test(pkg.version))) {
+        throw new Error('Invalid package version at ' + path);
+      }
+      const parts = path.slice(prefix.length).split('/node_modules/');
+      if (parts.length > 128 || !parts.every(validName))
+        throw new Error('Invalid or excessively nested lockfile path.');
+    }
+    const next = new Map();
+    for (const field of path ? fields : ['devDependencies', ...fields]) {
+      if (legacyPeerDeps && field === 'peerDependencies') continue;
+      if (!Object.hasOwn(pkg, field)) continue;
+      if (!record(pkg[field])) throw new Error('Invalid ' + field + ' map at ' + (path || 'root'));
+      for (const [name, spec] of Object.entries(pkg[field])) {
+        if (!validName(name) || typeof spec !== 'string')
+          throw new Error('Invalid dependency in ' + field + ' at ' + (path || 'root'));
+        const peer = field === 'peerDependencies';
+        // Optional peers can use a package, but do not require npm to install it.
+        if (peer && pkg.peerDependenciesMeta?.[name]?.optional) continue;
+        if (next.has(name)) continue;
+        const target = resolve(packages, peer && path ? parent(path) : path, name);
+        if (target) next.set(name, { path: target, peer });
+        else if (field !== 'optionalDependencies' && !Object.hasOwn(pkg.optionalDependencies ?? {}, name)) {
+          warnings.push((path || 'root') + ' cannot resolve ' + name);
+        }
+      }
+    }
+    edges.set(path, next);
+  }
+  return { edges, warnings };
+}
+
+// One breadth-first walk per direct dependency. The predecessor doubles as
+// a cycle guard and gives a shortest explanation for a retained package.
+function trace(edges, start) {
+  const paths = new Map([[start, null]]);
+  for (const current of paths.keys()) {
+    for (const { path, peer } of edges.get(current).values()) {
+      if (!paths.has(path))
+        paths.set(path, { from: current, peer, depth: (paths.get(current)?.depth ?? 0) + 1 });
+    }
+  }
+  return paths;
+}
+
+function chain(paths, path) {
+  const result = [];
+  while (path) {
+    const via = paths.get(path);
+    result.push({ path, name: nameOf(path), peer: via?.peer ?? false });
+    path = via?.from;
+  }
+  return result.reverse();
+}
+
+// Exact selectors avoid treating a misspelled range as an absent package.
+function selectCopies(lock, input, warnings) {
+  if (typeof input !== 'string' || /[~^*|<>=?#]/.test(input))
+    throw new Error('Use a package name, exact version, or node_modules/ path.');
+  const parts = input.startsWith(prefix) ? input.slice(prefix.length).split('/node_modules/') : null;
+  const split = input.lastIndexOf('@');
+  const version = !parts && split > 0 ? input.slice(split + 1) : null;
+  const name = version === null ? input : input.slice(0, split);
+  const exact =
+    /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[\da-zA-Z-]+(?:\.[\da-zA-Z-]+)*)?(?:\+[\da-zA-Z-]+(?:\.[\da-zA-Z-]+)*)?$/;
+  if (parts ? !parts.every(validName) : !validName(name) || (version !== null && !exact.test(version))) {
+    throw new Error('Use a package name, an exact version like chalk@4.1.2, or a node_modules/ path.');
+  }
+  const paths = new Set();
+  for (const [path, pkg] of Object.entries(lock.packages)) {
+    if (!path) continue;
+    if (parts ? path !== input : nameOf(path) !== name && packageName(pkg, path) !== name) continue;
+    if (version !== null && !pkg.version) warnings.push('Cannot check the missing version at ' + path);
+    if (version === null || pkg.version === version) paths.add(path);
+  }
+  return paths;
+}
+
+// The check compares declarations only. Never echo a spec, which may contain a private URL.
+export function checkManifest(lock, manifest) {
+  if (!record(manifest) || !record(lock?.packages?.['']))
+    throw new Error('Expected a project manifest and lockfile root.');
+  const warnings = [];
+  for (const field of ['devDependencies', ...fields]) {
+    const actual = Object.hasOwn(manifest, field) ? manifest[field] : {};
+    const recorded = lock.packages[''][field] ?? {};
+    if (!record(actual) || !record(recorded)) throw new Error('Invalid ' + field + ' in manifest or lockfile.');
+    const keys = new Set([...Object.keys(actual), ...Object.keys(recorded)]);
+    for (const key of [...keys].sort()) {
+      if (!validName(key) || (Object.hasOwn(actual, key) && typeof actual[key] !== 'string')) {
+        throw new Error('Invalid name or specification in ' + field + '.');
+      }
+      const label = field + '.' + key;
+      if (!Object.hasOwn(actual, key)) warnings.push(label + ' is only in the lockfile.');
+      else if (!Object.hasOwn(recorded, key)) warnings.push(label + ' is missing in the lockfile.');
+      else if (actual[key] !== recorded[key])
+        warnings.push(label + ' has a different specification in package.json.');
+    }
+  }
+  for (const key of Object.keys(manifest.peerDependencies ?? {})) {
+    const optional = (pkg) => !!pkg.peerDependenciesMeta?.[key]?.optional;
+    if (optional(manifest) !== optional(lock.packages['']))
+      warnings.push('Optional peer flag differs for ' + key + '.');
+  }
+  if (manifest.workspaces)
+    warnings.push('The manifest declares workspaces. Only single projects are supported.');
+  return warnings;
+}
+
+function hint(needle, choices) {
+  if (needle.length > 80) return '';
+  // Bounded distance, used only for mistakes, with a small allowance for transposed letters.
+  let closest = '',
+    best = Math.min(3, Math.ceil(needle.length / 3)) + 1;
+  for (const s of choices) {
+    if (Math.abs(needle.length - s.length) >= best) continue;
+    let last = Array.from({ length: s.length + 1 }, (_, i) => i);
+    for (let i = 0; i < needle.length; i++) {
+      const row = [i + 1];
+      for (let j = 0; j < s.length; j++) {
+        row.push(Math.min(last[j] + Number(needle[i] !== s[j]), last[j + 1] + 1, row[j] + 1));
+      }
+      last = row;
+    }
+    if (last.at(-1) < best) {
+      closest = s;
+      best = last.at(-1);
+    }
+  }
+  return closest ? ' Did you mean ' + closest + '?' : '';
+}
+
+// Owners are already complete, so the union of surviving owners is the exact
+// set of extra roots a removal-only plan would need for every matching path.
+function targetReport(query, copies, routes, owners, removed, devRoots, packages, baseCount) {
+  const left = new Set(),
+    matches = [],
+    unreachable = [];
+  for (const path of [...copies].sort()) {
+    const group = owners.get(path);
+    if (!group) {
+      unreachable.push(path);
+      continue;
+    }
+    const keptBy = group.filter((n) => !removed.has(n));
+    for (const n of keptBy) left.add(n);
+    matches.push({
+      path,
+      name: packageName(packages[path], path),
+      version: packages[path].version,
+      owners: group,
+      keptBy,
+      devOnly: group.every((n) => devRoots.has(n)),
+      chains: routes.get(path).filter((steps) => !removed.has(steps[0].name))
+    });
+  }
+  const remainingRoots = [...left].sort();
+  let total = baseCount;
+  if (left.size) {
+    total = 0;
+    for (const group of owners.values()) if (group.every((n) => removed.has(n) || left.has(n))) total++;
+  }
+  const remaining = matches.filter((x) => x.keptBy.length).length;
+  return {
+    query,
+    matches,
+    unreachable,
+    remaining,
+    remainingRoots,
+    additionalDrops: total - baseCount,
+    totalWithRemainingRoots: total
+  };
+}
+
+// The HTML report gets graph data only. Omit specs, URLs, integrity strings and scripts.
+function explorerData(lock, owners, edges, names, devRoots, report) {
+  const paths = [...owners.keys()].sort();
+  const index = new Map(paths.map((p, i) => [p, i]));
+  const ids = new Map(names.map((n, i) => [n, i]));
+  const nodes = paths.map((p) => {
+    const pkg = lock.packages[p];
+    return {
+      path: p,
+      name: packageName(pkg, p),
+      version: pkg.version,
+      owners: owners.get(p).map((n) => ids.get(n)),
+      children: Array.from(edges.get(p).values(), (e) => [index.get(e.path), e.peer])
+    };
+  });
+  const solo = new Map(report.singles.map((x) => [x.name, x.count]));
+  const roots = names.map((name) => ({
+    name,
+    dev: devRoots.has(name),
+    node: index.get(prefix + name),
+    solo: solo.get(name)
+  }));
+  const suggested = [...report.pairs.slice(0, 3), ...report.triples.slice(0, 2)].sort(
+    (a, b) => b.onlyTogether - a.onlyTogether || b.together - a.together
+  );
+  return {
+    nodes,
+    roots,
+    suggested,
+    version: lock.lockfileVersion,
+    legacy: report.legacyPeerDeps,
+    warnings: report.warnings,
+    initial: report.scenario?.names ?? []
+  };
+}
+
+export function analyze(lock, { drop = [], why, target, legacyPeerDeps = false, explore = false } = {}) {
+  if (why !== undefined && (target !== undefined || drop.length))
+    throw new Error('Use --why alone, or --target with a removal plan.');
+  const { edges, warnings } = buildGraph(lock, legacyPeerDeps);
+  const roots = edges.get('');
+  const names = [...roots.keys()].sort();
+  const manifest = lock.packages[''];
+  const devRoots = new Set(
+    names.filter(
+      (n) =>
+        Object.hasOwn(manifest.devDependencies ?? {}, n) &&
+        !fields.some((field) => Object.hasOwn(manifest[field] ?? {}, n))
+    )
+  );
+  const identity = (p) => packageName(lock.packages[p], p);
+  const query = why ?? target;
+  const copies = query === undefined ? new Set() : selectCopies(lock, query, warnings);
+  const removed = new Set(drop);
+  for (const name of removed) {
+    if (roots.has(name)) continue;
+    const found = Object.keys(lock.packages).some((p) => p && (nameOf(p) === name || identity(p) === name));
+    const tip = found
+      ? ' Trace it with --target ' + name + ' or --why ' + name + '.'
+      : hint(name, names) || ' Try --why ' + name + '.';
+    throw new Error(name + ' is not a direct dependency in this lockfile.' + tip);
+  }
+  const owners = new Map();
+  // Keep predecessor maps for just one walk at a time. Only materialize requested paths.
+  const routes = new Map();
+  const targets = new Set([...removed].map((n) => roots.get(n).path));
+  const keepers = new Map();
+  let visits = 0,
+    explanationSteps = 0;
+  for (const name of names) {
+    const paths = trace(edges, roots.get(name).path);
+    visits += paths.size;
+    if (visits > 5_000_000) throw new Error('Dependency graph too large to analyze safely.');
+    for (const path of paths.keys()) {
+      if (!removed.has(name) && targets.has(path)) {
+        const prior = keepers.get(path);
+        if (!prior || paths.get(path).depth + 1 < prior.length) keepers.set(path, chain(paths, path));
+      }
+      if (copies.has(path)) {
+        explanationSteps += (paths.get(path)?.depth ?? 0) + 1;
+        if (explanationSteps > 500_000)
+          throw new Error('Too many explanation steps. Select one exact lockfile path.');
+        if (!routes.has(path)) routes.set(path, []);
+        routes.get(path).push(chain(paths, path));
+      }
+      if (!owners.has(path)) owners.set(path, []);
+      owners.get(path).push(name);
+    }
+  }
+
+  const solo = new Map(names.map((name) => [name, 0]));
+  const shared = new Map();
+  const threes = new Map();
+  const gone = [];
+  const lastOwner = new Map();
+  const namesDropping = new Set(),
+    namesStaying = new Set();
+  let devOnly = 0;
+  for (const [path, group] of owners) {
+    if (group.length === 1) solo.set(group[0], solo.get(group[0]) + 1);
+    // Bucket exact owner sets. Any additional owner keeps the path reachable.
+    if (group.length === 2 || group.length === 3) {
+      const groups = group.length === 2 ? shared : threes;
+      const key = JSON.stringify(group);
+      if (!groups.has(key)) groups.set(key, { names: group, onlyTogether: 0 });
+      groups.get(key).onlyTogether++;
+    }
+    if (removed.size) {
+      if (group.every((root) => removed.has(root))) {
+        gone.push(path);
+        namesDropping.add(identity(path));
+        if (group.every((n) => devRoots.has(n))) devOnly++;
+      } else {
+        namesStaying.add(identity(path));
+        if (group.length > 1) {
+          const remaining = group.filter((n) => !removed.has(n));
+          if (remaining.length === 1) {
+            const n = remaining[0];
+            lastOwner.set(n, (lastOwner.get(n) ?? 0) + 1);
+          }
+        }
+      }
+    }
+  }
+
+  const singles = names
+    .map((name) => ({ name, count: solo.get(name) }))
+    .sort((a, b) => b.count - a.count || byName(a.name, b.name));
+  // A triple's total also includes every exact two-owner subset.
+  function rank(groups) {
+    return Array.from(groups.values(), (item) => {
+      const alone = item.names.map((name) => solo.get(name));
+      let together = alone.reduce((a, b) => a + b, item.onlyTogether);
+      if (item.names.length === 3) {
+        for (const n of item.names) {
+          const key = JSON.stringify(item.names.filter((x) => x !== n));
+          together += shared.get(key)?.onlyTogether ?? 0;
+        }
+      }
+      return { ...item, alone, together };
+    }).sort(
+      (a, b) =>
+        b.onlyTogether - a.onlyTogether ||
+        b.together - a.together ||
+        byName(a.names.join(' '), b.names.join(' '))
+    );
+  }
+  const pairs = rank(shared),
+    triples = rank(threes);
+
+  const unreachablePaths = [...edges.keys()].filter((path) => path && !owners.has(path)).sort();
+  const skipped = unreachablePaths.length;
+  if (skipped)
+    warnings.push('Excluded ' + skipped + ' already unreachable entries. npm may prune these separately.');
+  const report = {
+    entries: owners.size,
+    singles,
+    pairs,
+    triples,
+    warnings,
+    unreachablePaths,
+    lockfileVersion: lock.lockfileVersion,
+    legacyPeerDeps,
+    devRoots: [...devRoots]
+  };
+  if (removed.size) {
+    const retained = [];
+    for (const name of removed) {
+      const path = roots.get(name).path;
+      if (keepers.has(path))
+        retained.push({
+          name,
+          chain: keepers.get(path),
+          keptBy: owners.get(path).filter((n) => !removed.has(n))
+        });
+    }
+    const alone = [...removed].map((name) => solo.get(name));
+    report.scenario = {
+      names: [...removed],
+      alone,
+      together: gone.length,
+      beyondSingles: gone.length - alone.reduce((a, b) => a + b, 0),
+      next: Array.from(lastOwner, ([name, shared]) => ({
+        name,
+        shared,
+        additional: solo.get(name) + shared,
+        total: gone.length + solo.get(name) + shared
+      })).sort((a, b) => b.shared - a.shared || b.additional - a.additional || byName(a.name, b.name)),
+      devOnly,
+      namesGone: [...namesDropping].filter((n) => !namesStaying.has(n)).sort(),
+      namesStillPresent: [...namesDropping].filter((n) => namesStaying.has(n)).sort(),
+      retained,
+      droppedPaths: gone.sort(),
+      projectedRemovedPaths: [...gone, ...unreachablePaths].sort()
+    };
+  }
+  if (why) {
+    report.explanations = [...routes.keys()].sort().map((path) => ({
+      path,
+      name: identity(path),
+      version: lock.packages[path].version,
+      owners: owners.get(path),
+      chains: routes.get(path)
+    }));
+    if (!report.explanations.length) {
+      const candidates = [...new Set([...owners.keys()].map(identity))].sort();
+      throw new Error(why + ' is not reachable in this lockfile.' + hint(why, candidates));
+    }
+    report.allOwners = [...new Set(report.explanations.flatMap((x) => x.owners))].sort();
+  }
+  if (target !== undefined)
+    report.target = targetReport(target, copies, routes, owners, removed, devRoots, lock.packages, gone.length);
+  if (explore) report.explorer = explorerData(lock, owners, edges, names, devRoots, report);
+  return report;
+}
+
+// This measures all recorded paths, even if npm pruned old unreachable entries.
+// A moved path counts as one removal and one addition. No move is inferred.
+export function compare(before, after, { drop = [], legacyPeerDeps = false, target } = {}) {
+  const a = analyze(before, { drop, legacyPeerDeps });
+  const b = analyze(after, { legacyPeerDeps, target });
+  const old = before.packages,
+    current = after.packages;
+  const paths = (obj) => Object.keys(obj).filter(Boolean).sort();
+  const left = paths(old),
+    right = paths(current);
+  const removed = left.filter((p) => !Object.hasOwn(current, p));
+  const added = right.filter((p) => !Object.hasOwn(old, p));
+  const changed = right.filter(
+    (p) =>
+      Object.hasOwn(old, p) &&
+      (current[p].version !== old[p].version || packageName(current[p], p) !== packageName(old[p], p))
+  );
+  const warnings = [...a.warnings.map((w) => 'Before: ' + w), ...b.warnings.map((w) => 'After: ' + w)];
+  const from = new Set(a.singles.map((s) => s.name)),
+    to = new Set(b.singles.map((s) => s.name));
+  const describe = (packages, p) => ({ name: packageName(packages[p], p), version: packages[p].version });
+  const comparison = {
+    before: left.length,
+    after: right.length,
+    removed,
+    added,
+    changed,
+    legacyPeerDeps,
+    warnings,
+    net: right.length - left.length,
+    directAdded: [...to].filter((n) => !from.has(n)).sort(),
+    directRemoved: [...from].filter((n) => !to.has(n)).sort(),
+    changes: changed.map((path) => ({ path, before: describe(old, path), after: describe(current, path) }))
+  };
+  if (b.target) comparison.target = b.target;
+  if (a.scenario) {
+    const { names, droppedPaths, namesGone } = a.scenario;
+    const predicted = new Set(droppedPaths);
+    const present = new Set(right.map((p) => packageName(current[p], p)));
+    const unreachable = new Set(a.unreachablePaths);
+    const targets = new Set(names.map((n) => packageName(old[prefix + n], prefix + n)));
+    comparison.plan = {
+      names,
+      predicted: droppedPaths.length,
+      stillDirect: names.filter((n) => to.has(n)),
+      pathsStillPresent: droppedPaths.filter((p) => Object.hasOwn(current, p)),
+      namesStillPresent: namesGone.filter((n) => present.has(n)),
+      targetsStillPresent: [...targets].filter((n) => present.has(n)),
+      unrelatedPruned: removed.filter((p) => unreachable.has(p)),
+      otherRemoved: removed.filter((p) => !predicted.has(p) && !unreachable.has(p))
+    };
+  }
+  return comparison;
+}
+
+      const initial = JSON.parse("{\"data\":{\"lock\":{\"lockfileVersion\":3,\"packages\":{\"\":{\"dependencies\":{\"express\":\"*\"},\"devDependencies\":{\"jest\":\"*\",\"ts-jest\":\"*\",\"typescript\":\"*\"}},\"node_modules/@babel/code-frame\":{\"version\":\"7.29.20\",\"dependencies\":{\"@babel/helper-validator-identifier\":\"*\",\"js-tokens\":\"*\",\"picocolors\":\"*\"}},\"node_modules/@babel/compat-data\":{\"version\":\"7.29.17\"},\"node_modules/@babel/core\":{\"version\":\"7.29.21\",\"dependencies\":{\"@babel/code-frame\":\"*\",\"@babel/generator\":\"*\",\"@babel/helper-compilation-targets\":\"*\",\"@babel/helper-module-transforms\":\"*\",\"@babel/helpers\":\"*\",\"@babel/parser\":\"*\",\"@babel/template\":\"*\",\"@babel/traverse\":\"*\",\"@babel/types\":\"*\",\"@jridgewell/remapping\":\"*\",\"convert-source-map\":\"*\",\"debug\":\"*\",\"gensync\":\"*\",\"json5\":\"*\",\"semver\":\"*\"}},\"node_modules/@babel/generator\":{\"version\":\"7.29.21\",\"dependencies\":{\"@babel/parser\":\"*\",\"@babel/types\":\"*\",\"@jridgewell/gen-mapping\":\"*\",\"@jridgewell/trace-mapping\":\"*\",\"jsesc\":\"*\"}},\"node_modules/@babel/helper-compilation-targets\":{\"version\":\"7.29.17\",\"dependencies\":{\"@babel/compat-data\":\"*\",\"@babel/helper-validator-option\":\"*\",\"browserslist\":\"*\",\"lru-cache\":\"*\",\"semver\":\"*\"}},\"node_modules/@babel/helper-globals\":{\"version\":\"7.29.17\"},\"node_modules/@babel/helper-module-imports\":{\"version\":\"7.29.17\",\"dependencies\":{\"@babel/traverse\":\"*\",\"@babel/types\":\"*\"}},\"node_modules/@babel/helper-module-transforms\":{\"version\":\"7.29.20\",\"dependencies\":{\"@babel/helper-module-imports\":\"*\",\"@babel/helper-validator-identifier\":\"*\",\"@babel/traverse\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/helper-plugin-utils\":{\"version\":\"7.29.17\"},\"node_modules/@babel/helper-string-parser\":{\"version\":\"7.29.20\"},\"node_modules/@babel/helper-validator-identifier\":{\"version\":\"7.29.20\"},\"node_modules/@babel/helper-validator-option\":{\"version\":\"7.29.17\"},\"node_modules/@babel/helpers\":{\"version\":\"7.29.20\",\"dependencies\":{\"@babel/template\":\"*\",\"@babel/types\":\"*\"}},\"node_modules/@babel/parser\":{\"version\":\"7.29.21\",\"dependencies\":{\"@babel/types\":\"*\"}},\"node_modules/@babel/plugin-syntax-async-generators\":{\"version\":\"7.8.4\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-bigint\":{\"version\":\"7.8.3\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-class-properties\":{\"version\":\"7.12.13\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-class-static-block\":{\"version\":\"7.14.5\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-import-attributes\":{\"version\":\"7.29.7\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-import-meta\":{\"version\":\"7.10.4\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-json-strings\":{\"version\":\"7.8.3\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-jsx\":{\"version\":\"7.29.17\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-logical-assignment-operators\":{\"version\":\"7.10.4\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-nullish-coalescing-operator\":{\"version\":\"7.8.3\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-numeric-separator\":{\"version\":\"7.10.4\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-object-rest-spread\":{\"version\":\"7.8.3\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-optional-catch-binding\":{\"version\":\"7.8.3\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-optional-chaining\":{\"version\":\"7.8.3\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-private-property-in-object\":{\"version\":\"7.14.5\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-top-level-await\":{\"version\":\"7.14.5\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/plugin-syntax-typescript\":{\"version\":\"7.29.17\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/@babel/template\":{\"version\":\"7.29.17\",\"dependencies\":{\"@babel/code-frame\":\"*\",\"@babel/parser\":\"*\",\"@babel/types\":\"*\"}},\"node_modules/@babel/traverse\":{\"version\":\"7.29.20\",\"dependencies\":{\"@babel/code-frame\":\"*\",\"@babel/generator\":\"*\",\"@babel/helper-globals\":\"*\",\"@babel/parser\":\"*\",\"@babel/template\":\"*\",\"@babel/types\":\"*\",\"debug\":\"*\"}},\"node_modules/@babel/types\":{\"version\":\"7.29.20\",\"dependencies\":{\"@babel/helper-string-parser\":\"*\",\"@babel/helper-validator-identifier\":\"*\"}},\"node_modules/@bcoe/v8-coverage\":{\"version\":\"0.2.3\"},\"node_modules/@istanbuljs/load-nyc-config\":{\"version\":\"1.1.0\",\"dependencies\":{\"camelcase\":\"*\",\"find-up\":\"*\",\"get-package-type\":\"*\",\"js-yaml\":\"*\",\"resolve-from\":\"*\"}},\"node_modules/@istanbuljs/schema\":{\"version\":\"0.1.6\"},\"node_modules/@jest/console\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/types\":\"*\",\"@types/node\":\"*\",\"chalk\":\"*\",\"jest-message-util\":\"*\",\"jest-util\":\"*\",\"slash\":\"*\"}},\"node_modules/@jest/core\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/console\":\"*\",\"@jest/reporters\":\"*\",\"@jest/test-result\":\"*\",\"@jest/transform\":\"*\",\"@jest/types\":\"*\",\"@types/node\":\"*\",\"ansi-escapes\":\"*\",\"chalk\":\"*\",\"ci-info\":\"*\",\"exit\":\"*\",\"graceful-fs\":\"*\",\"jest-changed-files\":\"*\",\"jest-config\":\"*\",\"jest-haste-map\":\"*\",\"jest-message-util\":\"*\",\"jest-regex-util\":\"*\",\"jest-resolve\":\"*\",\"jest-resolve-dependencies\":\"*\",\"jest-runner\":\"*\",\"jest-runtime\":\"*\",\"jest-snapshot\":\"*\",\"jest-util\":\"*\",\"jest-validate\":\"*\",\"jest-watcher\":\"*\",\"micromatch\":\"*\",\"pretty-format\":\"*\",\"slash\":\"*\",\"strip-ansi\":\"*\"},\"peerDependencies\":{\"node-notifier\":\"*\"},\"peerDependenciesMeta\":{\"node-notifier\":{\"optional\":true}}},\"node_modules/@jest/environment\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/fake-timers\":\"*\",\"@jest/types\":\"*\",\"@types/node\":\"*\",\"jest-mock\":\"*\"}},\"node_modules/@jest/expect\":{\"version\":\"29.7.0\",\"dependencies\":{\"expect\":\"*\",\"jest-snapshot\":\"*\"}},\"node_modules/@jest/expect-utils\":{\"version\":\"29.7.0\",\"dependencies\":{\"jest-get-type\":\"*\"}},\"node_modules/@jest/fake-timers\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/types\":\"*\",\"@sinonjs/fake-timers\":\"*\",\"@types/node\":\"*\",\"jest-message-util\":\"*\",\"jest-mock\":\"*\",\"jest-util\":\"*\"}},\"node_modules/@jest/globals\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/environment\":\"*\",\"@jest/expect\":\"*\",\"@jest/types\":\"*\",\"jest-mock\":\"*\"}},\"node_modules/@jest/reporters\":{\"version\":\"29.7.0\",\"dependencies\":{\"@bcoe/v8-coverage\":\"*\",\"@jest/console\":\"*\",\"@jest/test-result\":\"*\",\"@jest/transform\":\"*\",\"@jest/types\":\"*\",\"@jridgewell/trace-mapping\":\"*\",\"@types/node\":\"*\",\"chalk\":\"*\",\"collect-v8-coverage\":\"*\",\"exit\":\"*\",\"glob\":\"*\",\"graceful-fs\":\"*\",\"istanbul-lib-coverage\":\"*\",\"istanbul-lib-instrument\":\"*\",\"istanbul-lib-report\":\"*\",\"istanbul-lib-source-maps\":\"*\",\"istanbul-reports\":\"*\",\"jest-message-util\":\"*\",\"jest-util\":\"*\",\"jest-worker\":\"*\",\"slash\":\"*\",\"string-length\":\"*\",\"strip-ansi\":\"*\",\"v8-to-istanbul\":\"*\"},\"peerDependencies\":{\"node-notifier\":\"*\"},\"peerDependenciesMeta\":{\"node-notifier\":{\"optional\":true}}},\"node_modules/@jest/schemas\":{\"version\":\"29.6.3\",\"dependencies\":{\"@sinclair/typebox\":\"*\"}},\"node_modules/@jest/source-map\":{\"version\":\"29.6.3\",\"dependencies\":{\"@jridgewell/trace-mapping\":\"*\",\"callsites\":\"*\",\"graceful-fs\":\"*\"}},\"node_modules/@jest/test-result\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/console\":\"*\",\"@jest/types\":\"*\",\"@types/istanbul-lib-coverage\":\"*\",\"collect-v8-coverage\":\"*\"}},\"node_modules/@jest/test-sequencer\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/test-result\":\"*\",\"graceful-fs\":\"*\",\"jest-haste-map\":\"*\",\"slash\":\"*\"}},\"node_modules/@jest/transform\":{\"version\":\"29.7.0\",\"dependencies\":{\"@babel/core\":\"*\",\"@jest/types\":\"*\",\"@jridgewell/trace-mapping\":\"*\",\"babel-plugin-istanbul\":\"*\",\"chalk\":\"*\",\"convert-source-map\":\"*\",\"fast-json-stable-stringify\":\"*\",\"graceful-fs\":\"*\",\"jest-haste-map\":\"*\",\"jest-regex-util\":\"*\",\"jest-util\":\"*\",\"micromatch\":\"*\",\"pirates\":\"*\",\"slash\":\"*\",\"write-file-atomic\":\"*\"}},\"node_modules/@jest/types\":{\"version\":\"29.6.3\",\"dependencies\":{\"@jest/schemas\":\"*\",\"@types/istanbul-lib-coverage\":\"*\",\"@types/istanbul-reports\":\"*\",\"@types/node\":\"*\",\"@types/yargs\":\"*\",\"chalk\":\"*\"}},\"node_modules/@jridgewell/gen-mapping\":{\"version\":\"0.3.13\",\"dependencies\":{\"@jridgewell/sourcemap-codec\":\"*\",\"@jridgewell/trace-mapping\":\"*\"}},\"node_modules/@jridgewell/remapping\":{\"version\":\"2.3.5\",\"dependencies\":{\"@jridgewell/gen-mapping\":\"*\",\"@jridgewell/trace-mapping\":\"*\"}},\"node_modules/@jridgewell/resolve-uri\":{\"version\":\"3.1.3\"},\"node_modules/@jridgewell/sourcemap-codec\":{\"version\":\"1.6.0\"},\"node_modules/@jridgewell/trace-mapping\":{\"version\":\"0.3.31\",\"dependencies\":{\"@jridgewell/resolve-uri\":\"*\",\"@jridgewell/sourcemap-codec\":\"*\"}},\"node_modules/@sinclair/typebox\":{\"version\":\"0.27.12\"},\"node_modules/@sinonjs/commons\":{\"version\":\"3.0.1\",\"dependencies\":{\"type-detect\":\"*\"}},\"node_modules/@sinonjs/fake-timers\":{\"version\":\"10.3.0\",\"dependencies\":{\"@sinonjs/commons\":\"*\"}},\"node_modules/@types/babel__core\":{\"version\":\"7.20.5\",\"dependencies\":{\"@babel/parser\":\"*\",\"@babel/types\":\"*\",\"@types/babel__generator\":\"*\",\"@types/babel__template\":\"*\",\"@types/babel__traverse\":\"*\"}},\"node_modules/@types/babel__generator\":{\"version\":\"7.27.1\",\"dependencies\":{\"@babel/types\":\"*\"}},\"node_modules/@types/babel__template\":{\"version\":\"7.4.4\",\"dependencies\":{\"@babel/parser\":\"*\",\"@babel/types\":\"*\"}},\"node_modules/@types/babel__traverse\":{\"version\":\"7.28.0\",\"dependencies\":{\"@babel/types\":\"*\"}},\"node_modules/@types/graceful-fs\":{\"version\":\"4.1.9\",\"dependencies\":{\"@types/node\":\"*\"}},\"node_modules/@types/istanbul-lib-coverage\":{\"version\":\"2.0.6\"},\"node_modules/@types/istanbul-lib-report\":{\"version\":\"3.0.3\",\"dependencies\":{\"@types/istanbul-lib-coverage\":\"*\"}},\"node_modules/@types/istanbul-reports\":{\"version\":\"3.0.4\",\"dependencies\":{\"@types/istanbul-lib-report\":\"*\"}},\"node_modules/@types/node\":{\"version\":\"26.6.12\",\"dependencies\":{\"undici-types\":\"*\"}},\"node_modules/@types/stack-utils\":{\"version\":\"2.0.3\"},\"node_modules/@types/yargs\":{\"version\":\"17.0.35\",\"dependencies\":{\"@types/yargs-parser\":\"*\"}},\"node_modules/@types/yargs-parser\":{\"version\":\"21.0.3\"},\"node_modules/accepts\":{\"version\":\"2.0.0\",\"dependencies\":{\"mime-types\":\"*\",\"negotiator\":\"*\"}},\"node_modules/ansi-escapes\":{\"version\":\"4.3.2\",\"dependencies\":{\"type-fest\":\"*\"}},\"node_modules/ansi-regex\":{\"version\":\"5.0.1\"},\"node_modules/ansi-styles\":{\"version\":\"4.3.0\",\"dependencies\":{\"color-convert\":\"*\"}},\"node_modules/anymatch\":{\"version\":\"3.1.3\",\"dependencies\":{\"normalize-path\":\"*\",\"picomatch\":\"*\"}},\"node_modules/argparse\":{\"version\":\"1.0.10\",\"dependencies\":{\"sprintf-js\":\"*\"}},\"node_modules/async\":{\"version\":\"3.2.6\"},\"node_modules/async-function\":{\"version\":\"1.0.0\"},\"node_modules/async-generator-function\":{\"version\":\"1.0.0\"},\"node_modules/babel-jest\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/transform\":\"*\",\"@types/babel__core\":\"*\",\"babel-plugin-istanbul\":\"*\",\"babel-preset-jest\":\"*\",\"chalk\":\"*\",\"graceful-fs\":\"*\",\"slash\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/babel-plugin-istanbul\":{\"version\":\"6.1.1\",\"dependencies\":{\"@babel/helper-plugin-utils\":\"*\",\"@istanbuljs/load-nyc-config\":\"*\",\"@istanbuljs/schema\":\"*\",\"istanbul-lib-instrument\":\"*\",\"test-exclude\":\"*\"}},\"node_modules/babel-plugin-istanbul/node_modules/istanbul-lib-instrument\":{\"version\":\"5.2.1\",\"dependencies\":{\"@babel/core\":\"*\",\"@babel/parser\":\"*\",\"@istanbuljs/schema\":\"*\",\"istanbul-lib-coverage\":\"*\",\"semver\":\"*\"}},\"node_modules/babel-plugin-jest-hoist\":{\"version\":\"29.6.3\",\"dependencies\":{\"@babel/template\":\"*\",\"@babel/types\":\"*\",\"@types/babel__core\":\"*\",\"@types/babel__traverse\":\"*\"}},\"node_modules/babel-preset-current-node-syntax\":{\"version\":\"1.2.0\",\"dependencies\":{\"@babel/plugin-syntax-async-generators\":\"*\",\"@babel/plugin-syntax-bigint\":\"*\",\"@babel/plugin-syntax-class-properties\":\"*\",\"@babel/plugin-syntax-class-static-block\":\"*\",\"@babel/plugin-syntax-import-attributes\":\"*\",\"@babel/plugin-syntax-import-meta\":\"*\",\"@babel/plugin-syntax-json-strings\":\"*\",\"@babel/plugin-syntax-logical-assignment-operators\":\"*\",\"@babel/plugin-syntax-nullish-coalescing-operator\":\"*\",\"@babel/plugin-syntax-numeric-separator\":\"*\",\"@babel/plugin-syntax-object-rest-spread\":\"*\",\"@babel/plugin-syntax-optional-catch-binding\":\"*\",\"@babel/plugin-syntax-optional-chaining\":\"*\",\"@babel/plugin-syntax-private-property-in-object\":\"*\",\"@babel/plugin-syntax-top-level-await\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/babel-preset-jest\":{\"version\":\"29.6.3\",\"dependencies\":{\"babel-plugin-jest-hoist\":\"*\",\"babel-preset-current-node-syntax\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\"}},\"node_modules/balanced-match\":{\"version\":\"1.0.2\"},\"node_modules/baseline-browser-mapping\":{\"version\":\"2.11.46\"},\"node_modules/body-parser\":{\"version\":\"2.4.0\",\"dependencies\":{\"bytes\":\"*\",\"content-type\":\"*\",\"debug\":\"*\",\"http-errors\":\"*\",\"iconv-lite\":\"*\",\"on-finished\":\"*\",\"qs\":\"*\",\"raw-body\":\"*\",\"type-is\":\"*\"}},\"node_modules/body-parser/node_modules/content-type\":{\"version\":\"2.1.0\"},\"node_modules/brace-expansion\":{\"version\":\"1.1.22\",\"dependencies\":{\"balanced-match\":\"*\",\"concat-map\":\"*\"}},\"node_modules/braces\":{\"version\":\"3.0.3\",\"dependencies\":{\"fill-range\":\"*\"}},\"node_modules/browserslist\":{\"version\":\"4.30.0\",\"dependencies\":{\"baseline-browser-mapping\":\"*\",\"caniuse-lite\":\"*\",\"electron-to-chromium\":\"*\",\"node-releases\":\"*\",\"update-browserslist-db\":\"*\"}},\"node_modules/bs-logger\":{\"version\":\"0.2.6\",\"dependencies\":{\"fast-json-stable-stringify\":\"*\"}},\"node_modules/bser\":{\"version\":\"2.1.2\",\"dependencies\":{\"node-int64\":\"*\"}},\"node_modules/buffer-from\":{\"version\":\"1.1.2\"},\"node_modules/bytes\":{\"version\":\"3.1.2\"},\"node_modules/call-bind-apply-helpers\":{\"version\":\"1.0.2\",\"dependencies\":{\"es-errors\":\"*\",\"function-bind\":\"*\"}},\"node_modules/call-bound\":{\"version\":\"1.0.4\",\"dependencies\":{\"call-bind-apply-helpers\":\"*\",\"get-intrinsic\":\"*\"}},\"node_modules/callsites\":{\"version\":\"3.1.0\"},\"node_modules/camelcase\":{\"version\":\"5.3.1\"},\"node_modules/caniuse-lite\":{\"version\":\"1.0.30001835\"},\"node_modules/chalk\":{\"version\":\"4.1.2\",\"dependencies\":{\"ansi-styles\":\"*\",\"supports-color\":\"*\"}},\"node_modules/char-regex\":{\"version\":\"1.0.2\"},\"node_modules/ci-info\":{\"version\":\"3.9.0\"},\"node_modules/cjs-module-lexer\":{\"version\":\"1.4.3\"},\"node_modules/cliui\":{\"version\":\"8.0.1\",\"dependencies\":{\"string-width\":\"*\",\"strip-ansi\":\"*\",\"wrap-ansi\":\"*\"}},\"node_modules/co\":{\"version\":\"4.6.0\"},\"node_modules/collect-v8-coverage\":{\"version\":\"1.0.4\"},\"node_modules/color-convert\":{\"version\":\"2.0.1\",\"dependencies\":{\"color-name\":\"*\"}},\"node_modules/color-name\":{\"version\":\"1.1.4\"},\"node_modules/concat-map\":{\"version\":\"0.0.1\"},\"node_modules/content-disposition\":{\"version\":\"1.1.0\"},\"node_modules/content-type\":{\"version\":\"1.0.5\"},\"node_modules/convert-source-map\":{\"version\":\"2.0.0\"},\"node_modules/cookie\":{\"version\":\"0.7.2\"},\"node_modules/cookie-signature\":{\"version\":\"1.2.2\"},\"node_modules/create-jest\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/types\":\"*\",\"chalk\":\"*\",\"exit\":\"*\",\"graceful-fs\":\"*\",\"jest-config\":\"*\",\"jest-util\":\"*\",\"prompts\":\"*\"}},\"node_modules/cross-spawn\":{\"version\":\"7.1.2\",\"dependencies\":{\"path-key\":\"*\",\"shebang-command\":\"*\",\"which\":\"*\"}},\"node_modules/debug\":{\"version\":\"4.4.3\",\"dependencies\":{\"ms\":\"*\"}},\"node_modules/dedent\":{\"version\":\"1.7.2\",\"peerDependencies\":{\"babel-plugin-macros\":\"*\"},\"peerDependenciesMeta\":{\"babel-plugin-macros\":{\"optional\":true}}},\"node_modules/deepmerge\":{\"version\":\"4.3.1\"},\"node_modules/depd\":{\"version\":\"2.0.0\"},\"node_modules/detect-newline\":{\"version\":\"3.1.0\"},\"node_modules/diff-sequences\":{\"version\":\"29.6.3\"},\"node_modules/dunder-proto\":{\"version\":\"1.0.1\",\"dependencies\":{\"call-bind-apply-helpers\":\"*\",\"es-errors\":\"*\",\"gopd\":\"*\"}},\"node_modules/ee-first\":{\"version\":\"1.1.1\"},\"node_modules/ejs\":{\"version\":\"3.1.10\",\"dependencies\":{\"jake\":\"*\"}},\"node_modules/electron-to-chromium\":{\"version\":\"1.5.515\"},\"node_modules/emittery\":{\"version\":\"0.13.1\"},\"node_modules/emoji-regex\":{\"version\":\"8.0.0\"},\"node_modules/encodeurl\":{\"version\":\"2.0.3\"},\"node_modules/error-ex\":{\"version\":\"1.3.4\",\"dependencies\":{\"is-arrayish\":\"*\"}},\"node_modules/es-define-property\":{\"version\":\"1.0.1\"},\"node_modules/es-errors\":{\"version\":\"1.3.0\"},\"node_modules/es-object-atoms\":{\"version\":\"1.1.2\",\"dependencies\":{\"es-errors\":\"*\"}},\"node_modules/escalade\":{\"version\":\"3.2.0\"},\"node_modules/escape-html\":{\"version\":\"1.0.3\"},\"node_modules/escape-string-regexp\":{\"version\":\"2.0.0\"},\"node_modules/esprima\":{\"version\":\"4.0.1\"},\"node_modules/etag\":{\"version\":\"1.8.1\"},\"node_modules/execa\":{\"version\":\"5.1.1\",\"dependencies\":{\"cross-spawn\":\"*\",\"get-stream\":\"*\",\"human-signals\":\"*\",\"is-stream\":\"*\",\"merge-stream\":\"*\",\"npm-run-path\":\"*\",\"onetime\":\"*\",\"signal-exit\":\"*\",\"strip-final-newline\":\"*\"}},\"node_modules/exit\":{\"version\":\"0.1.2\"},\"node_modules/expect\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/expect-utils\":\"*\",\"jest-get-type\":\"*\",\"jest-matcher-utils\":\"*\",\"jest-message-util\":\"*\",\"jest-util\":\"*\"}},\"node_modules/express\":{\"version\":\"5.1.0\",\"dependencies\":{\"accepts\":\"*\",\"body-parser\":\"*\",\"content-disposition\":\"*\",\"content-type\":\"*\",\"cookie\":\"*\",\"cookie-signature\":\"*\",\"debug\":\"*\",\"encodeurl\":\"*\",\"escape-html\":\"*\",\"etag\":\"*\",\"finalhandler\":\"*\",\"fresh\":\"*\",\"http-errors\":\"*\",\"merge-descriptors\":\"*\",\"mime-types\":\"*\",\"on-finished\":\"*\",\"once\":\"*\",\"parseurl\":\"*\",\"proxy-addr\":\"*\",\"qs\":\"*\",\"range-parser\":\"*\",\"router\":\"*\",\"send\":\"*\",\"serve-static\":\"*\",\"statuses\":\"*\",\"type-is\":\"*\",\"vary\":\"*\"}},\"node_modules/fast-json-stable-stringify\":{\"version\":\"2.1.0\"},\"node_modules/fb-watchman\":{\"version\":\"2.0.4\",\"dependencies\":{\"bser\":\"*\"}},\"node_modules/filelist\":{\"version\":\"1.0.6\",\"dependencies\":{\"minimatch\":\"*\"}},\"node_modules/filelist/node_modules/brace-expansion\":{\"version\":\"2.1.8\",\"dependencies\":{\"balanced-match\":\"*\"}},\"node_modules/filelist/node_modules/minimatch\":{\"version\":\"5.1.9\",\"dependencies\":{\"brace-expansion\":\"*\"}},\"node_modules/fill-range\":{\"version\":\"7.1.1\",\"dependencies\":{\"to-regex-range\":\"*\"}},\"node_modules/finalhandler\":{\"version\":\"2.1.1\",\"dependencies\":{\"debug\":\"*\",\"encodeurl\":\"*\",\"escape-html\":\"*\",\"on-finished\":\"*\",\"parseurl\":\"*\",\"statuses\":\"*\"}},\"node_modules/find-up\":{\"version\":\"4.1.0\",\"dependencies\":{\"locate-path\":\"*\",\"path-exists\":\"*\"}},\"node_modules/forwarded\":{\"version\":\"0.2.0\"},\"node_modules/fresh\":{\"version\":\"2.0.0\"},\"node_modules/fs.realpath\":{\"version\":\"1.0.0\"},\"node_modules/fsevents\":{\"version\":\"2.3.3\"},\"node_modules/function-bind\":{\"version\":\"1.1.2\"},\"node_modules/generator-function\":{\"version\":\"2.0.1\"},\"node_modules/gensync\":{\"version\":\"1.0.0-beta.2\"},\"node_modules/get-caller-file\":{\"version\":\"2.0.5\"},\"node_modules/get-intrinsic\":{\"version\":\"1.3.2\",\"dependencies\":{\"async-function\":\"*\",\"async-generator-function\":\"*\",\"call-bind-apply-helpers\":\"*\",\"es-define-property\":\"*\",\"es-errors\":\"*\",\"es-object-atoms\":\"*\",\"function-bind\":\"*\",\"generator-function\":\"*\",\"get-proto\":\"*\",\"gopd\":\"*\",\"has-symbols\":\"*\",\"hasown\":\"*\",\"math-intrinsics\":\"*\"}},\"node_modules/get-package-type\":{\"version\":\"0.1.0\"},\"node_modules/get-proto\":{\"version\":\"1.0.1\",\"dependencies\":{\"dunder-proto\":\"*\",\"es-object-atoms\":\"*\"}},\"node_modules/get-stream\":{\"version\":\"6.0.1\"},\"node_modules/glob\":{\"version\":\"7.2.3\",\"dependencies\":{\"fs.realpath\":\"*\",\"inflight\":\"*\",\"inherits\":\"*\",\"minimatch\":\"*\",\"once\":\"*\",\"path-is-absolute\":\"*\"}},\"node_modules/gopd\":{\"version\":\"1.2.0\"},\"node_modules/graceful-fs\":{\"version\":\"4.2.12\"},\"node_modules/has-flag\":{\"version\":\"4.0.0\"},\"node_modules/has-symbols\":{\"version\":\"1.1.0\"},\"node_modules/hasown\":{\"version\":\"2.0.4\",\"dependencies\":{\"function-bind\":\"*\"}},\"node_modules/html-escaper\":{\"version\":\"2.0.2\"},\"node_modules/http-errors\":{\"version\":\"2.0.1\",\"dependencies\":{\"depd\":\"*\",\"inherits\":\"*\",\"setprototypeof\":\"*\",\"statuses\":\"*\",\"toidentifier\":\"*\"}},\"node_modules/human-signals\":{\"version\":\"2.1.0\"},\"node_modules/iconv-lite\":{\"version\":\"0.7.4\",\"dependencies\":{\"safer-buffer\":\"*\"}},\"node_modules/import-local\":{\"version\":\"3.2.0\",\"dependencies\":{\"pkg-dir\":\"*\",\"resolve-cwd\":\"*\"}},\"node_modules/imurmurhash\":{\"version\":\"0.1.4\"},\"node_modules/inflight\":{\"version\":\"1.0.6\",\"dependencies\":{\"once\":\"*\",\"wrappy\":\"*\"}},\"node_modules/inherits\":{\"version\":\"2.0.4\"},\"node_modules/ipaddr.js\":{\"version\":\"1.9.1\"},\"node_modules/is-arrayish\":{\"version\":\"0.2.1\"},\"node_modules/is-core-module\":{\"version\":\"2.19.0\",\"dependencies\":{\"hasown\":\"*\"}},\"node_modules/is-fullwidth-code-point\":{\"version\":\"3.0.0\"},\"node_modules/is-generator-fn\":{\"version\":\"2.1.0\"},\"node_modules/is-number\":{\"version\":\"7.0.0\"},\"node_modules/is-promise\":{\"version\":\"4.0.0\"},\"node_modules/is-stream\":{\"version\":\"2.0.1\"},\"node_modules/isexe\":{\"version\":\"2.0.0\"},\"node_modules/istanbul-lib-coverage\":{\"version\":\"3.2.2\"},\"node_modules/istanbul-lib-instrument\":{\"version\":\"6.0.3\",\"dependencies\":{\"@babel/core\":\"*\",\"@babel/parser\":\"*\",\"@istanbuljs/schema\":\"*\",\"istanbul-lib-coverage\":\"*\",\"semver\":\"*\"}},\"node_modules/istanbul-lib-instrument/node_modules/semver\":{\"version\":\"7.8.6\"},\"node_modules/istanbul-lib-report\":{\"version\":\"3.0.1\",\"dependencies\":{\"istanbul-lib-coverage\":\"*\",\"make-dir\":\"*\",\"supports-color\":\"*\"}},\"node_modules/istanbul-lib-source-maps\":{\"version\":\"4.0.1\",\"dependencies\":{\"debug\":\"*\",\"istanbul-lib-coverage\":\"*\",\"source-map\":\"*\"}},\"node_modules/istanbul-reports\":{\"version\":\"3.2.0\",\"dependencies\":{\"html-escaper\":\"*\",\"istanbul-lib-report\":\"*\"}},\"node_modules/jake\":{\"version\":\"10.9.4\",\"dependencies\":{\"async\":\"*\",\"filelist\":\"*\",\"picocolors\":\"*\"}},\"node_modules/jest\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/core\":\"*\",\"@jest/types\":\"*\",\"import-local\":\"*\",\"jest-cli\":\"*\"},\"peerDependencies\":{\"node-notifier\":\"*\"},\"peerDependenciesMeta\":{\"node-notifier\":{\"optional\":true}}},\"node_modules/jest-changed-files\":{\"version\":\"29.7.0\",\"dependencies\":{\"execa\":\"*\",\"jest-util\":\"*\",\"p-limit\":\"*\"}},\"node_modules/jest-circus\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/environment\":\"*\",\"@jest/expect\":\"*\",\"@jest/test-result\":\"*\",\"@jest/types\":\"*\",\"@types/node\":\"*\",\"chalk\":\"*\",\"co\":\"*\",\"dedent\":\"*\",\"is-generator-fn\":\"*\",\"jest-each\":\"*\",\"jest-matcher-utils\":\"*\",\"jest-message-util\":\"*\",\"jest-runtime\":\"*\",\"jest-snapshot\":\"*\",\"jest-util\":\"*\",\"p-limit\":\"*\",\"pretty-format\":\"*\",\"pure-rand\":\"*\",\"slash\":\"*\",\"stack-utils\":\"*\"}},\"node_modules/jest-cli\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/core\":\"*\",\"@jest/test-result\":\"*\",\"@jest/types\":\"*\",\"chalk\":\"*\",\"create-jest\":\"*\",\"exit\":\"*\",\"import-local\":\"*\",\"jest-config\":\"*\",\"jest-util\":\"*\",\"jest-validate\":\"*\",\"yargs\":\"*\"},\"peerDependencies\":{\"node-notifier\":\"*\"},\"peerDependenciesMeta\":{\"node-notifier\":{\"optional\":true}}},\"node_modules/jest-config\":{\"version\":\"29.7.0\",\"dependencies\":{\"@babel/core\":\"*\",\"@jest/test-sequencer\":\"*\",\"@jest/types\":\"*\",\"babel-jest\":\"*\",\"chalk\":\"*\",\"ci-info\":\"*\",\"deepmerge\":\"*\",\"glob\":\"*\",\"graceful-fs\":\"*\",\"jest-circus\":\"*\",\"jest-environment-node\":\"*\",\"jest-get-type\":\"*\",\"jest-regex-util\":\"*\",\"jest-resolve\":\"*\",\"jest-runner\":\"*\",\"jest-util\":\"*\",\"jest-validate\":\"*\",\"micromatch\":\"*\",\"parse-json\":\"*\",\"pretty-format\":\"*\",\"slash\":\"*\",\"strip-json-comments\":\"*\"},\"peerDependencies\":{\"@types/node\":\"*\",\"ts-node\":\"*\"},\"peerDependenciesMeta\":{\"@types/node\":{\"optional\":true},\"ts-node\":{\"optional\":true}}},\"node_modules/jest-diff\":{\"version\":\"29.7.0\",\"dependencies\":{\"chalk\":\"*\",\"diff-sequences\":\"*\",\"jest-get-type\":\"*\",\"pretty-format\":\"*\"}},\"node_modules/jest-docblock\":{\"version\":\"29.7.0\",\"dependencies\":{\"detect-newline\":\"*\"}},\"node_modules/jest-each\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/types\":\"*\",\"chalk\":\"*\",\"jest-get-type\":\"*\",\"jest-util\":\"*\",\"pretty-format\":\"*\"}},\"node_modules/jest-environment-node\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/environment\":\"*\",\"@jest/fake-timers\":\"*\",\"@jest/types\":\"*\",\"@types/node\":\"*\",\"jest-mock\":\"*\",\"jest-util\":\"*\"}},\"node_modules/jest-get-type\":{\"version\":\"29.6.3\"},\"node_modules/jest-haste-map\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/types\":\"*\",\"@types/graceful-fs\":\"*\",\"@types/node\":\"*\",\"anymatch\":\"*\",\"fb-watchman\":\"*\",\"graceful-fs\":\"*\",\"jest-regex-util\":\"*\",\"jest-util\":\"*\",\"jest-worker\":\"*\",\"micromatch\":\"*\",\"walker\":\"*\"},\"optionalDependencies\":{\"fsevents\":\"*\"}},\"node_modules/jest-leak-detector\":{\"version\":\"29.7.0\",\"dependencies\":{\"jest-get-type\":\"*\",\"pretty-format\":\"*\"}},\"node_modules/jest-matcher-utils\":{\"version\":\"29.7.0\",\"dependencies\":{\"chalk\":\"*\",\"jest-diff\":\"*\",\"jest-get-type\":\"*\",\"pretty-format\":\"*\"}},\"node_modules/jest-message-util\":{\"version\":\"29.7.0\",\"dependencies\":{\"@babel/code-frame\":\"*\",\"@jest/types\":\"*\",\"@types/stack-utils\":\"*\",\"chalk\":\"*\",\"graceful-fs\":\"*\",\"micromatch\":\"*\",\"pretty-format\":\"*\",\"slash\":\"*\",\"stack-utils\":\"*\"}},\"node_modules/jest-mock\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/types\":\"*\",\"@types/node\":\"*\",\"jest-util\":\"*\"}},\"node_modules/jest-pnp-resolver\":{\"version\":\"1.2.3\",\"peerDependencies\":{\"jest-resolve\":\"*\"},\"peerDependenciesMeta\":{\"jest-resolve\":{\"optional\":true}}},\"node_modules/jest-regex-util\":{\"version\":\"29.6.3\"},\"node_modules/jest-resolve\":{\"version\":\"29.7.0\",\"dependencies\":{\"chalk\":\"*\",\"graceful-fs\":\"*\",\"jest-haste-map\":\"*\",\"jest-pnp-resolver\":\"*\",\"jest-util\":\"*\",\"jest-validate\":\"*\",\"resolve\":\"*\",\"resolve.exports\":\"*\",\"slash\":\"*\"}},\"node_modules/jest-resolve-dependencies\":{\"version\":\"29.7.0\",\"dependencies\":{\"jest-regex-util\":\"*\",\"jest-snapshot\":\"*\"}},\"node_modules/jest-runner\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/console\":\"*\",\"@jest/environment\":\"*\",\"@jest/test-result\":\"*\",\"@jest/transform\":\"*\",\"@jest/types\":\"*\",\"@types/node\":\"*\",\"chalk\":\"*\",\"emittery\":\"*\",\"graceful-fs\":\"*\",\"jest-docblock\":\"*\",\"jest-environment-node\":\"*\",\"jest-haste-map\":\"*\",\"jest-leak-detector\":\"*\",\"jest-message-util\":\"*\",\"jest-resolve\":\"*\",\"jest-runtime\":\"*\",\"jest-util\":\"*\",\"jest-watcher\":\"*\",\"jest-worker\":\"*\",\"p-limit\":\"*\",\"source-map-support\":\"*\"}},\"node_modules/jest-runtime\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/environment\":\"*\",\"@jest/fake-timers\":\"*\",\"@jest/globals\":\"*\",\"@jest/source-map\":\"*\",\"@jest/test-result\":\"*\",\"@jest/transform\":\"*\",\"@jest/types\":\"*\",\"@types/node\":\"*\",\"chalk\":\"*\",\"cjs-module-lexer\":\"*\",\"collect-v8-coverage\":\"*\",\"glob\":\"*\",\"graceful-fs\":\"*\",\"jest-haste-map\":\"*\",\"jest-message-util\":\"*\",\"jest-mock\":\"*\",\"jest-regex-util\":\"*\",\"jest-resolve\":\"*\",\"jest-snapshot\":\"*\",\"jest-util\":\"*\",\"slash\":\"*\",\"strip-bom\":\"*\"}},\"node_modules/jest-snapshot\":{\"version\":\"29.7.0\",\"dependencies\":{\"@babel/core\":\"*\",\"@babel/generator\":\"*\",\"@babel/plugin-syntax-jsx\":\"*\",\"@babel/plugin-syntax-typescript\":\"*\",\"@babel/types\":\"*\",\"@jest/expect-utils\":\"*\",\"@jest/transform\":\"*\",\"@jest/types\":\"*\",\"babel-preset-current-node-syntax\":\"*\",\"chalk\":\"*\",\"expect\":\"*\",\"graceful-fs\":\"*\",\"jest-diff\":\"*\",\"jest-get-type\":\"*\",\"jest-matcher-utils\":\"*\",\"jest-message-util\":\"*\",\"jest-util\":\"*\",\"natural-compare\":\"*\",\"pretty-format\":\"*\",\"semver\":\"*\"}},\"node_modules/jest-snapshot/node_modules/semver\":{\"version\":\"7.8.6\"},\"node_modules/jest-util\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/types\":\"*\",\"@types/node\":\"*\",\"chalk\":\"*\",\"ci-info\":\"*\",\"graceful-fs\":\"*\",\"picomatch\":\"*\"}},\"node_modules/jest-validate\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/types\":\"*\",\"camelcase\":\"*\",\"chalk\":\"*\",\"jest-get-type\":\"*\",\"leven\":\"*\",\"pretty-format\":\"*\"}},\"node_modules/jest-validate/node_modules/camelcase\":{\"version\":\"6.3.0\"},\"node_modules/jest-watcher\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/test-result\":\"*\",\"@jest/types\":\"*\",\"@types/node\":\"*\",\"ansi-escapes\":\"*\",\"chalk\":\"*\",\"emittery\":\"*\",\"jest-util\":\"*\",\"string-length\":\"*\"}},\"node_modules/jest-worker\":{\"version\":\"29.7.0\",\"dependencies\":{\"@types/node\":\"*\",\"jest-util\":\"*\",\"merge-stream\":\"*\",\"supports-color\":\"*\"}},\"node_modules/jest-worker/node_modules/supports-color\":{\"version\":\"8.1.1\",\"dependencies\":{\"has-flag\":\"*\"}},\"node_modules/js-tokens\":{\"version\":\"4.0.0\"},\"node_modules/js-yaml\":{\"version\":\"3.15.3\",\"dependencies\":{\"argparse\":\"*\",\"esprima\":\"*\"}},\"node_modules/jsesc\":{\"version\":\"3.1.0\"},\"node_modules/json-parse-even-better-errors\":{\"version\":\"2.3.1\"},\"node_modules/json5\":{\"version\":\"2.2.3\"},\"node_modules/kleur\":{\"version\":\"3.0.3\"},\"node_modules/leven\":{\"version\":\"3.1.0\"},\"node_modules/lines-and-columns\":{\"version\":\"1.2.4\"},\"node_modules/locate-path\":{\"version\":\"5.0.0\",\"dependencies\":{\"p-locate\":\"*\"}},\"node_modules/lodash.memoize\":{\"version\":\"4.1.2\"},\"node_modules/lru-cache\":{\"version\":\"5.1.1\",\"dependencies\":{\"yallist\":\"*\"}},\"node_modules/make-dir\":{\"version\":\"4.0.0\",\"dependencies\":{\"semver\":\"*\"}},\"node_modules/make-dir/node_modules/semver\":{\"version\":\"7.8.6\"},\"node_modules/make-error\":{\"version\":\"1.3.6\"},\"node_modules/makeerror\":{\"version\":\"1.0.12\",\"dependencies\":{\"tmpl\":\"*\"}},\"node_modules/math-intrinsics\":{\"version\":\"1.1.0\"},\"node_modules/media-typer\":{\"version\":\"1.1.1\"},\"node_modules/merge-descriptors\":{\"version\":\"2.0.0\"},\"node_modules/merge-stream\":{\"version\":\"2.0.0\"},\"node_modules/micromatch\":{\"version\":\"4.0.8\",\"dependencies\":{\"braces\":\"*\",\"picomatch\":\"*\"}},\"node_modules/mime-db\":{\"version\":\"1.54.0\"},\"node_modules/mime-types\":{\"version\":\"3.0.2\",\"dependencies\":{\"mime-db\":\"*\"}},\"node_modules/mimic-fn\":{\"version\":\"2.1.0\"},\"node_modules/minimatch\":{\"version\":\"3.1.5\",\"dependencies\":{\"brace-expansion\":\"*\"}},\"node_modules/ms\":{\"version\":\"2.1.3\"},\"node_modules/natural-compare\":{\"version\":\"1.4.0\"},\"node_modules/negotiator\":{\"version\":\"1.1.0\",\"dependencies\":{\"content-type\":\"*\"}},\"node_modules/negotiator/node_modules/content-type\":{\"version\":\"2.1.0\"},\"node_modules/node-int64\":{\"version\":\"0.4.0\"},\"node_modules/node-releases\":{\"version\":\"2.0.71\"},\"node_modules/normalize-path\":{\"version\":\"3.0.0\"},\"node_modules/npm-run-path\":{\"version\":\"4.0.1\",\"dependencies\":{\"path-key\":\"*\"}},\"node_modules/object-inspect\":{\"version\":\"1.14.0\"},\"node_modules/on-finished\":{\"version\":\"2.4.2\",\"dependencies\":{\"ee-first\":\"*\"}},\"node_modules/once\":{\"version\":\"1.4.0\",\"dependencies\":{\"wrappy\":\"*\"}},\"node_modules/onetime\":{\"version\":\"5.1.2\",\"dependencies\":{\"mimic-fn\":\"*\"}},\"node_modules/p-limit\":{\"version\":\"3.1.0\",\"dependencies\":{\"yocto-queue\":\"*\"}},\"node_modules/p-locate\":{\"version\":\"4.1.0\",\"dependencies\":{\"p-limit\":\"*\"}},\"node_modules/p-locate/node_modules/p-limit\":{\"version\":\"2.3.0\",\"dependencies\":{\"p-try\":\"*\"}},\"node_modules/p-try\":{\"version\":\"2.2.0\"},\"node_modules/parse-json\":{\"version\":\"5.2.0\",\"dependencies\":{\"@babel/code-frame\":\"*\",\"error-ex\":\"*\",\"json-parse-even-better-errors\":\"*\",\"lines-and-columns\":\"*\"}},\"node_modules/parseurl\":{\"version\":\"1.3.3\"},\"node_modules/path-exists\":{\"version\":\"4.0.0\"},\"node_modules/path-is-absolute\":{\"version\":\"1.0.1\"},\"node_modules/path-key\":{\"version\":\"3.1.1\"},\"node_modules/path-parse\":{\"version\":\"1.0.7\"},\"node_modules/path-to-regexp\":{\"version\":\"8.4.2\"},\"node_modules/picocolors\":{\"version\":\"1.1.1\"},\"node_modules/picomatch\":{\"version\":\"2.3.2\"},\"node_modules/pirates\":{\"version\":\"4.0.7\"},\"node_modules/pkg-dir\":{\"version\":\"4.2.0\",\"dependencies\":{\"find-up\":\"*\"}},\"node_modules/pretty-format\":{\"version\":\"29.7.0\",\"dependencies\":{\"@jest/schemas\":\"*\",\"ansi-styles\":\"*\",\"react-is\":\"*\"}},\"node_modules/pretty-format/node_modules/ansi-styles\":{\"version\":\"5.2.0\"},\"node_modules/prompts\":{\"version\":\"2.4.2\",\"dependencies\":{\"kleur\":\"*\",\"sisteransi\":\"*\"}},\"node_modules/proxy-addr\":{\"version\":\"2.0.8\",\"dependencies\":{\"forwarded\":\"*\",\"ipaddr.js\":\"*\"}},\"node_modules/pure-rand\":{\"version\":\"6.1.0\"},\"node_modules/qs\":{\"version\":\"6.17.2\",\"dependencies\":{\"es-define-property\":\"*\",\"side-channel\":\"*\"}},\"node_modules/range-parser\":{\"version\":\"1.3.0\"},\"node_modules/raw-body\":{\"version\":\"3.0.2\",\"dependencies\":{\"bytes\":\"*\",\"http-errors\":\"*\",\"iconv-lite\":\"*\",\"unpipe\":\"*\"}},\"node_modules/react-is\":{\"version\":\"18.3.1\"},\"node_modules/require-directory\":{\"version\":\"2.1.1\"},\"node_modules/resolve\":{\"version\":\"1.22.14\",\"dependencies\":{\"es-errors\":\"*\",\"is-core-module\":\"*\",\"path-parse\":\"*\",\"supports-preserve-symlinks-flag\":\"*\"}},\"node_modules/resolve-cwd\":{\"version\":\"3.0.0\",\"dependencies\":{\"resolve-from\":\"*\"}},\"node_modules/resolve-from\":{\"version\":\"5.0.0\"},\"node_modules/resolve.exports\":{\"version\":\"2.0.4\"},\"node_modules/router\":{\"version\":\"2.3.0\",\"dependencies\":{\"debug\":\"*\",\"depd\":\"*\",\"is-promise\":\"*\",\"parseurl\":\"*\",\"path-to-regexp\":\"*\"}},\"node_modules/safer-buffer\":{\"version\":\"2.1.2\"},\"node_modules/semver\":{\"version\":\"6.3.2\"},\"node_modules/send\":{\"version\":\"1.2.1\",\"dependencies\":{\"debug\":\"*\",\"encodeurl\":\"*\",\"escape-html\":\"*\",\"etag\":\"*\",\"fresh\":\"*\",\"http-errors\":\"*\",\"mime-types\":\"*\",\"ms\":\"*\",\"on-finished\":\"*\",\"range-parser\":\"*\",\"statuses\":\"*\"}},\"node_modules/serve-static\":{\"version\":\"2.2.1\",\"dependencies\":{\"encodeurl\":\"*\",\"escape-html\":\"*\",\"parseurl\":\"*\",\"send\":\"*\"}},\"node_modules/setprototypeof\":{\"version\":\"1.2.0\"},\"node_modules/shebang-command\":{\"version\":\"2.0.0\",\"dependencies\":{\"shebang-regex\":\"*\"}},\"node_modules/shebang-regex\":{\"version\":\"3.0.0\"},\"node_modules/side-channel\":{\"version\":\"1.1.1\",\"dependencies\":{\"es-errors\":\"*\",\"object-inspect\":\"*\",\"side-channel-list\":\"*\",\"side-channel-map\":\"*\",\"side-channel-weakmap\":\"*\"}},\"node_modules/side-channel-list\":{\"version\":\"1.0.1\",\"dependencies\":{\"es-errors\":\"*\",\"object-inspect\":\"*\"}},\"node_modules/side-channel-map\":{\"version\":\"1.0.1\",\"dependencies\":{\"call-bound\":\"*\",\"es-errors\":\"*\",\"get-intrinsic\":\"*\",\"object-inspect\":\"*\"}},\"node_modules/side-channel-weakmap\":{\"version\":\"1.0.2\",\"dependencies\":{\"call-bound\":\"*\",\"es-errors\":\"*\",\"get-intrinsic\":\"*\",\"object-inspect\":\"*\",\"side-channel-map\":\"*\"}},\"node_modules/signal-exit\":{\"version\":\"3.0.7\"},\"node_modules/sisteransi\":{\"version\":\"1.0.5\"},\"node_modules/slash\":{\"version\":\"3.0.0\"},\"node_modules/source-map\":{\"version\":\"0.6.1\"},\"node_modules/source-map-support\":{\"version\":\"0.5.13\",\"dependencies\":{\"buffer-from\":\"*\",\"source-map\":\"*\"}},\"node_modules/sprintf-js\":{\"version\":\"1.0.3\"},\"node_modules/stack-utils\":{\"version\":\"2.0.6\",\"dependencies\":{\"escape-string-regexp\":\"*\"}},\"node_modules/statuses\":{\"version\":\"2.0.2\"},\"node_modules/string-length\":{\"version\":\"4.0.2\",\"dependencies\":{\"char-regex\":\"*\",\"strip-ansi\":\"*\"}},\"node_modules/string-width\":{\"version\":\"4.2.3\",\"dependencies\":{\"emoji-regex\":\"*\",\"is-fullwidth-code-point\":\"*\",\"strip-ansi\":\"*\"}},\"node_modules/strip-ansi\":{\"version\":\"6.0.1\",\"dependencies\":{\"ansi-regex\":\"*\"}},\"node_modules/strip-bom\":{\"version\":\"4.0.0\"},\"node_modules/strip-final-newline\":{\"version\":\"2.0.0\"},\"node_modules/strip-json-comments\":{\"version\":\"3.1.1\"},\"node_modules/supports-color\":{\"version\":\"7.2.0\",\"dependencies\":{\"has-flag\":\"*\"}},\"node_modules/supports-preserve-symlinks-flag\":{\"version\":\"1.0.0\"},\"node_modules/test-exclude\":{\"version\":\"6.0.0\",\"dependencies\":{\"@istanbuljs/schema\":\"*\",\"glob\":\"*\",\"minimatch\":\"*\"}},\"node_modules/tmpl\":{\"version\":\"1.0.5\"},\"node_modules/to-regex-range\":{\"version\":\"5.0.1\",\"dependencies\":{\"is-number\":\"*\"}},\"node_modules/toidentifier\":{\"version\":\"1.0.1\"},\"node_modules/ts-jest\":{\"version\":\"29.2.5\",\"dependencies\":{\"bs-logger\":\"*\",\"ejs\":\"*\",\"fast-json-stable-stringify\":\"*\",\"jest-util\":\"*\",\"json5\":\"*\",\"lodash.memoize\":\"*\",\"make-error\":\"*\",\"semver\":\"*\",\"yargs-parser\":\"*\"},\"peerDependencies\":{\"@babel/core\":\"*\",\"@jest/transform\":\"*\",\"@jest/types\":\"*\",\"babel-jest\":\"*\",\"jest\":\"*\",\"typescript\":\"*\"},\"peerDependenciesMeta\":{\"@babel/core\":{\"optional\":true},\"@jest/transform\":{\"optional\":true},\"@jest/types\":{\"optional\":true},\"babel-jest\":{\"optional\":true}}},\"node_modules/ts-jest/node_modules/semver\":{\"version\":\"7.8.6\"},\"node_modules/type-detect\":{\"version\":\"4.0.8\"},\"node_modules/type-fest\":{\"version\":\"0.21.3\"},\"node_modules/type-is\":{\"version\":\"2.1.0\",\"dependencies\":{\"content-type\":\"*\",\"media-typer\":\"*\",\"mime-types\":\"*\"}},\"node_modules/type-is/node_modules/content-type\":{\"version\":\"2.1.0\"},\"node_modules/typescript\":{\"version\":\"5.8.3\"},\"node_modules/undici-types\":{\"version\":\"8.9.0\"},\"node_modules/unpipe\":{\"version\":\"1.0.0\"},\"node_modules/update-browserslist-db\":{\"version\":\"1.4.1\",\"dependencies\":{\"escalade\":\"*\",\"picocolors\":\"*\"},\"peerDependencies\":{\"browserslist\":\"*\"}},\"node_modules/v8-to-istanbul\":{\"version\":\"9.3.0\",\"dependencies\":{\"@jridgewell/trace-mapping\":\"*\",\"@types/istanbul-lib-coverage\":\"*\",\"convert-source-map\":\"*\"}},\"node_modules/vary\":{\"version\":\"1.1.2\"},\"node_modules/walker\":{\"version\":\"1.0.8\",\"dependencies\":{\"makeerror\":\"*\"}},\"node_modules/which\":{\"version\":\"2.0.2\",\"dependencies\":{\"isexe\":\"*\"}},\"node_modules/wrap-ansi\":{\"version\":\"7.0.0\",\"dependencies\":{\"ansi-styles\":\"*\",\"string-width\":\"*\",\"strip-ansi\":\"*\"}},\"node_modules/wrappy\":{\"version\":\"1.0.2\"},\"node_modules/write-file-atomic\":{\"version\":\"4.0.2\",\"dependencies\":{\"imurmurhash\":\"*\",\"signal-exit\":\"*\"}},\"node_modules/y18n\":{\"version\":\"5.0.8\"},\"node_modules/yallist\":{\"version\":\"3.1.1\"},\"node_modules/yargs\":{\"version\":\"17.7.3\",\"dependencies\":{\"cliui\":\"*\",\"escalade\":\"*\",\"get-caller-file\":\"*\",\"require-directory\":\"*\",\"string-width\":\"*\",\"y18n\":\"*\",\"yargs-parser\":\"*\"}},\"node_modules/yargs-parser\":{\"version\":\"21.1.1\"},\"node_modules/yocto-queue\":{\"version\":\"0.1.0\"}}},\"legacy\":false,\"drop\":[\"jest\",\"ts-jest\"],\"warnings\":[]},\"meta\":{\"schemaVersion\":1,\"version\":\"1.2.0-rc.1\",\"mode\":\"simulate\",\"demo\":true,\"status\":0}}");
+      const el = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        el(id).textContent = value;
+      };
+      const create = (tag, text, style) => {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (style) node.className = style;
+        return node;
+      };
+      const arrNames = (indices) => indices.map((i) => view.roots[i].name);
+      const summarize = (names) =>
+        names.slice(0, 3).join(', ') + (names.length > 3 ? ' + ' + (names.length - 3) + ' more' : '');
+      const count = (n) => n.toLocaleString('en-US');
+      const pageSize = 10;
+      let exactName = null,
+        view,
+        loaded,
+        selected,
+        status = 'all',
+        page = 0,
+        dropped,
+        activeDemo,
+        lastIssue = '',
+        fileLabel;
+      function alerts() {
+        const box = el('alert');
+        const warnings = [...(lastIssue ? [lastIssue] : []), ...view.warnings];
+        box.hidden = !warnings.length;
+        box.replaceChildren(...warnings.slice(0, 4).map((w) => create('p', w)));
+        if (warnings.length > 4)
+          box.append(create('p', warnings.length - 4 + ' more warnings. Check the JSON report.'));
+      }
+      function mount(lock, label, legacy, initialNames = [], demo = false) {
+        const result = analyze(lock, { legacyPeerDeps: legacy, explore: true });
+        view = result.explorer;
+        loaded = lock;
+        activeDemo = demo;
+        fileLabel = label;
+        view.nodes.forEach((n, i) => {
+          n.id = i;
+          n.dev = n.owners.every((k) => view.roots[k].dev);
+          n.search = (n.name + '@' + (n.version || '') + ' ' + n.path).toLowerCase();
+        });
+        const wanted = new Set(initialNames);
+        selected = new Set(view.roots.map((r, i) => (wanted.has(r.name) ? i : null)).filter((i) => i !== null));
+        if (lock === initial.data.lock) view.warnings.push(...initial.data.warnings);
+        lastIssue =
+          selected.size < wanted.size
+            ? 'Some selected dependencies are outside this peer mode. The plan now uses the remaining declarations.'
+            : '';
+        el('peers').value = legacy ? 'legacy' : 'default';
+        put(
+          'description',
+          label +
+            '  ·  npm lock v' +
+            view.version +
+            '  ·  ' +
+            count(view.nodes.length) +
+            ' reachable paths  ·  ' +
+            count(view.roots.length) +
+            ' direct dependencies'
+        );
+        el('rootsearch').hidden = view.roots.length < 7;
+        el('query').value = el('rootsFilter').value = '';
+        status = 'all';
+        exactName = null;
+        page = 0;
+        alerts();
+        drawRoots();
+        presets();
+        update();
+      }
+      function drawRoots() {
+        const term = el('rootsFilter').value.trim().toLowerCase(),
+          box = el('choices');
+        box.replaceChildren();
+        const list = document.createDocumentFragment();
+        view.roots.forEach((r, i) => {
+          if (!r.name.toLowerCase().includes(term)) return;
+          const row = create('label', undefined, 'dep');
+          const input = create('input');
+          input.type = 'checkbox';
+          input.value = i;
+          input.setAttribute('aria-label', 'Remove ' + r.name);
+          input.addEventListener('change', () => {
+            if (input.checked) selected.add(i);
+            else selected.delete(i);
+            update();
+          });
+          const text = create('div'),
+            version = view.nodes[r.node].version;
+          text.append(
+            create('strong', r.name),
+            create('small', (version ? version + '  ·  ' : '') + (r.dev ? 'Development' : 'Direct'))
+          );
+          row.append(input, text, create('span', count(r.solo), 'solo'));
+          list.append(row);
+        });
+        box.append(list);
+        if (!box.childElementCount)
+          box.append(
+            create('p', term ? 'No matching dependencies.' : 'No resolved direct dependencies.', 'empty')
+          );
+        syncRoots();
+      }
+      function syncRoots() {
+        for (const input of el('choices').querySelectorAll('input')) {
+          input.checked = selected.has(Number(input.value));
+          input.parentElement.classList.toggle('on', input.checked);
+        }
+        put('selCount', selected.size + ' selected');
+        el('reset').disabled = !selected.size;
+      }
+      function presets() {
+        const box = el('presetList');
+        box.replaceChildren();
+        el('presets').hidden = !view.suggested.length;
+        for (const item of view.suggested
+          .filter((g) => g.names.length === 2 || g.onlyTogether >= view.suggested[0].onlyTogether)
+          .slice(0, 3)) {
+          const btn = create('button', undefined, 'recommend'),
+            text = create('span', item.names.join(' + '));
+          text.append(
+            create('small', count(item.together) + ' drop  ·  ' + count(item.onlyTogether) + ' only together')
+          );
+          btn.append(text, create('span', '', 'arrow'));
+          btn.addEventListener('click', () => {
+            selected = new Set(item.names.map((n) => view.roots.findIndex((r) => r.name === n)));
+            el('rootsFilter').value = '';
+            drawRoots();
+            update();
+          });
+          box.append(btn);
+        }
+      }
+      function update() {
+        const stayNames = new Set(),
+          lostNames = new Set(),
+          blockers = new Set();
+        dropped = new Set();
+        let dev = 0,
+          joint = 0;
+        for (const node of view.nodes) {
+          if (node.owners.every((n) => selected.has(n))) {
+            dropped.add(node.id);
+            lostNames.add(node.name);
+            if (node.dev) dev++;
+            if (node.owners.length > 1) joint++;
+          } else stayNames.add(node.name);
+        }
+        for (const id of selected)
+          for (const n of view.nodes[view.roots[id].node].owners) if (!selected.has(n)) blockers.add(n);
+        for (const name of stayNames) lostNames.delete(name);
+        const total = view.nodes.length,
+          gone = dropped.size;
+        put('drop', count(gone));
+        put('verb', gone === 1 ? 'path drops' : 'paths drop');
+        put('left', count(total - gone) + ' of ' + count(total) + ' remain');
+        put('unique', count(lostNames.size));
+        put('dev', count(dev));
+        put('joint', count(joint));
+        put('allN', count(total));
+        put('goneN', count(gone));
+        put('stayN', count(total - gone));
+        syncRoots();
+        const notice = el('hint');
+        notice.hidden = !blockers.size;
+        notice.replaceChildren();
+        if (blockers.size) {
+          const label =
+            selected.size === 1
+              ? view.roots[[...selected][0]].name + ' stays. '
+              : 'Some selected packages stay. ';
+          notice.append(
+            create('b', label),
+            document.createTextNode('Also reached from ' + summarize(arrNames([...blockers])) + '.')
+          );
+          const add = create('button', 'Add ' + blockers.size + ' to the plan →');
+          add.addEventListener('click', () => {
+            for (const i of blockers) selected.add(i);
+            update();
+          });
+          notice.append(add);
+        }
+        // A bounded diagram keeps the report responsive even for large lockfiles.
+        const grid = el('map'),
+          cells = Math.min(total, 420),
+          exact = cells === total;
+        const highlighted = exact ? gone : Math.round((cells * gone) / total);
+        grid.style.setProperty('--cols', Math.max(10, Math.ceil(Math.sqrt(cells * 3.65))));
+        const dots = document.createDocumentFragment();
+        for (let i = 0; i < cells; i++) dots.append(create('i', undefined, i < highlighted ? 'gone' : ''));
+        grid.replaceChildren(dots);
+        put('density', exact ? '1 square per path' : 'Approximate share');
+        el('command').hidden = true;
+        put('copyLabel', 'Copy CLI command');
+        el('copy').disabled = arrNames([...selected]).some(
+          (n) => !/^(@[a-z0-9_.-]+\/)?[a-z0-9_][a-z0-9_.-]*$/i.test(n)
+        );
+        el('copy').title = el('copy').disabled
+          ? 'Use the CLI manually for unusual package names.'
+          : 'Run from the project folder with Aftertree installed.';
+        page = 0;
+        renderTable();
+      }
+      function renderTable() {
+        const term = el('query').value.trim().toLowerCase();
+        const items = view.nodes.filter(
+          (n) =>
+            (status === 'all' || dropped.has(n.id) === (status === 'gone')) &&
+            (exactName ? n.name === exactName : n.search.includes(term))
+        );
+        document
+          .querySelectorAll('[data-filter]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === status)));
+        const start = page * pageSize,
+          pathTable = el('paths');
+        pathTable.replaceChildren();
+        for (const node of items.slice(start, start + pageSize)) {
+          const row = create('tr'),
+            first = create('td'),
+            btn = create('button', node.name);
+          btn.title = node.path;
+          first.append(btn);
+          const local = nameOf(node.path);
+          if (local !== node.name) first.append(create('div', 'as ' + local, 'muted'));
+          else if (node.path.includes('/node_modules/'))
+            first.append(create('div', 'under ' + nameOf(parent(node.path)), 'muted'));
+          const result = create('td'),
+            gone = dropped.has(node.id);
+          result.append(create('span', gone ? 'Drops' : 'Stays', 'statuspill' + (gone ? ' out' : '')));
+          const owners = create(
+            'td',
+            node.owners.length === 1 ? view.roots[node.owners[0]].name : node.owners.length + ' direct'
+          );
+          owners.title = arrNames(node.owners).join(', ');
+          row.append(first, create('td', node.version || '—', 'mono'), owners, result);
+          row.addEventListener('click', () => show(node));
+          pathTable.append(row);
+        }
+        put(
+          'range',
+          items.length
+            ? count(start + 1) +
+                '–' +
+                count(Math.min(start + pageSize, items.length)) +
+                ' of ' +
+                count(items.length)
+            : 'No matching paths'
+        );
+        el('next').disabled = start + pageSize >= items.length;
+        el('prev').disabled = !page;
+      }
+      function routeTo(owner, id) {
+        const start = view.roots[owner].node,
+          seen = new Map([[start, null]]);
+        for (const here of seen.keys()) {
+          if (here === id) break;
+          for (const [next, peer] of view.nodes[here].children)
+            if (!seen.has(next)) seen.set(next, { here, peer });
+        }
+        const line = [];
+        for (let i = id; i !== undefined; i = seen.get(i)?.here) {
+          line.push(nameOf(view.nodes[i].path) + (seen.get(i)?.peer ? ' (peer)' : ''));
+        }
+        return line.reverse().join(' → ');
+      }
+      function show(node) {
+        const dialog = el('details'),
+          body = el('detailBody');
+        put('detailName', node.name + (node.version ? '@' + node.version : ''));
+        const keep = node.owners.filter((n) => !selected.has(n));
+        const copyCount = view.nodes.filter((n) => n.name === node.name && !dropped.has(n.id)).length;
+        body.replaceChildren(
+          create('p', node.path, 'path'),
+          create('h3', keep.length ? 'This path stays' : 'This path drops'),
+          create(
+            'p',
+            copyCount +
+              (copyCount === 1 ? ' remaining path' : ' remaining paths') +
+              ' with the same package name.',
+            'introtext'
+          )
+        );
+        const sorted = [...keep, ...node.owners.filter((n) => selected.has(n))];
+        const routes = create('div'),
+          more = create('button', 'Show more routes', 'link');
+        let shown = 0;
+        function reveal() {
+          for (const i of sorted.slice(shown, shown + 8)) {
+            const cut = selected.has(i),
+              path = create('div', undefined, 'chain' + (cut ? ' removed' : ''));
+            path.append(
+              create('b', cut ? 'Selected for removal' : 'Still reaches this copy'),
+              document.createTextNode(routeTo(i, node.id))
+            );
+            routes.append(path);
+          }
+          shown += 8;
+          more.hidden = shown >= sorted.length;
+        }
+        reveal();
+        more.onclick = reveal;
+        body.append(routes, more);
+        const buttons = create('div', undefined, 'actions row');
+        if (keep.length) {
+          const add = create('button', 'Add ' + keep.length + ' to the plan', 'primary');
+          add.onclick = () => {
+            keep.forEach((i) => selected.add(i));
+            dialog.close();
+            update();
+          };
+          buttons.append(add);
+        }
+        const all = create('button', 'Find other copies', 'secondary');
+        all.onclick = () => {
+          el('query').value = node.name;
+          exactName = node.name;
+          status = 'all';
+          page = 0;
+          dialog.close();
+          renderTable();
+        };
+        buttons.append(all);
+        body.append(buttons);
+        dialog.showModal();
+      }
+      el('close').onclick = () => el('details').close();
+      el('rootsFilter').oninput = drawRoots;
+      el('reset').onclick = () => {
+        selected.clear();
+        update();
+      };
+      el('next').onclick = () => {
+        page++;
+        renderTable();
+      };
+      el('prev').onclick = () => {
+        page--;
+        renderTable();
+      };
+      el('query').oninput = () => {
+        exactName = null;
+        page = 0;
+        renderTable();
+      };
+      document.querySelectorAll('[data-filter]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            status = b.dataset.filter;
+            page = 0;
+            renderTable();
+          })
+      );
+      el('copy').onclick = async () => {
+        const command = [
+          'aftertree',
+          activeDemo ? '--demo' : '',
+          view.legacy ? '--legacy-peer-deps' : '',
+          ...arrNames([...selected]).sort()
+        ]
+          .filter(Boolean)
+          .join(' ');
+        el('command').value = command;
+        el('command').hidden = false;
+        try {
+          await navigator.clipboard.writeText(command);
+          put('copyLabel', 'Copied');
+        } catch {
+          el('command').select();
+          put('copyLabel', 'Select and copy');
+        }
+      };
+      el('peers').onchange = () => {
+        try {
+          mount(loaded, fileLabel, el('peers').value === 'legacy', arrNames([...selected]), activeDemo);
+        } catch (e) {
+          el('peers').value = view.legacy ? 'legacy' : 'default';
+          lastIssue = e.message;
+          alerts();
+        }
+      };
+      el('open').onchange = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size > 32 * 1024 * 1024) throw new Error('Choose a lockfile of at most 32 MiB.');
+          const parsed = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
+          mount(parsed, file.name, el('peers').value === 'legacy');
+        } catch (e) {
+          lastIssue =
+            (e instanceof SyntaxError ? 'Could not parse this JSON file.' : e.message) +
+            ' The previous graph is still displayed.';
+          alerts();
+        } finally {
+          event.target.value = '';
+        }
+      };
+      put('version', 'Aftertree ' + initial.meta.version + '  /  Offline planner');
+      mount(
+        initial.data.lock,
+        initial.meta.demo ? 'Jest demo' : 'Embedded lockfile',
+        initial.data.legacy,
+        initial.data.drop,
+        initial.meta.demo
+      );
+    </script>
+  </body>
+</html>
+
